@@ -1,0 +1,862 @@
+/* ==========================================================================
+   DevMarket Lite - Google Role Selection Onboarding Stylesheet
+   Modern, Premium SaaS Aesthetic with Light Theme & Polished Micro-interactions
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --dm-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --dm-font-mono: "JetBrains Mono", monospace;
+
+  /* Color System */
+  --dm-primary: #4f46e5;
+  --dm-primary-hover: #4338ca;
+  --dm-primary-light: #eef2ff;
+  --dm-primary-glow: rgba(79, 70, 229, 0.16);
+
+  --dm-purple: #7c3aed;
+  --dm-purple-hover: #6d28d9;
+  --dm-purple-light: #f5f3ff;
+  --dm-purple-glow: rgba(124, 58, 237, 0.16);
+
+  --dm-gradient-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  --dm-gradient-primary-hover: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+  --dm-gradient-card-active: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+
+  /* Neutrals & Surfaces */
+  --dm-bg-body: #f8fafc;
+  --dm-surface-card: #ffffff;
+  --dm-surface-subtle: #f8fafc;
+  --dm-border: #e2e8f0;
+  --dm-border-hover: #cbd5e1;
+
+  --dm-text-heading: #0f172a;
+  --dm-text-body: #334155;
+  --dm-text-muted: #64748b;
+  --dm-text-light: #94a3b8;
+
+  /* Status */
+  --dm-success: #10b981;
+  --dm-success-light: #ecfdf5;
+  --dm-danger: #ef4444;
+  --dm-danger-light: #fef2f2;
+
+  /* Shadows */
+  --dm-shadow-card: 0 25px 60px -15px rgba(15, 23, 42, 0.08), 0 0 1px 1px rgba(15, 23, 42, 0.02);
+  --dm-shadow-card-hover: 0 14px 28px -6px rgba(15, 23, 42, 0.08);
+  --dm-shadow-selected: 0 14px 30px -5px rgba(79, 70, 229, 0.18), 0 0 0 2px #4f46e5;
+  --dm-shadow-btn: 0 10px 25px -4px rgba(79, 70, 229, 0.38);
+  --dm-shadow-btn-hover: 0 14px 30px -4px rgba(79, 70, 229, 0.48);
+}
+
+/* Base Reset & Typography */
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--dm-font-sans);
+  color: var(--dm-text-body);
+  background-color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Background Scene with Ambient Glows & Modal Backdrop Overlay
+   ========================================================================== */
+.onboarding-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: radial-gradient(circle at 10% 15%, #eef2ff 0%, #f8fafc 45%, #ede9fe 100%);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Modal Dimmed Backdrop & Frosted Glass Blur Overlay */
+.onboarding-viewport::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ambient Floating Glow Spheres */
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(85px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.glow-indigo {
+  top: -60px;
+  left: -60px;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.35) 0%, rgba(99, 102, 241, 0) 70%);
+  animation: floatOrbSlow 14s ease-in-out infinite alternate;
+}
+
+.glow-purple {
+  bottom: -60px;
+  right: -60px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.30) 0%, rgba(124, 58, 237, 0) 70%);
+  animation: floatOrbSlow 18s ease-in-out infinite alternate-reverse;
+}
+
+.glow-cyan {
+  top: 45%;
+  left: 6%;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(6, 182, 212, 0) 70%);
+}
+
+@keyframes floatOrbSlow {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(25px, 20px) scale(1.05); }
+  100% { transform: translate(-20px, 35px) scale(0.98); }
+}
+
+/* Ambient Developer Glyphs Layer */
+.ambient-decorations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.decor-glyph {
+  position: absolute;
+  font-family: var(--dm-font-mono);
+  font-weight: 600;
+  color: rgba(99, 102, 241, 0.06);
+  user-select: none;
+}
+
+.decor-1 { top: 12%; left: 8%; font-size: 5rem; }
+.decor-2 { bottom: 15%; left: 10%; font-size: 4rem; }
+.decor-3 { top: 18%; right: 9%; font-size: 4.5rem; }
+.decor-4 { bottom: 12%; right: 7%; font-size: 5.5rem; }
+
+/* ==========================================================================
+   Main Centered Onboarding Modal Dialog (Compact & Fixed Size)
+   ========================================================================== */
+.onboarding-card-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 530px;
+  margin: 0;
+}
+
+.onboarding-card {
+  background: var(--dm-surface-card);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 20px;
+  box-shadow: 
+    0 25px 65px -12px rgba(15, 23, 42, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.8),
+    0 10px 25px rgba(0, 0, 0, 0.1);
+  padding: 22px 26px 18px;
+  animation: modalPopupEntrance 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Modal Close Button */
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10;
+}
+
+.modal-close-btn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #ef4444;
+  transform: rotate(90deg) scale(1.05);
+}
+
+/* Top Modal Accent Gradient Line */
+.onboarding-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 50%, #06b6d4 100%);
+}
+
+@keyframes modalPopupEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Brand Header & Welcome Message
+   ========================================================================== */
+.brand-header {
+  text-align: center;
+  margin-bottom: 14px;
+  padding: 0 16px;
+}
+
+.brand-badge-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  margin-bottom: 8px;
+  padding: 3px 10px 3px 5px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.brand-badge-link:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.brand-icon-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.brand-title-text {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--dm-text-heading);
+  letter-spacing: -0.01em;
+}
+
+.brand-title-text .accent {
+  background: var(--dm-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.welcome-headline {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--dm-text-heading);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.welcome-subtext {
+  font-size: 0.79rem;
+  color: var(--dm-text-muted);
+  line-height: 1.35;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Google Account Preview Badge
+   ========================================================================== */
+/* ==========================================================================
+   Google Account Preview Badge (Compact Modal Style)
+   ========================================================================== */
+.google-account-preview {
+  margin: 0 auto 12px;
+  background: var(--dm-surface-subtle);
+  border: 1px solid var(--dm-border);
+  border-radius: 12px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.google-account-preview:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+.account-user-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.user-avatar-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.avatar-fallback {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+  color: var(--dm-primary);
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+/* Small Google 'G' official logo indicator */
+.google-corner-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 13px;
+  height: 13px;
+  background: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  padding: 1px;
+}
+
+.google-corner-badge svg {
+  width: 9px;
+  height: 9px;
+}
+
+.user-meta {
+  min-width: 0;
+}
+
+.user-meta-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--dm-text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.user-meta-email {
+  font-size: 0.72rem;
+  color: var(--dm-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+  margin-top: 1px;
+}
+
+.connection-status-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #047857;
+  background: var(--dm-success-light);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  letter-spacing: 0.01em;
+}
+
+.pulse-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--dm-success);
+  position: relative;
+}
+
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background-color: var(--dm-success);
+  opacity: 0.5;
+  animation: pingDot 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes pingDot {
+  0% { transform: scale(1); opacity: 0.7; }
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ==========================================================================
+   Role Selection Section (Compact)
+   ========================================================================== */
+.role-section-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.role-section-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--dm-text-heading);
+  letter-spacing: -0.015em;
+  margin-bottom: 2px;
+}
+
+.role-section-subtitle {
+  font-size: 0.76rem;
+  color: var(--dm-text-muted);
+  margin: 0;
+}
+
+/* Role Cards Grid */
+.role-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+/* Role Card (Interactive Label) */
+.role-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+  border: 1.5px solid var(--dm-border);
+  border-radius: 14px;
+  padding: 13px 13px 11px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  user-select: none;
+}
+
+.role-card:hover {
+  border-color: var(--dm-border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.08);
+}
+
+.role-card:focus-visible {
+  outline: 2px solid var(--dm-primary);
+  outline-offset: 2px;
+}
+
+/* Selected Active State */
+.role-card.is-selected {
+  border-color: var(--dm-primary);
+  background: var(--dm-gradient-card-active);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -4px rgba(79, 70, 229, 0.18), 0 0 0 1.5px #4f46e5;
+}
+
+/* Top Row: Icon & Check Badge */
+.role-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.role-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.role-icon-box i {
+  font-size: 0.92rem;
+}
+
+.icon-dev {
+  background: var(--dm-primary-light);
+  color: var(--dm-primary);
+  border: 1px solid rgba(79, 70, 229, 0.15);
+}
+
+.icon-buyer {
+  background: var(--dm-purple-light);
+  color: var(--dm-purple);
+  border: 1px solid rgba(124, 58, 237, 0.15);
+}
+
+.role-card.is-selected .icon-dev {
+  background: var(--dm-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+}
+
+.role-card.is-selected .icon-buyer {
+  background: var(--dm-purple);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+}
+
+/* Checkmark Circular Badge */
+.role-check-indicator {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--dm-border);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.role-check-indicator svg {
+  width: 9px;
+  height: 9px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #ffffff;
+}
+
+.role-card.is-selected .role-check-indicator {
+  border-color: var(--dm-primary);
+  background: var(--dm-primary);
+}
+
+.role-card.is-selected .role-check-indicator svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Card Content */
+.role-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--dm-text-heading);
+  letter-spacing: -0.015em;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.role-tag-badge {
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: var(--dm-text-muted);
+}
+
+.role-card.is-selected .role-tag-badge {
+  background: var(--dm-primary-light);
+  color: var(--dm-primary);
+}
+
+.role-description {
+  font-size: 0.74rem;
+  color: var(--dm-text-muted);
+  line-height: 1.32;
+  margin-bottom: 8px;
+  min-height: 28px;
+}
+
+/* Feature Hints List */
+.role-features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px dashed var(--dm-border);
+  padding-top: 8px;
+}
+
+.feature-hint-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--dm-text-secondary);
+  font-weight: 500;
+}
+
+.feature-hint-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  color: var(--dm-text-muted);
+  flex-shrink: 0;
+  font-size: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.role-card.is-selected .feature-hint-dot {
+  background: var(--dm-primary-light);
+  color: var(--dm-primary);
+}
+
+/* ==========================================================================
+   Continue Button & Actions
+   ========================================================================== */
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.btn-continue {
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-radius: 11px;
+  font-family: var(--dm-font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+/* Disabled State */
+.btn-continue:disabled {
+  background: #e2e8f0;
+  color: var(--dm-text-light);
+  cursor: not-allowed;
+  opacity: 0.8;
+  box-shadow: none;
+  transform: none;
+  pointer-events: none;
+}
+
+/* Enabled Active State */
+.btn-continue:not(:disabled) {
+  background: var(--dm-gradient-primary);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -3px rgba(79, 70, 229, 0.38);
+  cursor: pointer;
+}
+
+.btn-continue:not(:disabled):hover {
+  background: var(--dm-gradient-primary-hover);
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 22px -3px rgba(79, 70, 229, 0.48);
+  color: #ffffff;
+}
+
+.btn-continue:not(:disabled):active {
+  transform: translateY(0);
+}
+
+/* Arrow Icon Transition */
+.btn-icon {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.btn-continue:not(:disabled):hover .btn-icon {
+  transform: translateX(3px);
+}
+
+/* Loading State */
+.btn-continue.is-loading {
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.btn-continue.is-loading .btn-text,
+.btn-continue.is-loading .btn-icon {
+  display: none !important;
+}
+
+.btn-continue.is-loading .btn-loader {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Cancel Link */
+.cancel-link-wrapper {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.cancel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--dm-text-muted);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+
+.cancel-link:hover {
+  color: var(--dm-primary);
+  background: rgba(79, 70, 229, 0.05);
+}
+
+/* ==========================================================================
+   Alert Banners (Session & Validation)
+   ========================================================================== */
+.onboarding-alert {
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-danger-custom {
+  background: var(--dm-danger-light);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #b91c1c;
+}
+
+/* ==========================================================================
+   Responsive Adaptations (Scroll Enabled Exclusively for Small Screens)
+   ========================================================================== */
+@media (max-width: 640px), (max-height: 680px) {
+  .onboarding-viewport {
+    align-items: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 24px 12px 36px 12px;
+  }
+
+  /* Thin subtle scrollbar for mobile / small screen modal */
+  .onboarding-viewport::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .onboarding-viewport::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .onboarding-viewport::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+  }
+
+  .onboarding-card-wrapper {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .onboarding-card {
+    padding: 20px 18px 16px;
+    border-radius: 18px;
+  }
+
+  .welcome-headline {
+    font-size: 1.15rem;
+  }
+
+  .welcome-subtext {
+    font-size: 0.76rem;
+  }
+
+  .role-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .role-card {
+    padding: 12px 12px 10px;
+  }
+
+  .role-description {
+    min-height: auto;
+    margin-bottom: 6px;
+  }
+
+  .google-account-preview {
+    padding: 6px 10px;
+    gap: 8px;
+  }
+
+  .connection-status-pill {
+    margin-left: auto;
+  }
+}

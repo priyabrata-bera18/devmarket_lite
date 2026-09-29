@@ -1,0 +1,323 @@
+/* ==========================================================================
+   DevMarket Lite - Admin Portal Stylesheet (admin.css)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ROOT DESIGN TOKENS & VARIABLES
+   -------------------------------------------------------------------------- */
+:root {
+    /* Color Palette */
+    --admin-bg: #0b0f19; /* Deep dark obsidian background */
+    --admin-card-bg: #151d30; /* Admin card background */
+    --admin-card-border: #23304b; /* Soft border color for cards */
+    --admin-header-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+
+    /* Brand Accent Colors */
+    --admin-primary: #3b82f6; /* Royal blue primary accent */
+    --admin-primary-glow: rgba(59, 130, 246, 0.4);
+    --admin-secondary: #0ea5e9; /* Cyan secondary accent */
+    --admin-gradient: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+    --admin-gradient-hover: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%);
+
+    /* Typography Colors */
+    --text-heading: #f8fafc; /* High contrast white for headings */
+    --text-body: #cbd5e1; /* Light slate for body text */
+    --text-muted: #64748b; /* Muted gray for placeholders & hints */
+
+    /* Input Control States */
+    --input-bg: #1a253c; /* Input field background */
+    --input-border: #2a3b5e; /* Input field border */
+    --input-focus: #3b82f6; /* Active field focus color */
+    --input-focus-glow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+
+    /* Box Shadows & Effects */
+    --admin-card-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(59, 130, 246, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL RESET & BASE STYLES
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:
+        "Plus Jakarta Sans",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+}
+
+body {
+    background-color: var(--admin-bg);
+    background-image:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(37, 99, 235, 0.12) 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(14, 165, 233, 0.1) 0%,
+            transparent 45%
+        );
+    color: var(--text-body);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. ADMIN MODAL CARD WRAPPER
+   -------------------------------------------------------------------------- */
+.admin-login-wrapper {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+}
+
+.admin-login-card {
+    background: var(--admin-card-bg);
+    border: 1px solid var(--admin-card-border);
+    border-radius: 24px;
+    padding: 2.8rem 2.4rem;
+    box-shadow: var(--admin-card-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Accent indicator top border bar */
+.admin-login-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--admin-gradient);
+}
+
+/* --------------------------------------------------------------------------
+   4. HEADER & SECURITY BADGE
+   -------------------------------------------------------------------------- */
+.admin-header {
+    text-align: center;
+    margin-bottom: 2.2rem;
+}
+
+/* Admin Portal Badge */
+.admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 1.1rem;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 50px;
+    margin-bottom: 1.2rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #60a5fa;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.admin-badge svg {
+    color: #60a5fa;
+}
+
+.admin-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 0.4rem;
+}
+
+.admin-subtitle {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   5. FORM CONTROLS & INPUT GROUPS
+   -------------------------------------------------------------------------- */
+.form-label-admin {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-heading);
+    margin-bottom: 0.5rem;
+}
+
+.form-label-admin span.required {
+    color: #f87171;
+}
+
+/* Input group with icon overlay */
+.admin-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.3rem;
+}
+
+.input-icon-left {
+    position: absolute;
+    left: 16px;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: color 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.input-icon-right {
+    position: absolute;
+    right: 16px;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.25s ease;
+}
+
+.input-icon-right:hover {
+    color: var(--text-heading);
+}
+
+.admin-input {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1.5px solid var(--input-border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem 0.85rem 3rem;
+    color: var(--text-heading);
+    font-size: 0.92rem;
+    transition: all 0.25s ease;
+    outline: none;
+}
+
+.admin-input.has-right-icon {
+    padding-right: 3rem;
+}
+
+.admin-input::placeholder {
+    color: var(--text-muted);
+}
+
+.admin-input:focus {
+    border-color: var(--input-focus);
+    box-shadow: var(--input-focus-glow);
+    background-color: #1e2b47;
+}
+
+.admin-input-group:focus-within .input-icon-left {
+    color: var(--admin-primary);
+}
+
+/* --------------------------------------------------------------------------
+   6. CHECKBOX & FORGOT PASSWORD LINK
+   -------------------------------------------------------------------------- */
+.admin-checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.6rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.admin-checkbox-input {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    accent-color: var(--admin-primary);
+    cursor: pointer;
+}
+
+.admin-checkbox-label {
+    font-size: 0.86rem;
+    color: var(--text-body);
+}
+
+/* --------------------------------------------------------------------------
+   7. SUBMIT BUTTON WITH GLOW
+   -------------------------------------------------------------------------- */
+.btn-admin-submit {
+    width: 100%;
+    padding: 0.95rem 1.5rem;
+    background: var(--admin-gradient);
+    border: none;
+    border-radius: 12px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35);
+}
+
+.btn-admin-submit:hover {
+    background: var(--admin-gradient-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.55);
+}
+
+.btn-admin-submit:active {
+    transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   8. FOOTER SECURITY NOTICE
+   -------------------------------------------------------------------------- */
+.admin-footer-security {
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--admin-card-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.admin-footer-security svg {
+    color: #10b981;
+}
+
+.invalid-feedback-custom {
+    color: #f87171;
+    font-size: 0.8rem;
+    margin-top: -0.9rem;
+    margin-bottom: 0.9rem;
+    display: block;
+}
+
+/* --------------------------------------------------------------------------
+   9. RESPONSIVE MEDIA QUERIES
+   -------------------------------------------------------------------------- */
+@media (max-width: 576px) {
+    .admin-login-card {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+    }
+
+    .admin-title {
+        font-size: 1.5rem;
+    }
+}

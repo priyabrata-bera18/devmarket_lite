@@ -1,0 +1,7252 @@
+/* ==========================================================================
+   DevMarket Lite - Premium Developer Marketplace Hero Section
+   Architecture: Pure Vanilla CSS with Modern Glassmorphism & High-Performance Tokens
+   Theme: Modern Light Mode with Vibrant Tech Accents
+   File: public/assets/css/index.css
+   ========================================================================== */
+
+:root {
+    /* Brand Typography */
+    --dm-font-sans:
+        "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
+    --dm-font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+    /* Theme Core Palette - Light Mode */
+    --dm-bg-deep: #ffffff;
+    --dm-bg-mid: #f8fafc;
+    --dm-bg-card: rgba(255, 255, 255, 0.94);
+    --dm-bg-card-inner: #0f172a;
+
+    /* Primary Brand & Accent Colors */
+    --dm-primary: #4f46e5;
+    --dm-primary-rgb: 79, 70, 229;
+    --dm-secondary: #0284c7;
+    --dm-secondary-rgb: 2, 132, 199;
+    --dm-accent: #7c3aed;
+    --dm-accent-pink: #db2777;
+    --dm-emerald: #059669;
+    --dm-amber: #d97706;
+
+    /* Text Hierarchy - High Contrast Slate */
+    --dm-text: #0f172a;
+    --dm-text-secondary: #334155;
+    --dm-text-muted: #64748b;
+    --dm-text-dim: #94a3b8;
+
+    /* Borders & Glassmorphism */
+    --dm-border: rgba(226, 232, 240, 0.95);
+    --dm-border-highlight: rgba(255, 255, 255, 0.9);
+    --dm-border-glow: rgba(99, 102, 241, 0.25);
+
+    /* Elevation Shadows */
+    --dm-shadow-card:
+        0 25px 60px -15px rgba(15, 23, 42, 0.12),
+        0 0 35px rgba(99, 102, 241, 0.08);
+    --dm-shadow-float:
+        0 16px 36px -8px rgba(15, 23, 42, 0.12),
+        0 0 20px rgba(99, 102, 241, 0.08);
+    --dm-shadow-btn:
+        0 12px 28px -5px rgba(99, 102, 241, 0.4),
+        0 0 15px rgba(124, 58, 237, 0.2);
+
+    /* Radii */
+    --dm-radius-lg: 24px;
+    --dm-radius-md: 16px;
+    --dm-radius-sm: 10px;
+    --dm-radius-pill: 9999px;
+}
+
+/* ==========================================================================
+   Framed Hero Layout (Clean Light Canvas)
+   ========================================================================== */
+html:has(.dm-hero),
+body.dm-page-home,
+body:has(.dm-hero) {
+    background-color: #f0f6fc !important;
+    background:
+        radial-gradient(
+            circle at 50% 48%,
+            rgba(224, 242, 254, 0.8) 0%,
+            rgba(240, 246, 252, 0.4) 60%,
+            transparent 100%
+        ),
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #f8fafc 25%,
+            #ebf5fe 48%,
+            #f0f7ff 65%,
+            #edf4fc 100%
+        ) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+body.dm-page-home > main,
+body:has(.dm-hero) > main,
+main:has(.dm-hero) {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+}
+
+/* ==========================================================================
+   Hero Section Base Wrapper & Layout (Light Mode Canvas)
+   ========================================================================== */
+.dm-hero {
+    position: relative;
+    background-color: #ffffff;
+    background:
+        radial-gradient(
+            circle at 12% 18%,
+            rgba(99, 102, 241, 0.08) 0%,
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 88% 15%,
+            rgba(6, 182, 212, 0.08) 0%,
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(125, 211, 252, 0.28) 0%,
+            rgba(168, 85, 247, 0.08) 45%,
+            transparent 75%
+        ),
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #f8fafc 45%,
+            #f1f7fe 75%,
+            #e6f2fd 100%
+        );
+    color: var(--dm-text);
+    font-family: var(--dm-font-sans);
+    overflow: hidden;
+    isolation: isolate;
+    margin: 10px 16px 0 16px !important;
+    border-top-left-radius: 28px !important;
+    border-top-right-radius: 28px !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-bottom: none !important;
+    box-shadow:
+        0 10px 40px -15px rgba(15, 23, 42, 0.05),
+        0 0 1px rgba(15, 23, 42, 0.08) !important;
+    min-height: auto;
+    padding-top: 86px;
+    padding-bottom: 24px;
+    display: flex;
+    align-items: center;
+}
+
+.min-vh-hero {
+    min-height: auto;
+}
+
+/* ==========================================================================
+   Background Layers: Pastel Orbs, Subtle Grid & Code Glyphs
+   ========================================================================== */
+.dm-hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* Subtle Cybernetic Grid Mesh */
+.dm-grid-mesh {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(99, 102, 241, 0.05) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(99, 102, 241, 0.05) 1px,
+            transparent 1px
+        );
+    background-size: 54px 54px;
+    mask-image: radial-gradient(circle at 50% 45%, black 40%, transparent 85%);
+    -webkit-mask-image: radial-gradient(
+        circle at 50% 45%,
+        black 40%,
+        transparent 85%
+    );
+    pointer-events: none;
+}
+
+/* Soft Glowing Pastel Ambient Orbs */
+.dm-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    will-change: transform, opacity;
+    pointer-events: none;
+}
+
+.dm-orb-primary {
+    top: -12%;
+    left: 28%;
+    width: 580px;
+    height: 580px;
+    background: radial-gradient(
+        circle,
+        rgba(99, 102, 241, 0.16) 0%,
+        rgba(99, 102, 241, 0.02) 60%,
+        transparent 80%
+    );
+    opacity: 0.9;
+}
+
+.dm-orb-secondary {
+    top: 35%;
+    right: -8%;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(
+        circle,
+        rgba(6, 182, 212, 0.14) 0%,
+        rgba(6, 182, 212, 0.02) 60%,
+        transparent 80%
+    );
+    opacity: 0.9;
+}
+
+.dm-orb-accent {
+    bottom: -15%;
+    left: 5%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(
+        circle,
+        rgba(168, 85, 247, 0.12) 0%,
+        rgba(236, 72, 153, 0.02) 60%,
+        transparent 80%
+    );
+    opacity: 0.8;
+}
+
+/* Floating Code Decorative Glyphs */
+.dm-code-glyphs-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.dm-glyph {
+    position: absolute;
+    font-family: var(--dm-font-mono);
+    font-weight: 700;
+    user-select: none;
+    pointer-events: none;
+    transition: transform 0.2s ease-out;
+}
+
+.glyph-1 {
+    top: 18%;
+    left: 8%;
+    font-size: 2.2rem;
+    color: rgba(99, 102, 241, 0.16);
+}
+.glyph-2 {
+    top: 28%;
+    left: 45%;
+    font-size: 1.6rem;
+    color: rgba(6, 182, 212, 0.16);
+}
+.glyph-3 {
+    top: 70%;
+    left: 12%;
+    font-size: 2rem;
+    color: rgba(168, 85, 247, 0.16);
+}
+.glyph-4 {
+    top: 22%;
+    right: 14%;
+    font-size: 2.4rem;
+    color: rgba(56, 189, 248, 0.14);
+}
+.glyph-5 {
+    bottom: 20%;
+    right: 28%;
+    font-size: 1.9rem;
+    color: rgba(236, 72, 153, 0.14);
+}
+
+/* ==========================================================================
+   Left Column: Hero Content & Typography
+   ========================================================================== */
+.dm-hero-content {
+    position: relative;
+    z-index: 5;
+}
+
+/* Eyebrow Badge (Light Glassmorphic Pill) */
+.dm-hero-eyebrow-wrap {
+    display: inline-flex;
+    margin-bottom: 24px;
+}
+
+.dm-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px 6px 10px;
+    border-radius: var(--dm-radius-pill);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    box-shadow:
+        0 4px 16px rgba(99, 102, 241, 0.08),
+        inset 0 1px 0 #ffffff;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: all 0.3s ease;
+}
+
+.dm-hero-eyebrow:hover {
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow:
+        0 6px 22px rgba(99, 102, 241, 0.16),
+        inset 0 1px 0 #ffffff;
+    transform: translateY(-1px);
+}
+
+.dm-eyebrow-pulse {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dm-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0284c7;
+    box-shadow: 0 0 10px rgba(2, 132, 199, 0.5);
+}
+
+.dm-pulse-ring {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1.5px solid #0284c7;
+    animation: dmPulseRing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes dmPulseRing {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.9;
+    }
+    75%,
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+.dm-eyebrow-text {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #334155;
+    text-transform: uppercase;
+}
+
+.dm-eyebrow-tag {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(99, 102, 241, 0.12);
+    color: #4f46e5;
+    border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+/* 1. Pill Badge at the top (Matching Reference Image 1) */
+.dm-hero-eyebrow.dm-hero-eyebrow-v2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 14px 4px 5px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow:
+        0 4px 14px -2px rgba(15, 23, 42, 0.06),
+        0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    margin-bottom: 24px;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.dm-hero-eyebrow.dm-hero-eyebrow-v2:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px -2px rgba(99, 102, 241, 0.15);
+}
+
+.dm-eyebrow-badge-pill {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35);
+}
+
+.dm-eyebrow-badge-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+    letter-spacing: -0.01em;
+}
+
+.dm-eyebrow-badge-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #6366f1;
+    background: rgba(99, 102, 241, 0.09);
+    padding: 1px 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(99, 102, 241, 0.18);
+}
+
+/* 2. Main Headline (Matching Reference Image 1 Layout & Stickers) */
+.dm-hero-title.dm-hero-title-v2 {
+    font-size: clamp(2.05rem, 3.6vw, 3.4rem);
+    font-weight: 850;
+    line-height: 1.22;
+    letter-spacing: -0.035em;
+    color: #0f172a;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dm-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.22em 0.28em;
+}
+
+.dm-title-row.dm-title-row-1 {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 0.25em;
+}
+
+.dm-title-line-sell {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 0.2em;
+}
+
+.dm-title-line {
+    display: inline-flex;
+    align-items: center;
+    overflow: visible;
+    vertical-align: middle;
+    padding: 0.06em 0.02em;
+}
+
+.dm-title-word {
+    display: inline-flex;
+    align-items: center;
+    color: #0f172a;
+    will-change: transform;
+}
+
+.dm-word-neutral {
+    color: #0f172a;
+}
+
+/* Gradient Highlights matching existing color identity */
+.dm-word-gradient-sell {
+    filter: drop-shadow(0 2px 10px rgba(192, 38, 211, 0.22));
+}
+
+.dm-word-gradient-discover {
+    filter: drop-shadow(0 2px 10px rgba(79, 70, 229, 0.22));
+}
+
+/* ==========================================================================
+   PREMIUM MOUSE-FOLLOWING TEXT REVEAL EFFECT (DEV-MARKET LITE)
+   Dual-layer text architecture:
+   - Layer 1 (.dm-reveal-base): Normal existing pristine gradient text
+   - Layer 2 (.dm-reveal-overlay): Animated developer code texture strictly
+     clipped INSIDE the letters, revealed by a smooth feathered radial mask.
+   ========================================================================== */
+.dm-text-reveal-target {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+    /* Mask CSS custom properties driven via JS Lerp loop */
+    --reveal-x: 50%;
+    --reveal-y: 50%;
+    --reveal-r: 130px;
+    --reveal-opacity: 0;
+    --reveal-scale: 1;
+}
+
+/* Base Layer: pristine original text typography */
+.dm-reveal-base {
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+    transition: opacity 0.35s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.dm-word-gradient-sell .dm-reveal-base {
+    background: linear-gradient(135deg, #7c3aed 0%, #c026d3 50%, #db2777 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dm-word-gradient-discover .dm-reveal-base {
+    background: linear-gradient(135deg, #0284c7 0%, #4f46e5 50%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Overlay Layer: hidden animated developer code texture clipped inside letters */
+.dm-reveal-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    display: inline-block;
+    white-space: nowrap;
+    opacity: var(--reveal-opacity);
+    will-change:
+        mask-image,
+        -webkit-mask-image,
+        opacity,
+        transform;
+
+    /* Strictly clipped to text glyphs */
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+
+    /* Feathered radial mask following the cursor with soft outer falloff */
+    -webkit-mask-image: radial-gradient(
+        circle var(--reveal-r) at var(--reveal-x) var(--reveal-y),
+        #000000 0%,
+        rgba(0, 0, 0, 0.95) 30%,
+        rgba(0, 0, 0, 0.65) 60%,
+        rgba(0, 0, 0, 0.2) 85%,
+        transparent 100%
+    );
+    mask-image: radial-gradient(
+        circle var(--reveal-r) at var(--reveal-x) var(--reveal-y),
+        #000000 0%,
+        rgba(0, 0, 0, 0.95) 30%,
+        rgba(0, 0, 0, 0.65) 60%,
+        rgba(0, 0, 0, 0.2) 85%,
+        transparent 100%
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+/* Sell Projects: Rich dark-indigo / cyber-purple developer texture with real code syntax */
+.dm-word-gradient-sell .dm-reveal-overlay {
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='160' viewBox='0 0 440 160'%3E%3Cstyle%3E.t1%7Bfont-family:JetBrains Mono,Consolas,monospace;font-size:11.5px;font-weight:700;letter-spacing:-0.2px%7D.k%7Bfill:%23f43f5e%7D.fn%7Bfill:%2338bdf8%7D.s%7Bfill:%2334d399%7D.v%7Bfill:%23fbbf24%7D.c%7Bfill:%23818cf8;opacity:0.75%7D.p%7Bfill:%23e0e7ff%7D%3C/style%3E%3Crect width='100%25' height='100%25' fill='%2309061a'/%3E%3Ctext x='10' y='20' class='t1'%3E%3Ctspan class='c'%3E// DevMarket Core API%3C/tspan%3E%3C/text%3E%3Ctext x='10' y='38' class='t1'%3E%3Ctspan class='k'%3Econst%3C/tspan%3E %3Ctspan class='v'%3Eproject%3C/tspan%3E %3Ctspan class='p'%3E=%3C/tspan%3E %3Ctspan class='k'%3Eawait%3C/tspan%3E %3Ctspan class='fn'%3EDevMarket%3C/tspan%3E%3Ctspan class='p'%3E.%3C/tspan%3E%3Ctspan class='fn'%3Ebuild%3C/tspan%3E%3Ctspan class='p'%3E(%29;%3C/tspan%3E%3C/text%3E%3Ctext x='10' y='56' class='t1'%3E%3Ctspan class='k'%3E$license%3C/tspan%3E %3Ctspan class='p'%3E=%3C/tspan%3E %3Ctspan class='fn'%3Ephp%3C/tspan%3E %3Ctspan class='v'%3Eartisan%3C/tspan%3E %3Ctspan class='s'%3Emarket:publish%3C/tspan%3E;%3C/text%3E%3Ctext x='10' y='74' class='t1'%3E%3Ctspan class='k'%3Eexport%3C/tspan%3E %3Ctspan class='k'%3Edefault%3C/tspan%3E %3Ctspan class='fn'%3EdefineStore%3C/tspan%3E%3Ctspan class='p'%3E(%3C/tspan%3E%3Ctspan class='s'%3E'repo'%3C/tspan%3E%3Ctspan class='p'%3E);%3C/tspan%3E%3C/text%3E%3Ctext x='10' y='92' class='t1'%3E%3Ctspan class='k'%3ESELECT%3C/tspan%3E %3Ctspan class='p'%3E*%3C/tspan%3E %3Ctspan class='k'%3EFROM%3C/tspan%3E %3Ctspan class='v'%3Eprojects%3C/tspan%3E %3Ctspan class='k'%3EWHERE%3C/tspan%3E %3Ctspan class='v'%3Estatus%3C/tspan%3E%3Ctspan class='p'%3E=%3C/tspan%3E%3Ctspan class='s'%3E'active'%3C/tspan%3E;%3C/text%3E%3Ctext x='10' y='110' class='t1'%3E%3Ctspan class='c'%3E$ git push origin release/v2.0%3C/tspan%3E%3C/text%3E%3Ctext x='10' y='128' class='t1'%3E%3Ctspan class='k'%3Ereturn%3C/tspan%3E %3Ctspan class='fn'%3Eview%3C/tspan%3E%3Ctspan class='p'%3E(%3C/tspan%3E%3Ctspan class='s'%3E'marketplace.explore'%3C/tspan%3E%3Ctspan class='p'%3E);%3C/tspan%3E%3C/text%3E%3Ctext x='10' y='146' class='t1'%3E%3Ctspan class='fn'%3Enpm%3C/tspan%3E %3Ctspan class='v'%3Erun%3C/tspan%3E %3Ctspan class='s'%3Ebuild%3C/tspan%3E %3Ctspan class='c'%3E// 0.24s bundle%3C/tspan%3E%3C/text%3E%3C/svg%3E"),
+        linear-gradient(
+            135deg,
+            rgba(124, 58, 237, 0.95) 0%,
+            rgba(192, 38, 211, 0.92) 50%,
+            rgba(219, 39, 119, 0.95) 100%
+        );
+    background-size:
+        380px auto,
+        100% 100%;
+    background-position:
+        0 0,
+        0 0;
+    animation: dmCodeDrift 24s linear infinite;
+}
+
+/* Discover: Deep azure / electric indigo developer texture with real code syntax */
+.dm-word-gradient-discover .dm-reveal-overlay {
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='160' viewBox='0 0 440 160'%3E%3Cstyle%3E.t1%7Bfont-family:JetBrains Mono,Consolas,monospace;font-size:11.5px;font-weight:700;letter-spacing:-0.2px%7D.k%7Bfill:%2338bdf8%7D.fn%7Bfill:%23a78bfa%7D.s%7Bfill:%2334d399%7D.v%7Bfill:%23f472b6%7D.c%7Bfill:%2364748b;opacity:0.8%7D.p%7Bfill:%23f8fafc%7D%3C/style%3E%3Crect width='100%25' height='100%25' fill='%23050b1d'/%3E%3Ctext x='10' y='20' class='t1'%3E%3Ctspan class='k'%3ERoute::%3C/tspan%3E%3Ctspan class='fn'%3Eget%3C/tspan%3E%3Ctspan class='p'%3E(%3C/tspan%3E%3Ctspan class='s'%3E'/discover'%3C/tspan%3E%3Ctspan class='p'%3E,%3C/tspan%3E %3Ctspan class='v'%3E[Catalog::class]%3C/tspan%3E%3Ctspan class='p'%3E);%3C/tspan%3E%3C/text%3E%3Ctext x='10' y='38' class='t1'%3E%3Ctspan class='k'%3Einterface%3C/tspan%3E %3Ctspan class='fn'%3EVerifiedProject%3C/tspan%3E %3Ctspan class='p'%3E%7B%3C/tspan%3E %3Ctspan class='v'%3Euuid%3C/tspan%3E: %3Ctspan class='k'%3Estring%3C/tspan%3E; %3Ctspan class='p'%3E%7D%3C/tspan%3E%3C/text%3E%3Ctext x='10' y='56' class='t1'%3E%3Ctspan class='k'%3Econst%3C/tspan%3E %3Ctspan class='p'%3E%7B%3C/tspan%3E %3Ctspan class='v'%3EsourceCode%3C/tspan%3E %3Ctspan class='p'%3E%7D%3C/tspan%3E %3Ctspan class='p'%3E=%3C/tspan%3E %3Ctspan class='fn'%3EuseMarket%3C/tspan%3E%3Ctspan class='p'%3E(%29;%3C/tspan%3E%3C/text%3E%3Ctext x='10' y='74' class='t1'%3E%3Ctspan class='c'%3E$ php artisan test --parallel%3C/tspan%3E%3C/text%3E%3Ctext x='10' y='92' class='t1'%3E%3Ctspan class='k'%3Eyield%3C/tspan%3E %3Ctspan class='fn'%3EforkRepository%3C/tspan%3E%3Ctspan class='p'%3E(%3C/tspan%3E%3Ctspan class='s'%3E'devmarket/saas'%3C/tspan%3E%3Ctspan class='p'%3E);%3C/tspan%3E%3C/text%3E%3Ctext x='10' y='110' class='t1'%3E%3Ctspan class='k'%3EDocker%3C/tspan%3E %3Ctspan class='s'%3Ecompose up -d --build%3C/tspan%3E%3C/text%3E%3Ctext x='10' y='128' class='t1'%3E%3Ctspan class='fn'%3Eredis%3C/tspan%3E%3Ctspan class='p'%3E.%3C/tspan%3E%3Ctspan class='v'%3Ecache%3C/tspan%3E%3Ctspan class='p'%3E(%3C/tspan%3E%3Ctspan class='s'%3E'project_key'%3C/tspan%3E%3Ctspan class='p'%3E);%3C/tspan%3E%3C/text%3E%3Ctext x='10' y='146' class='t1'%3E%3Ctspan class='c'%3E✔ 100% tests passed (0.18s)%3C/tspan%3E%3C/text%3E%3C/svg%3E"),
+        linear-gradient(
+            135deg,
+            rgba(2, 132, 199, 0.95) 0%,
+            rgba(79, 70, 229, 0.92) 50%,
+            rgba(124, 58, 237, 0.95) 100%
+        );
+    background-size:
+        380px auto,
+        100% 100%;
+    background-position:
+        0 0,
+        0 0;
+    animation: dmCodeDrift 28s linear infinite reverse;
+}
+
+/* Elegant, slow background translation for the code texture */
+@keyframes dmCodeDrift {
+    0% {
+        background-position:
+            0px 0px,
+            0 0;
+    }
+    100% {
+        background-position:
+            380px 160px,
+            0 0;
+    }
+}
+
+/* Subtle magnetic lift & hover states */
+.dm-text-reveal-target.is-revealed .dm-reveal-base {
+    opacity: 0.22;
+}
+
+@media (max-width: 991.98px) {
+    .dm-text-reveal-target {
+        --reveal-r: 95px;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .dm-reveal-overlay {
+        display: none !important;
+    }
+    .dm-reveal-base {
+        opacity: 1 !important;
+    }
+}
+
+/* Glowing Squircle Sticker Icon Box [ ⚡ ] */
+.dm-title-sticker-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #7c3aed 0%, #c026d3 50%, #db2777 100%);
+    color: #ffffff;
+    box-shadow:
+        0 8px 24px -2px rgba(192, 38, 211, 0.45),
+        0 0 18px rgba(124, 58, 237, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    transform: rotate(4deg) translateY(-2px);
+    margin-left: 0.16em;
+    vertical-align: middle;
+    cursor: pointer;
+    transition:
+        transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.dm-title-sticker-box:hover {
+    transform: rotate(8deg) scale(1.12) translateY(-4px);
+    box-shadow:
+        0 12px 28px -2px rgba(192, 38, 211, 0.6),
+        0 0 24px rgba(124, 58, 237, 0.5);
+}
+
+.dm-sticker-bolt {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Tilted Sticker Pill Badge [ Codebase ] */
+.dm-title-sticker-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.12em 0.54em;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6366f1 0%, #7c3aed 50%, #a855f7 100%);
+    color: #ffffff !important;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    box-shadow:
+        0 8px 24px -3px rgba(99, 102, 241, 0.45),
+        0 0 18px rgba(168, 85, 247, 0.35),
+        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    transform: rotate(-3deg) translateY(-2px);
+    margin: 0 0.14em;
+    vertical-align: middle;
+    line-height: 1.15;
+    text-shadow: 0 2px 4px rgba(15, 23, 42, 0.25);
+    cursor: pointer;
+    transition:
+        transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.dm-title-sticker-pill:hover {
+    transform: rotate(-1deg) scale(1.08) translateY(-4px);
+    box-shadow:
+        0 14px 32px -3px rgba(99, 102, 241, 0.6),
+        0 0 26px rgba(168, 85, 247, 0.55);
+}
+
+/* Rotating Headline Phrase System (Dynamic Adaptive Width & Smooth Vertical Masking) */
+.dm-hero-rotating-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    height: 1.28em;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.dm-rotating-phrase {
+    display: inline-block;
+    white-space: nowrap;
+    will-change: transform, opacity;
+    line-height: 1.15;
+}
+
+/* 3. Supporting Description (Matching Reference Image 2-Line Cadence) */
+.dm-hero-description.dm-hero-description-v2 {
+    font-size: 1.12rem;
+    font-weight: 450;
+    line-height: 1.65;
+    color: #334155;
+    max-width: 540px;
+    margin-bottom: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dm-desc-line-1 {
+    color: #334155;
+    font-weight: 500;
+}
+
+.dm-desc-line-2 {
+    color: #64748b;
+    font-size: 1.02rem;
+}
+
+/* ==========================================================================
+   Action Buttons (CTAs)
+   ========================================================================== */
+.dm-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 44px;
+}
+
+/* Base Button */
+.dm-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 32px;
+    border-radius: var(--dm-radius-pill);
+    font-family: var(--dm-font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        box-shadow 0.35s ease,
+        background 0.35s ease,
+        border-color 0.35s ease;
+}
+
+/* Primary CTA: "Explore Projects" */
+.dm-btn-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #c026d3 100%);
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: var(--dm-shadow-btn);
+}
+
+.dm-btn-primary:hover {
+    transform: translateY(-3px) scale(1.04);
+    background: linear-gradient(135deg, #4338ca 0%, #6d28d9 50%, #a21caf 100%);
+    box-shadow:
+        0 16px 36px -4px rgba(79, 70, 229, 0.55),
+        0 0 25px rgba(192, 38, 211, 0.35);
+    color: #ffffff !important;
+}
+
+.dm-btn-primary:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Button Gloss Sweep Sheen */
+.dm-btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 100%
+    );
+    transform: skewX(-25deg);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.dm-btn-primary:hover::after {
+    left: 170%;
+    transition: left 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dm-btn-primary .dm-btn-icon {
+    display: inline-flex;
+    transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.dm-btn-primary:hover .dm-btn-icon {
+    transform: translateX(5px);
+}
+
+/* Secondary CTA: "Start Selling" (Light Glassmorphic Button) */
+.dm-btn-secondary {
+    background: #ffffff;
+    color: #1e293b !important;
+    border: 1px solid rgba(203, 213, 225, 0.95);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.dm-btn-secondary:hover {
+    background: #f8fafc;
+    border-color: rgba(99, 102, 241, 0.4);
+    color: #0f172a !important;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.1),
+        0 0 16px rgba(99, 102, 241, 0.12);
+}
+
+.dm-btn-secondary:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.dm-btn-secondary .dm-btn-icon-left {
+    display: inline-flex;
+    color: #4f46e5;
+    transition: transform 0.28s ease;
+}
+
+.dm-btn-secondary:hover .dm-btn-icon-left {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+/* ==========================================================================
+   Trust / Stats Row
+   ========================================================================== */
+.dm-hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.dm-trust-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.dm-trust-val {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+.dm-trust-val span {
+    color: #4f46e5;
+    font-weight: 700;
+}
+
+.dm-trust-lbl {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 3px;
+}
+
+.dm-trust-divider {
+    width: 1px;
+    height: 34px;
+    background: rgba(203, 213, 225, 0.8);
+}
+
+/* ==========================================================================
+   Right Column: Developer Laptop Workstation & Technology Orbital System
+   ========================================================================== */
+.dm-hero-visual-col {
+    position: relative;
+    z-index: 5;
+}
+
+.dm-workstation-scene {
+    position: relative;
+    width: 100%;
+    min-height: 530px;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+    overflow: visible;
+}
+
+@media (min-width: 992px) {
+    .dm-hero-visual-col {
+        margin-top: -52px;
+    }
+}
+
+/* Ambient Radial Glow Behind Laptop (Solar Corona) */
+.dm-workstation-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 460px;
+    height: 460px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        circle,
+        rgba(99, 102, 241, 0.16) 0%,
+        rgba(6, 182, 212, 0.08) 50%,
+        transparent 72%
+    );
+    filter: blur(65px);
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+    will-change: transform;
+}
+
+/* Solar System Concentric Orbital Path Guides & Radial Connectors */
+.dm-orbit-guides {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+}
+
+.dm-orbit-path {
+    transition:
+        stroke-width 0.3s ease,
+        filter 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.ring-1 {
+    filter: drop-shadow(0 0 5px rgba(6, 182, 212, 0.35));
+}
+
+.ring-2 {
+    filter: drop-shadow(0 0 5px rgba(99, 102, 241, 0.3));
+}
+
+.ring-3 {
+    filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.28));
+}
+
+.dm-orbit-spokes line {
+    transition: opacity 0.3s ease;
+}
+
+/* ==========================================================================
+   Laptop 3D Mockup (Compact Central Developer Workstation)
+   ========================================================================== */
+.dm-laptop-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    z-index: 6;
+    transform-style: preserve-3d;
+    transform: perspective(1200px) rotateY(-5deg) rotateX(4deg);
+    will-change: transform;
+    filter: drop-shadow(0 20px 40px rgba(15, 23, 42, 0.14));
+}
+
+/* Contact Shadow Under Laptop */
+.dm-laptop-shadow {
+    position: absolute;
+    bottom: -16px;
+    left: 8%;
+    width: 84%;
+    height: 28px;
+    background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(15, 23, 42, 0.35) 0%,
+        rgba(15, 23, 42, 0.08) 50%,
+        transparent 75%
+    );
+    filter: blur(9px);
+    pointer-events: none;
+    z-index: -1;
+    transform: rotateX(80deg);
+}
+
+/* Laptop Display Lid (Dark Metallic Bezel) */
+.dm-laptop-display-lid {
+    position: relative;
+    border-radius: 12px 12px 2px 2px;
+    background: #0f172a;
+    border: 1.5px solid #1e293b;
+    padding: 6px 6px 3px 6px;
+    box-shadow:
+        0 25px 50px -12px rgba(15, 23, 42, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.5);
+}
+
+/* Webcam Dot on Bezel */
+.dm-laptop-camera {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+.cam-lens {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #020617;
+    border: 1px solid #334155;
+    box-shadow: inset 0 0 2px #38bdf8;
+}
+
+.cam-indicator {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.4);
+}
+
+/* Laptop Screen Inner Display */
+.dm-laptop-screen {
+    background: #0a0f1d;
+    border-radius: 6px;
+    overflow: hidden;
+    font-family: var(--dm-font-mono);
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* IDE Top Bar */
+.dm-ide-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0d1322;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 4px 8px;
+    font-size: 0.64rem;
+}
+
+.dm-ide-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ctrl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.dot-red {
+    background: #ef4444;
+    box-shadow: 0 0 4px rgba(239, 68, 68, 0.6);
+}
+.dot-yellow {
+    background: #f59e0b;
+    box-shadow: 0 0 4px rgba(245, 158, 11, 0.6);
+}
+.dot-green {
+    background: #10b981;
+    box-shadow: 0 0 4px rgba(16, 185, 129, 0.6);
+}
+
+.dm-ide-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dm-ide-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    font-size: 0.66rem;
+    border-radius: 4px 4px 0 0;
+    cursor: default;
+}
+
+.dm-ide-tab.active {
+    background: #141c2e;
+    color: #f8fafc;
+    border-top: 1.5px solid #ef4444;
+}
+
+.dm-ide-tab.inactive {
+    color: #64748b;
+    opacity: 0.8;
+}
+
+.tab-close {
+    font-size: 0.72rem;
+    opacity: 0.6;
+}
+
+.dm-ide-brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.62rem;
+    color: #94a3b8;
+}
+
+.ide-live-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 6px #10b981;
+}
+
+/* IDE Breadcrumbs */
+.dm-ide-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #090e1a;
+    padding: 2px 8px;
+    font-size: 0.56rem;
+    color: #64748b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.crumb-sep {
+    opacity: 0.5;
+}
+.crumb-active {
+    color: #cbd5e1;
+    font-weight: 600;
+}
+
+/* IDE Main Body: Mini Explorer + Editor */
+.dm-ide-body {
+    display: flex;
+    min-height: 96px;
+    max-height: 104px;
+    background: #0a0f1d;
+    overflow: hidden;
+}
+
+.dm-ide-sidebar {
+    width: 72px;
+    background: #080d18;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 4px 3px;
+    font-size: 0.54rem;
+    color: #64748b;
+    line-height: 1.45;
+    user-select: none;
+}
+
+.dm-tree-item {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 3px;
+    border-radius: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dm-tree-item.active {
+    color: #f8fafc;
+    background: rgba(99, 102, 241, 0.2);
+}
+
+.folder-arrow {
+    font-size: 0.52rem;
+    color: #475569;
+}
+.file-icon {
+    font-size: 0.6rem;
+}
+
+.dm-ide-editor {
+    flex: 1;
+    padding: 4px 7px;
+    font-size: 0.57rem;
+    line-height: 1.34;
+    color: #cbd5e1;
+    overflow: hidden !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+.dm-ide-editor::-webkit-scrollbar,
+.dm-ide-body::-webkit-scrollbar,
+.dm-laptop-screen::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+.dm-code-lines {
+    display: flex;
+    flex-direction: column;
+}
+
+.code-line {
+    display: flex;
+    align-items: baseline;
+    white-space: pre;
+}
+
+.line-num {
+    width: 16px;
+    color: #475569;
+    text-align: right;
+    margin-right: 10px;
+    user-select: none;
+    font-size: 0.62rem;
+}
+
+.c-keyword {
+    color: #c084fc;
+    font-weight: 600;
+}
+.c-brace {
+    color: #94a3b8;
+}
+.c-tag {
+    color: #f43f5e;
+}
+.c-attr {
+    color: #38bdf8;
+}
+.c-string {
+    color: #34d399;
+}
+.c-bool {
+    color: #f59e0b;
+}
+
+.active-line {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.dm-code-cursor {
+    color: #38bdf8;
+    font-weight: 700;
+    margin-left: 2px;
+    animation: dmBlink 1s step-end infinite;
+}
+
+@keyframes dmBlink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+/* IDE Bottom Integrated Terminal */
+.dm-ide-terminal {
+    background: #060913;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 3px 8px;
+    font-size: 0.55rem;
+}
+
+.term-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3px;
+}
+
+.term-title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    font-weight: 700;
+}
+
+.term-active-pill {
+    font-size: 0.54rem;
+    padding: 1px 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    color: #38bdf8;
+}
+
+.term-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.56rem;
+    color: #34d399;
+}
+
+.term-action-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 6px #10b981;
+}
+
+.term-output {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.4;
+}
+
+.term-cmd {
+    color: #f8fafc;
+    font-weight: 600;
+}
+.prompt-sym {
+    color: #38bdf8;
+    margin-right: 4px;
+}
+.term-msg {
+    color: #94a3b8;
+}
+.term-link {
+    color: #38bdf8;
+    text-decoration: underline;
+}
+
+/* IDE Status Bar */
+.dm-ide-statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #04070e;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 2px 8px;
+    font-size: 0.52rem;
+    color: #64748b;
+}
+
+.status-left,
+.status-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.git-icon {
+    color: #f43f5e;
+    font-weight: 700;
+}
+.status-ok {
+    color: #34d399;
+}
+
+/* Laptop Chassis / Keyboard Deck Base */
+.dm-laptop-base {
+    position: relative;
+    width: 106%;
+    margin-left: -3%;
+    height: 14px;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 60%, #090d16 100%);
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dm-laptop-base-top {
+    position: relative;
+    width: 100%;
+    height: 4px;
+}
+
+.dm-laptop-notch {
+    width: 64px;
+    height: 4px;
+    background: #334155;
+    border-radius: 0 0 5px 5px;
+    margin: 0 auto;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.dm-laptop-base-lip {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.25) 50%,
+        transparent
+    );
+}
+
+/* ==========================================================================
+   Orbiting Technology Badges Ecosystem
+   ========================================================================== */
+.dm-orbit-ecosystem {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.dm-orbit-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: var(--dm-radius-pill);
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+        0 8px 24px -4px rgba(15, 23, 42, 0.12),
+        0 0 1px rgba(15, 23, 42, 0.15);
+    font-family: var(--dm-font-sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #0f172a;
+    cursor: pointer;
+    pointer-events: auto;
+    user-select: none;
+    transform: translate(-50%, -50%);
+    will-change: transform, opacity, scale;
+    transition:
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.dm-orbit-badge:hover {
+    border-color: rgba(99, 102, 241, 0.6);
+    box-shadow:
+        0 16px 36px -4px rgba(15, 23, 42, 0.22),
+        0 0 24px rgba(99, 102, 241, 0.35);
+    z-index: 60 !important;
+}
+
+/* Solar System Hierarchical Track Accents */
+.dm-orbit-badge.track-1 {
+    border-color: rgba(6, 182, 212, 0.38);
+    box-shadow:
+        0 6px 20px -3px rgba(6, 182, 212, 0.16),
+        0 0 1px rgba(15, 23, 42, 0.15);
+}
+
+.dm-orbit-badge.track-1:hover {
+    border-color: rgba(6, 182, 212, 0.85);
+    box-shadow:
+        0 16px 36px -4px rgba(6, 182, 212, 0.3),
+        0 0 24px rgba(6, 182, 212, 0.45);
+}
+
+.dm-orbit-badge.track-2 {
+    border-color: rgba(99, 102, 241, 0.38);
+    box-shadow:
+        0 6px 20px -3px rgba(99, 102, 241, 0.16),
+        0 0 1px rgba(15, 23, 42, 0.15);
+}
+
+.dm-orbit-badge.track-2:hover {
+    border-color: rgba(99, 102, 241, 0.85);
+    box-shadow:
+        0 16px 36px -4px rgba(99, 102, 241, 0.3),
+        0 0 24px rgba(99, 102, 241, 0.45);
+}
+
+.dm-orbit-badge.track-3 {
+    border-color: rgba(168, 85, 247, 0.38);
+    box-shadow:
+        0 6px 20px -3px rgba(168, 85, 247, 0.16),
+        0 0 1px rgba(15, 23, 42, 0.15);
+}
+
+.dm-orbit-badge.track-3:hover {
+    border-color: rgba(168, 85, 247, 0.85);
+    box-shadow:
+        0 16px 36px -4px rgba(168, 85, 247, 0.3),
+        0 0 24px rgba(168, 85, 247, 0.45);
+}
+
+.dm-badge-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* Controlled Authentic Brand Colors for Icons */
+.icon-react {
+    color: #06b6d4;
+}
+.icon-laravel {
+    color: #ef4444;
+}
+.icon-python {
+    color: #3b82f6;
+}
+.icon-vue {
+    color: #10b981;
+}
+.icon-js {
+    font-size: 0.6rem;
+    font-weight: 800;
+    background: #f59e0b;
+    color: #000000;
+    padding: 1px 3px;
+    border-radius: 3px;
+}
+.icon-html {
+    color: #ea580c;
+    font-size: 0.65rem;
+    font-weight: 800;
+}
+.icon-php {
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: #4f46e5;
+    background: rgba(99, 102, 241, 0.12);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+.icon-mysql {
+    color: #0284c7;
+}
+.icon-node {
+    color: #16a34a;
+}
+.icon-tailwind {
+    color: #06b6d4;
+}
+.icon-git {
+    color: #f43f5e;
+}
+.icon-css {
+    color: #2563eb;
+    font-weight: 800;
+}
+.icon-bootstrap {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: #7c3aed;
+    background: rgba(124, 58, 237, 0.12);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+.icon-flutter {
+    color: #0284c7;
+}
+
+.dm-badge-text {
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 1199.98px) {
+    .dm-hero-title {
+        font-size: 3.2rem;
+    }
+    .dm-float-card-1 {
+        left: -10px;
+    }
+    .dm-float-card-2 {
+        right: -10px;
+    }
+    .dm-float-card-3 {
+        left: -10px;
+    }
+    .dm-float-card-4 {
+        right: -10px;
+    }
+    .dm-float-card-5 {
+        right: -20px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .dm-hero {
+        margin: 8px 12px 20px 12px !important;
+        border-radius: 22px !important;
+        padding-top: 75px;
+        padding-bottom: 50px;
+        min-height: auto;
+    }
+
+    .min-vh-hero {
+        min-height: auto;
+    }
+
+    .dm-hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .dm-hero-eyebrow-wrap {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .dm-hero-eyebrow.dm-hero-eyebrow-v2 {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .dm-hero-title,
+    .dm-hero-title.dm-hero-title-v2 {
+        font-size: 2.6rem;
+        line-height: 1.25;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .dm-title-row {
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+    }
+
+    .dm-title-row.dm-title-row-1 {
+        justify-content: center;
+    }
+
+    .dm-hero-description,
+    .dm-hero-description.dm-hero-description-v2 {
+        font-size: 1.05rem;
+        max-width: 540px;
+        text-align: center;
+        align-items: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .dm-hero-actions {
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .dm-hero-trust {
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .dm-hero-visual-col {
+        margin-top: 36px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .dm-workstation-scene {
+        min-height: 420px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .dm-laptop-wrap {
+        max-width: 420px;
+    }
+
+    /* Hide less essential badges on tablet for visual balance */
+    .dm-orbit-badge.badge-flutter,
+    .dm-orbit-badge.badge-bootstrap {
+        display: none !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .dm-hero {
+        margin: 6px 6px 16px 6px !important;
+        border-radius: 18px !important;
+        padding-top: 68px;
+        padding-bottom: 35px;
+        overflow-x: hidden;
+    }
+
+    .dm-hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-left: 2px;
+        padding-right: 2px;
+        max-width: 100%;
+    }
+
+    /* Single-line sleek compact pill badge centered */
+    .dm-hero-eyebrow-wrap {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .dm-hero-eyebrow.dm-hero-eyebrow-v2 {
+        display: inline-flex;
+        flex-wrap: nowrap !important;
+        white-space: nowrap !important;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 10px 3px 4px;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 16px;
+    }
+
+    .dm-eyebrow-badge-pill {
+        padding: 2px 8px;
+        font-size: 0.68rem;
+    }
+
+    .dm-eyebrow-badge-label {
+        font-size: 0.74rem;
+    }
+
+    .dm-eyebrow-badge-tag {
+        font-size: 0.64rem;
+        padding: 1px 5px;
+    }
+
+    /* Responsive headline scaling and centered */
+    .dm-hero-title,
+    .dm-hero-title.dm-hero-title-v2 {
+        font-size: clamp(1.42rem, 6.2vw, 1.78rem);
+        line-height: 1.25;
+        letter-spacing: -0.03em;
+        gap: 6px;
+        max-width: 100%;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .dm-title-row {
+        max-width: 100%;
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+    }
+
+    .dm-title-row.dm-title-row-1 {
+        gap: 0.16em;
+        flex-wrap: nowrap;
+        justify-content: center;
+    }
+
+    .dm-title-line-sell {
+        gap: 0.14em;
+    }
+
+    .dm-title-sticker-box {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        margin-left: 0.1em;
+        flex-shrink: 0;
+    }
+
+    .dm-title-sticker-box svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .dm-title-sticker-pill {
+        padding: 0.08em 0.36em;
+        border-radius: 8px;
+        max-width: 100%;
+    }
+
+    .dm-hero-rotating-text {
+        max-width: 100%;
+        height: 1.25em;
+    }
+
+    .dm-hero-description,
+    .dm-hero-description.dm-hero-description-v2 {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+        align-items: center;
+    }
+
+    .dm-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .dm-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .dm-hero-trust {
+        flex-wrap: wrap;
+        gap: 18px;
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .dm-trust-divider {
+        display: none;
+    }
+
+    /* Workstation on mobile: compact dimensions and zero overflow */
+    .dm-workstation-scene {
+        min-height: 330px;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .dm-laptop-wrap {
+        max-width: 300px;
+    }
+
+    .dm-ide-sidebar {
+        display: none;
+    }
+
+    .dm-ide-body {
+        min-height: 120px;
+    }
+
+    .code-line:nth-child(n + 8) {
+        display: none;
+    }
+
+    /* Show only 7 essential badges on mobile as instructed: HTML, CSS, JS, PHP, Laravel, React, MySQL */
+    .dm-orbit-badge.badge-python,
+    .dm-orbit-badge.badge-vue,
+    .dm-orbit-badge.badge-node,
+    .dm-orbit-badge.badge-tailwind,
+    .dm-orbit-badge.badge-git,
+    .dm-orbit-badge.badge-bootstrap,
+    .dm-orbit-badge.badge-flutter {
+        display: none !important;
+    }
+
+    .dm-orbit-badge {
+        padding: 4px 8px;
+        font-size: 0.65rem;
+        gap: 4px;
+    }
+
+    .dm-badge-icon {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion Query
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .dm-orb,
+    .dm-glyph,
+    .dm-pulse-ring,
+    .dm-workstation-scene,
+    .dm-laptop-wrap,
+    .dm-orbit-badge,
+    .dm-workstation-glow {
+        animation: none !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   GLOBAL CUSTOM CURSOR SYSTEM (Ultra-Stylish & High-Tech)
+   ========================================================================== */
+.dm-cursor-aura,
+.dm-cursor-ring,
+.dm-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    opacity: 0;
+    will-change: transform, opacity;
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    /* Hide native cursor only on desktop/pointer-enabled devices */
+    body,
+    a,
+    button,
+    [role="button"],
+    .dm-btn,
+    .dm-orbit-badge,
+    .nav-link,
+    .dropdown-item,
+    .form-control,
+    .btn {
+        cursor: none !important;
+    }
+
+    /* 1. Luminous Trailing Atmospheric Aura (Ambient Nebula) */
+    .dm-cursor-aura {
+        display: block;
+        width: 68px;
+        height: 68px;
+        margin-top: -34px;
+        margin-left: -34px;
+        background: radial-gradient(
+            circle,
+            rgba(99, 102, 241, 0.14) 0%,
+            rgba(168, 85, 247, 0.06) 45%,
+            transparent 72%
+        );
+        filter: blur(14px);
+        z-index: 999990;
+        transition:
+            width 0.35s ease,
+            height 0.35s ease,
+            margin 0.35s ease,
+            opacity 0.25s ease,
+            visibility 0.25s ease;
+    }
+
+    /* 2. Precision Central Glow Dot with Radial Lens Core */
+    .dm-cursor-dot {
+        display: block;
+        width: 6px;
+        height: 6px;
+        margin-top: -3px;
+        margin-left: -3px;
+        background: radial-gradient(
+            circle at 35% 35%,
+            #ffffff 20%,
+            #38bdf8 55%,
+            #6366f1 100%
+        );
+        box-shadow:
+            0 0 10px rgba(56, 189, 248, 0.9),
+            0 0 4px #6366f1;
+        z-index: 999999;
+        transition: opacity 0.25s ease;
+    }
+
+    /* 3. Aerodynamic Crystal-Clear Trailing Ring - ZERO BLUR EVER */
+    .dm-cursor-ring {
+        display: block;
+        width: 34px;
+        height: 34px;
+        margin-top: -17px;
+        margin-left: -17px;
+        border: 1.5px solid rgba(99, 102, 241, 0.48);
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: 0 0 16px rgba(99, 102, 241, 0.18);
+        z-index: 999995;
+        transition:
+            width 0.25s cubic-bezier(0.2, 0, 0.2, 1),
+            height 0.25s cubic-bezier(0.2, 0, 0.2, 1),
+            margin 0.25s cubic-bezier(0.2, 0, 0.2, 1),
+            border-color 0.25s ease,
+            box-shadow 0.25s ease,
+            opacity 0.3s ease;
+    }
+
+    /* Interactive Elements Hover State: Razor-Sharp Luminous Reticle with 100% Transparency */
+    .dm-cursor-ring.is-hovering {
+        width: 48px;
+        height: 48px;
+        margin-top: -24px;
+        margin-left: -24px;
+        border: 1.5px solid rgba(168, 85, 247, 0.9) !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow:
+            0 0 20px rgba(168, 85, 247, 0.4),
+            inset 0 0 8px rgba(168, 85, 247, 0.12) !important;
+    }
+
+    .dm-cursor-dot.is-hovering {
+        background: radial-gradient(
+            circle at 35% 35%,
+            #ffffff 30%,
+            #a855f7 70%,
+            #6366f1 100%
+        ) !important;
+        box-shadow:
+            0 0 12px rgba(168, 85, 247, 0.95),
+            0 0 4px #a855f7 !important;
+        transform: scale(0.65) !important;
+    }
+
+    /* Text Reveal Target Hover State: Expands ring with dual cyan/magenta glow */
+    .dm-cursor-ring.is-reveal-hover {
+        width: 58px;
+        height: 58px;
+        margin-top: -29px;
+        margin-left: -29px;
+        border: 1.5px solid rgba(56, 189, 248, 0.95) !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow:
+            0 0 24px rgba(56, 189, 248, 0.5),
+            0 0 10px rgba(168, 85, 247, 0.4) !important;
+    }
+
+    .dm-cursor-dot.is-reveal-hover {
+        background: radial-gradient(
+            circle at 35% 35%,
+            #ffffff 40%,
+            #38bdf8 70%,
+            #c026d3 100%
+        ) !important;
+        box-shadow:
+            0 0 14px rgba(56, 189, 248, 1),
+            0 0 6px #c026d3 !important;
+        transform: scale(0.8) !important;
+    }
+
+    /* Completely remove aura blurriness/fog over interactive elements */
+    .dm-cursor-aura.is-hovering,
+    .dm-cursor-aura.is-reveal-hover {
+        opacity: 0 !important;
+        visibility: hidden !important;
+    }
+
+    /* Active Click State: Dynamic Shockwave Contraction */
+    .dm-cursor-ring.is-active {
+        width: 24px;
+        height: 24px;
+        margin-top: -12px;
+        margin-left: -12px;
+        border-color: #38bdf8;
+        background: rgba(56, 189, 248, 0.15) !important;
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+    }
+
+    .dm-cursor-dot.is-active {
+        transform: scale(1.6);
+        background: #38bdf8;
+        box-shadow: 0 0 14px #38bdf8;
+    }
+}
+
+/* Subtle Hero Dynamic Cursor Radial Glow Spotlight */
+.dm-hero-spotlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 540px;
+    height: 540px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+        circle,
+        rgba(99, 102, 241, 0.08) 0%,
+        rgba(56, 189, 248, 0.035) 45%,
+        transparent 70%
+    );
+    filter: blur(48px);
+    opacity: 0;
+    transform: translate3d(-270px, -270px, 0);
+    will-change: transform, opacity;
+    transition: opacity 0.5s ease;
+    z-index: 1;
+}
+
+/* Accessibility: Disable Custom Cursor on Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .dm-cursor-dot,
+    .dm-cursor-ring,
+    .dm-hero-spotlight {
+        display: none !important;
+    }
+
+    .dm-hero-rotating-text {
+        overflow: visible !important;
+    }
+
+    .dm-rotating-phrase {
+        transform: none !important;
+        opacity: 1 !important;
+    }
+
+    body,
+    a,
+    button,
+    [role="button"] {
+        cursor: auto !important;
+    }
+}
+
+/* ==========================================================================
+   FEATURED PROJECTS SECTION STYLING (DEV-MARKET LITE)
+   Theme: Apple / Supaste Minimalist Neo-Card Design with Dynamic Island Notch
+   Architecture: High-Conversion Marketplace Grid with Glassmorphic Elements
+   ========================================================================== */
+.dm-featured-projects {
+    position: relative;
+    margin: 0 16px 0 16px !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    box-shadow:
+        0 15px 35px -15px rgba(15, 23, 42, 0.04),
+        0 0 1px rgba(15, 23, 42, 0.08) !important;
+    padding: 36px 0 70px 0;
+    /* Ambient Sky-Blue & Lavender Gradient seamlessly continuous from hero bottom */
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(125, 211, 252, 0.35) 0%,
+            rgba(168, 85, 247, 0.08) 50%,
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse at 85% 25%,
+            rgba(125, 211, 252, 0.35) 0%,
+            rgba(186, 230, 253, 0.12) 45%,
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse at 15% 70%,
+            rgba(199, 210, 254, 0.35) 0%,
+            rgba(224, 231, 255, 0.1) 45%,
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(216, 180, 254, 0.25) 0%,
+            transparent 60%
+        ),
+        linear-gradient(
+            180deg,
+            #e6f2fd 0%,
+            #eaf4fd 15%,
+            #edf5fc 40%,
+            #e4f0fc 70%,
+            #dbeafe 100%
+        );
+    overflow: hidden;
+    isolation: isolate;
+    z-index: 10;
+}
+
+/* Ambient Subtle Lighting Orbs */
+.dm-featured-glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(90px);
+    opacity: 0.55;
+    z-index: 1;
+}
+
+.dm-featured-glow-left {
+    top: 15%;
+    left: -10%;
+    width: 580px;
+    height: 580px;
+    background: radial-gradient(
+        circle,
+        rgba(96, 165, 250, 0.28) 0%,
+        rgba(147, 197, 253, 0.1) 50%,
+        transparent 75%
+    );
+}
+
+.dm-featured-glow-right {
+    top: 35%;
+    right: -10%;
+    width: 620px;
+    height: 620px;
+    background: radial-gradient(
+        circle,
+        rgba(56, 189, 248, 0.32) 0%,
+        rgba(165, 180, 252, 0.15) 50%,
+        transparent 75%
+    );
+}
+
+.dm-featured-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+}
+
+/* --------------------------------------------------------------------------
+   Unique Stylish Coding Watermarks for Featured Projects
+   -------------------------------------------------------------------------- */
+.dm-featured-bg-symbols {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.dm-featured-symbol {
+    position: absolute;
+    font-family: var(--dm-font-mono, "SF Mono", Monaco, Consolas, "Liberation Mono", Menlo, Courier, monospace);
+    font-weight: 700;
+    user-select: none;
+    letter-spacing: -0.01em;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.dm-featured-symbol.feat-sym-const {
+    top: 6%;
+    left: 3%;
+    font-size: 1.15rem;
+    color: #2563eb;
+    opacity: 0.07;
+    transform: rotate(-3deg);
+}
+
+.dm-featured-symbol.feat-sym-brackets {
+    top: 4%;
+    right: 5%;
+    font-size: 3rem;
+    color: #6366f1;
+    opacity: 0.06;
+    transform: rotate(5deg);
+}
+
+.dm-featured-symbol.feat-sym-query {
+    top: 38%;
+    left: -2%;
+    font-size: 1.05rem;
+    color: #0284c7;
+    opacity: 0.055;
+    letter-spacing: 0.05em;
+    transform: rotate(-1deg);
+}
+
+.dm-featured-symbol.feat-sym-arrow {
+    bottom: 25%;
+    left: 6%;
+    font-size: 4rem;
+    color: #8b5cf6;
+    opacity: 0.06;
+    transform: rotate(-8deg);
+}
+
+.dm-featured-symbol.feat-sym-async {
+    bottom: 8%;
+    left: 20%;
+    font-size: 1.2rem;
+    color: #4f46e5;
+    opacity: 0.065;
+}
+
+.dm-featured-symbol.feat-sym-tag {
+    top: 42%;
+    right: 2%;
+    font-size: 2.8rem;
+    color: #0ea5e9;
+    opacity: 0.055;
+    transform: rotate(6deg);
+}
+
+.dm-featured-symbol.feat-sym-git {
+    bottom: 12%;
+    right: 4%;
+    font-size: 1.1rem;
+    color: #10b981;
+    opacity: 0.065;
+}
+
+/* ==========================================================================
+   SECTION HEADER
+   ========================================================================== */
+.dm-featured-header {
+    max-width: 680px;
+    margin: 0 auto 38px auto;
+}
+
+.dm-featured-eyebrow-wrap {
+    margin-bottom: 12px;
+}
+
+.dm-featured-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 16px;
+    font-family: var(--dm-font-mono, monospace);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #0f172a;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 9999px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.dm-eyebrow-sparkle {
+    color: #3b82f6;
+    font-size: 0.85rem;
+}
+
+.dm-featured-title {
+    font-family: var(--dm-font-sans);
+    font-size: clamp(2.1rem, 3.4vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.18;
+    color: #0f172a;
+    margin-bottom: 14px;
+}
+
+.dm-featured-title-gradient {
+    background: linear-gradient(135deg, #0284c7 0%, #4f46e5 50%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dm-featured-description {
+    font-family: var(--dm-font-sans);
+    font-size: 1.05rem;
+    line-height: 1.62;
+    color: #475569;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   FILTER / CATEGORY CONTROLS (MATCHING REFERENCE IMAGE 1 PILL AESTHETICS)
+   ========================================================================== */
+.dm-project-filter-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 52px;
+}
+
+.dm-project-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-radius: 9999px;
+    box-shadow:
+        0 10px 30px -4px rgba(15, 23, 42, 0.07),
+        0 2px 6px rgba(0, 0, 0, 0.03);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.dm-project-filter::-webkit-scrollbar {
+    display: none;
+}
+
+.dm-project-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    font-family: var(--dm-font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #475569;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+}
+
+.dm-project-filter-btn:hover {
+    color: #0f172a;
+    background: #f1f5f9;
+}
+
+/* Active Category Pill: Solid Deep Black with Crisp White Text (Matching Image 1 [1 device]) */
+.dm-project-filter-btn.active {
+    color: #ffffff !important;
+    background: #000000 !important;
+    border-color: #000000 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important;
+}
+
+.dm-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.dm-project-filter-btn:not(.active) .dm-filter-count {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* ==========================================================================
+   PROJECT CARDS (MATCHING REFERENCE IMAGE 1 EXACT ARCHITECTURE)
+   ========================================================================== */
+.dm-project-grid {
+    position: relative;
+    min-height: 520px;
+}
+
+.dm-project-col {
+    transition:
+        transform 0.35s ease,
+        opacity 0.35s ease;
+    will-change: transform, opacity;
+}
+/* Apple / Supaste Pure White Neo-Card */
+.dm-project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 28px;
+    box-shadow:
+        0 14px 34px -8px rgba(15, 23, 42, 0.07),
+        0 2px 8px -2px rgba(15, 23, 42, 0.03);
+    overflow: hidden;
+    transition:
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.25s ease;
+    will-change: transform, box-shadow;
+    padding: 0 20px 22px 20px;
+}
+
+/* Clickable overlay anchor covering entire card */
+.dm-card-anchor {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: 28px;
+}
+
+/* Card Hover Elevation (Tasteful, translateY(-4px) and soft shadow without aggressive glow) */
+.dm-project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow:
+        0 20px 42px -10px rgba(15, 23, 42, 0.12),
+        0 6px 18px -4px rgba(79, 70, 229, 0.08);
+}
+
+/* ==========================================================================
+   TOP DYNAMIC ISLAND / APPLE NOTCH TAB
+   ========================================================================== */
+.dm-card-notch-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-top: 0;
+    margin-bottom: 16px;
+    z-index: 6;
+}
+
+.dm-card-notch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px 9px 12px;
+    background: #09090b;
+    color: #ffffff;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.22);
+}
+
+/* Concave Fillet Wings Connecting Notch to Top Card Border (Smooth Inward Cutout) */
+.dm-card-notch::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -14px;
+    width: 15px;
+    height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='14' viewBox='0 0 15 14'%3E%3Cpath d='M0,0 C7.5,0 14,6.2 14,14 L15,14 L15,0 Z' fill='%2309090b'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 15px 14px;
+    pointer-events: none;
+}
+
+.dm-card-notch::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -14px;
+    width: 15px;
+    height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='14' viewBox='0 0 15 14'%3E%3Cpath d='M15,0 C7.5,0 1,6.2 1,14 L0,14 L0,0 Z' fill='%2309090b'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 15px 14px;
+    pointer-events: none;
+}
+
+/* Notch App Squircle Icon */
+.dm-notch-app-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    color: #ffffff;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.dm-notch-app-icon.dm-icon-ai-saas {
+    background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+}
+
+.dm-notch-app-icon.dm-icon-ecommerce {
+    background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+}
+
+.dm-notch-app-icon.dm-icon-portfolio {
+    background: linear-gradient(135deg, #06b6d4 0%, #059669 100%);
+}
+
+/* Glossy glass reflection on squircle */
+.dm-squircle-gloss {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    pointer-events: none;
+}
+
+.dm-notch-title {
+    font-family: var(--dm-font-sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.dm-notch-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    border-radius: 9999px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.dm-notch-badge-featured {
+    background: rgba(168, 85, 247, 0.25);
+    color: #d8b4fe;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+.dm-notch-badge-verified {
+    background: rgba(16, 185, 129, 0.22);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+/* ==========================================================================
+   CARD BODY & VERTICAL RHYTHM
+   ========================================================================== */
+.dm-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* ==========================================================================
+   1. PROJECT PREVIEW (40–45% Visual Attention, Crisp Browser Mockup)
+   ========================================================================== */
+.dm-project-thumbnail-wrap {
+    margin-bottom: 14px;
+    width: 100%;
+}
+
+.dm-project-thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9.6;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow:
+        0 4px 12px -2px rgba(15, 23, 42, 0.06),
+        0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.dm-project-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: center center;
+    backface-visibility: hidden;
+}
+
+.dm-project-card:hover .dm-project-thumb-img {
+    transform: scale(1.02);
+}
+
+/* 2. LIVE PREVIEW BADGE */
+.dm-thumb-overlay {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.dm-thumb-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3.5px 9px;
+    background: rgba(15, 23, 42, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #f8fafc;
+    font-family: var(--dm-font-sans);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.dm-thumb-pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: dmPulseGreen 2s infinite;
+}
+
+@keyframes dmPulseGreen {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+/* ==========================================================================
+   3. TECHNOLOGY BADGES
+   ========================================================================== */
+.dm-tech-stack-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    min-height: 28px;
+}
+
+.dm-tech-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    font-family: var(--dm-font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #475467;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    letter-spacing: 0.01em;
+    user-select: none;
+    cursor: default;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dm-tech-tag:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #1e293b;
+}
+
+.dm-tech-tag-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #6366f1;
+    opacity: 0.85;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Technology-Specific Subtle Dots */
+.dm-tech-laravel .dm-tech-tag-dot { background: #f43f5e; }
+.dm-tech-php .dm-tech-tag-dot { background: #6366f1; }
+.dm-tech-mysql .dm-tech-tag-dot { background: #0284c7; }
+.dm-tech-react .dm-tech-tag-dot { background: #06b6d4; }
+.dm-tech-nodejs .dm-tech-tag-dot { background: #16a34a; }
+.dm-tech-mongodb .dm-tech-tag-dot { background: #10b981; }
+.dm-tech-bootstrap .dm-tech-tag-dot { background: #7c3aed; }
+.dm-tech-python .dm-tech-tag-dot { background: #3b82f6; }
+
+/* ==========================================================================
+   4. PRICE AREA & DISCOUNT BADGE
+   ========================================================================== */
+.dm-price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.dm-main-price {
+    font-family: var(--dm-font-sans);
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: #09090b;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.dm-old-price {
+    font-family: var(--dm-font-sans);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-decoration: line-through;
+    letter-spacing: -0.01em;
+}
+
+.dm-discount-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    font-family: var(--dm-font-sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #047857;
+    background: #ecfdf5;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 9999px;
+    line-height: 1.2;
+}
+
+/* ==========================================================================
+   5. PROJECT TITLE & 6. DESCRIPTION
+   ========================================================================== */
+.dm-project-info {
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.dm-project-title {
+    font-family: var(--dm-font-sans);
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.dm-project-description {
+    font-family: var(--dm-font-sans);
+    font-size: 0.83rem;
+    color: #64748b;
+    line-height: 1.45;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.9em;
+}
+
+/* ==========================================================================
+   7. RATING + SALES METADATA ROW
+   ========================================================================== */
+.dm-card-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0 10px 0;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+    font-family: var(--dm-font-sans);
+    font-size: 0.78rem;
+}
+
+.dm-card-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dm-rating-stars {
+    color: #f59e0b;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.dm-rating-val {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.dm-meta-bullet {
+    color: #cbd5e1;
+    font-size: 0.75rem;
+}
+
+.dm-card-sales {
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   8. VALUE FEATURE HIGHLIGHTS (Compact 3 Items)
+   ========================================================================== */
+.dm-feature-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.dm-checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--dm-font-sans);
+    font-size: 0.81rem;
+    font-weight: 500;
+    color: #334155;
+    line-height: 1.35;
+}
+
+.dm-check-circle-icon {
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   9. VIEW PROJECT CTA BUTTON (Normal: Dark, Hover: Soft Gradient & Glow)
+   ========================================================================== */
+.dm-card-cta-wrap {
+    margin-top: auto;
+    width: 100%;
+}
+
+.dm-card-cta-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 20px;
+    background: #09090b;
+    color: #ffffff;
+    border-radius: 9999px;
+    font-family: var(--dm-font-sans);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    transition:
+        background 0.3s ease,
+        transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.25s ease;
+    overflow: hidden;
+}
+
+.dm-card-anchor:hover ~ .dm-card-body .dm-card-cta-btn,
+.dm-project-card:hover .dm-card-cta-btn {
+    background: linear-gradient(135deg, #18181b 0%, #312e81 60%, #1e1b4b 100%);
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 20px -4px rgba(79, 70, 229, 0.35),
+        0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.dm-cta-icon {
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.dm-cta-text {
+    color: #ffffff;
+}
+
+.dm-cta-arrow {
+    display: inline-block;
+    font-size: 1.05rem;
+    line-height: 1;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    color: #ffffff;
+}
+
+.dm-card-anchor:hover ~ .dm-card-body .dm-cta-arrow,
+.dm-project-card:hover .dm-cta-arrow {
+    transform: translateX(3px);
+}
+
+/* ==========================================================================
+   18. PREFERS-REDUCED-MOTION SUPPORT
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .dm-project-card,
+    .dm-project-thumb-img,
+    .dm-card-cta-btn,
+    .dm-cta-arrow,
+    .dm-thumb-pulse {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+/* Empty State */
+.dm-filter-empty {
+    padding: 50px 20px;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+.dm-empty-icon {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.dm-empty-title {
+    font-family: var(--dm-font-sans);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.dm-empty-desc {
+    font-family: var(--dm-font-sans);
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   BOTTOM CTA SECTION
+   ========================================================================== */
+.dm-featured-cta {
+    margin-top: 56px;
+}
+
+.dm-featured-cta-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px 40px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(248, 250, 252, 0.94) 100%
+    );
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-radius: 22px;
+    box-shadow:
+        0 10px 30px -4px rgba(15, 23, 42, 0.05),
+        0 1px 3px rgba(0, 0, 0, 0.02);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.dm-cta-title {
+    font-family: var(--dm-font-sans);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+}
+
+.dm-cta-subtext {
+    font-family: var(--dm-font-sans);
+    font-size: 0.95rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.dm-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.dm-cta-btn .dm-btn-icon {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dm-cta-btn:hover .dm-btn-icon {
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   RESPONSIVENESS & MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 991.98px) {
+    .dm-hero {
+        margin: 8px 12px 0 12px !important;
+        border-top-left-radius: 24px !important;
+        border-top-right-radius: 24px !important;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+    }
+
+    .dm-featured-projects {
+        padding: 70px 0 50px 0;
+        margin: 0 12px 0 12px !important;
+        border-top-left-radius: 0 !important;
+        border-top-right-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        border-bottom: none !important;
+    }
+
+    .dm-featured-cta-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 24px;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .dm-hero {
+        margin: 6px 10px 0 10px !important;
+        border-top-left-radius: 20px !important;
+        border-top-right-radius: 20px !important;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+    }
+
+    .dm-featured-projects {
+        padding: 50px 0 40px 0;
+        margin: 0 10px 0 10px !important;
+        border-top-left-radius: 0 !important;
+        border-top-right-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        border-bottom: none !important;
+    }
+
+    .dm-featured-title {
+        font-size: 2rem;
+    }
+
+    .dm-project-filter {
+        padding: 4px;
+        gap: 4px;
+    }
+
+    .dm-project-filter-btn {
+        padding: 6px 14px;
+        font-size: 0.8rem;
+    }
+
+    .dm-project-preview {
+        height: 185px;
+    }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .dm-project-card,
+    .dm-mockup-window,
+    .dm-preview-glow,
+    .dm-project-col {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .dm-project-card:hover {
+        transform: none !important;
+    }
+}
+
+/* ==========================================================================
+   TECHNOLOGY EXPLORER SECTION (DEV-MARKET LITE)
+   Theme: Modern Developer Ecosystem, Glassmorphism, Interactive Discovery
+   Section: #technology-explorer
+   ========================================================================== */
+.dm-tech-explorer {
+    position: relative;
+    margin: 0 16px 0 16px !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    box-shadow:
+        0 15px 35px -15px rgba(15, 23, 42, 0.04),
+        0 0 1px rgba(15, 23, 42, 0.08) !important;
+    padding: 30px 0 50px 0;
+    /* Soft continuous blend connecting seamlessly from featured projects to how-it-works */
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(216, 180, 254, 0.28) 0%, rgba(168, 85, 247, 0.08) 35%, transparent 65%),
+        radial-gradient(ellipse at 15% 35%, rgba(56, 189, 248, 0.14) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 55%, rgba(129, 140, 248, 0.14) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 100%, rgba(224, 231, 255, 0.3) 0%, transparent 60%),
+        linear-gradient(180deg, #dbeafe 0%, #edf5fd 18%, #f8fafc 45%, #ffffff 80%, #f6f9fc 100%);
+    overflow: hidden;
+    isolation: isolate;
+    z-index: 10;
+}
+
+/* Background Ambient Lighting Orbs */
+.dm-tech-glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(100px);
+    opacity: 0.5;
+    z-index: 1;
+}
+
+.dm-tech-glow-1 {
+    top: 10%;
+    left: -5%;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(147, 197, 253, 0.1) 60%, transparent 80%);
+}
+
+.dm-tech-glow-2 {
+    bottom: 5%;
+    right: -5%;
+    width: 560px;
+    height: 560px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, rgba(56, 189, 248, 0.1) 60%, transparent 80%);
+}
+
+/* Watermark Background Glyphs */
+.dm-tech-watermark-glyphs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.dm-tech-glyph {
+    position: absolute;
+    font-family: var(--dm-font-mono, monospace);
+    font-weight: 700;
+    color: #4f46e5;
+    opacity: 0.045;
+    user-select: none;
+    line-height: 1;
+}
+
+.glyph-c1 { top: 12%; left: 8%; font-size: 4rem; }
+.glyph-c2 { top: 22%; right: 9%; font-size: 5rem; }
+.glyph-c3 { bottom: 25%; left: 5%; font-size: 4.5rem; }
+.glyph-c4 { bottom: 18%; right: 12%; font-size: 5rem; }
+.glyph-c5 { top: 48%; left: 48%; font-size: 6rem; opacity: 0.025; }
+
+.dm-tech-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+}
+
+/* ==========================================================================
+   HEADER SECTION
+   ========================================================================== */
+.dm-tech-header {
+    max-width: 720px;
+    margin: 0 auto 36px auto;
+}
+
+.dm-tech-eyebrow-wrap {
+    margin-bottom: 12px;
+}
+
+.dm-tech-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 16px;
+    font-family: var(--dm-font-mono, monospace);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #0f172a;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 9999px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.dm-tech-title {
+    font-family: var(--dm-font-sans);
+    font-size: clamp(2.1rem, 3.4vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.18;
+    color: #0f172a;
+    margin-bottom: 14px;
+}
+
+.dm-tech-title-gradient {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #0284c7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dm-tech-description {
+    font-family: var(--dm-font-sans);
+    font-size: 1.05rem;
+    line-height: 1.62;
+    color: #475569;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   CATEGORY NAVIGATION PILLS
+   ========================================================================== */
+.dm-tech-categories-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 42px;
+}
+
+.dm-tech-categories {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-radius: 9999px;
+    box-shadow:
+        0 10px 30px -4px rgba(15, 23, 42, 0.07),
+        0 2px 6px rgba(0, 0, 0, 0.03);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.dm-tech-categories::-webkit-scrollbar {
+    display: none;
+}
+
+.dm-tech-category-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 20px;
+    font-family: var(--dm-font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #475569;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+}
+
+.dm-tech-category-btn:hover {
+    color: #0f172a;
+    background: #f1f5f9;
+    transform: translateY(-1px);
+}
+
+.dm-tech-category-btn.active {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #7c3aed 100%) !important;
+    border-color: rgba(99, 102, 241, 0.4) !important;
+    box-shadow: 0 4px 16px rgba(79, 70, 229, 0.32) !important;
+}
+
+/* ==========================================================================
+   SHOWCASE MAIN CONTAINER: 2-COLUMN SPLIT
+   ========================================================================== */
+.dm-tech-showcase {
+    position: relative;
+    margin-bottom: 48px;
+}
+
+/* Left: Spotlight Card */
+.dm-tech-info-col {
+    position: relative;
+    z-index: 3;
+}
+
+.dm-tech-info {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-radius: 28px;
+    padding: 34px 30px;
+    box-shadow:
+        0 20px 45px -12px rgba(15, 23, 42, 0.09),
+        0 4px 12px rgba(15, 23, 42, 0.03);
+    transition:
+        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.dm-tech-info:hover {
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow:
+        0 26px 54px -14px rgba(15, 23, 42, 0.12),
+        0 6px 18px rgba(99, 102, 241, 0.08);
+}
+
+.dm-tech-info-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.dm-tech-info-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.25);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+}
+
+.dm-tech-info-badge-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dm-tech-info-category {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    font-family: var(--dm-font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #4f46e5;
+    background: #eef2ff;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 9999px;
+    transition: all 0.2s ease;
+}
+
+.dm-tech-info-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: dmPulseGreen 2s infinite;
+}
+
+.dm-tech-info-title {
+    font-family: var(--dm-font-sans);
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.dm-tech-info-description {
+    font-family: var(--dm-font-sans);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #475569;
+    margin-bottom: 22px;
+    min-height: 3em;
+}
+
+.dm-tech-info-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.dm-tech-meta-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.dm-tech-meta-label {
+    font-family: var(--dm-font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 3px;
+}
+
+.dm-tech-meta-val {
+    font-family: var(--dm-font-sans);
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dm-tech-info-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 14px;
+    margin-bottom: 24px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.dm-tech-highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--dm-font-sans);
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: #334155;
+    line-height: 1.4;
+}
+
+.dm-tech-info-action {
+    margin-top: auto;
+}
+
+.dm-tech-view-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 22px;
+    background: #09090b;
+    color: #ffffff;
+    border-radius: 9999px;
+    font-family: var(--dm-font-sans);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dm-tech-view-btn:hover {
+    background: linear-gradient(135deg, #18181b 0%, #4338ca 60%, #312e81 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 24px -4px rgba(79, 70, 229, 0.38),
+        0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.dm-tech-view-btn svg {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dm-tech-view-btn:hover svg {
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   RIGHT: INTERACTIVE TECHNOLOGY ECOSYSTEM CANVAS
+   ========================================================================== */
+.dm-tech-ecosystem-col {
+    position: relative;
+    z-index: 2;
+}
+
+.dm-tech-ecosystem {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow:
+        0 14px 40px -10px rgba(15, 23, 42, 0.05),
+        inset 0 0 40px rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Orbit Track Guidelines */
+.dm-tech-orbit {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed rgba(99, 102, 241, 0.18);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.dm-tech-orbit-inner {
+    width: 250px;
+    height: 250px;
+}
+
+.dm-tech-orbit-outer {
+    width: 440px;
+    height: 440px;
+    border-style: dotted;
+    border-color: rgba(99, 102, 241, 0.13);
+}
+
+/* Center Glass Core */
+.dm-tech-core {
+    position: absolute;
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+    user-select: none;
+}
+
+.dm-core-glow {
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.35) 0%, rgba(168, 85, 247, 0.15) 50%, transparent 75%);
+    filter: blur(14px);
+    animation: dmCoreGlowPulse 4s infinite ease-in-out alternate;
+    pointer-events: none;
+}
+
+@keyframes dmCoreGlowPulse {
+    0% { transform: scale(0.92); opacity: 0.45; }
+    100% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.dm-core-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #09090b 0%, #18181b 60%, #1e1b4b 100%);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    text-align: center;
+    padding: 8px;
+}
+
+.dm-core-code {
+    font-family: var(--dm-font-mono, monospace);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #38bdf8;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.dm-core-title {
+    font-family: var(--dm-font-sans);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.dm-core-sub {
+    font-family: var(--dm-font-mono, monospace);
+    font-size: 0.58rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    letter-spacing: 0.06em;
+    opacity: 0.75;
+}
+
+/* ==========================================================================
+   FLOATING TECHNOLOGY CARDS
+   ========================================================================== */
+.dm-tech-cards-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.dm-tech-card {
+    position: absolute;
+    left: calc(50% + var(--tx));
+    top: calc(50% + var(--ty));
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px 8px 10px;
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-radius: 9999px;
+    box-shadow:
+        0 6px 18px -4px rgba(15, 23, 42, 0.08),
+        0 2px 5px rgba(0, 0, 0, 0.03);
+    cursor: pointer;
+    user-select: none;
+    transition:
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        opacity 0.28s ease,
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.28s ease;
+    animation: dmCardFloat 4.8s ease-in-out infinite alternate;
+    will-change: transform, box-shadow, opacity;
+}
+
+/* Stagger floating animations naturally across cards */
+.dm-tech-card:nth-child(2n) { animation-duration: 5.4s; animation-delay: -1.2s; }
+.dm-tech-card:nth-child(3n) { animation-duration: 4.2s; animation-delay: -2.5s; }
+.dm-tech-card:nth-child(4n) { animation-duration: 6.0s; animation-delay: -3.8s; }
+.dm-tech-card:nth-child(5n) { animation-duration: 5.0s; animation-delay: -0.8s; }
+
+@keyframes dmCardFloat {
+    0% {
+        transform: translate(-50%, -50%) translateY(-3px);
+    }
+    100% {
+        transform: translate(-50%, -50%) translateY(4px);
+    }
+}
+
+.dm-tech-card:hover {
+    background: #ffffff;
+    border-color: rgba(99, 102, 241, 0.45);
+    box-shadow:
+        0 14px 28px -6px rgba(79, 70, 229, 0.22),
+        0 4px 10px rgba(0, 0, 0, 0.06);
+    z-index: 10;
+    animation-play-state: paused;
+}
+
+.dm-tech-card.dm-card-active {
+    background: #0f172a;
+    border-color: #312e81;
+    box-shadow:
+        0 12px 28px -6px rgba(79, 70, 229, 0.35),
+        0 0 0 2px rgba(99, 102, 241, 0.35);
+    z-index: 9;
+}
+
+.dm-tech-card.dm-card-dimmed {
+    opacity: 0.32;
+    filter: grayscale(40%);
+}
+
+.dm-tech-card.dm-card-hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate(-50%, -50%) scale(0.65) !important;
+    animation-play-state: paused !important;
+}
+
+.dm-tech-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.dm-tech-card:hover .dm-tech-card-icon {
+    transform: scale(1.1);
+}
+
+/* Individual Icon Styles */
+.icon-laravel { background: #ffe4e6; color: #f43f5e; }
+.icon-react { background: #e0f2fe; color: #0284c7; }
+.icon-vue { background: #dcfce7; color: #16a34a; }
+.icon-node { background: #ecfdf5; color: #059669; }
+.icon-python { background: #fef3c7; color: #d97706; }
+.icon-flutter { background: #e0f2fe; color: #0284c7; }
+.icon-mysql { background: #f0fdf4; color: #0284c7; }
+.icon-mongodb { background: #d1fae5; color: #10b981; }
+.icon-php { background: #e0e7ff; color: #4338ca; }
+.icon-js { background: #fef9c3; color: #ca8a04; }
+.icon-tailwind { background: #e0f2fe; color: #06b6d4; }
+.icon-bootstrap { background: #f3e8ff; color: #7c3aed; }
+.icon-git { background: #fee2e2; color: #ef4444; }
+
+.dm-tech-card-details {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.dm-tech-card-name {
+    font-family: var(--dm-font-sans);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.dm-tech-card.dm-card-active .dm-tech-card-name {
+    color: #ffffff;
+}
+
+.dm-tech-card-tag {
+    font-family: var(--dm-font-sans);
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #64748b;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.dm-tech-card.dm-card-active .dm-tech-card-tag {
+    color: #94a3b8;
+}
+
+/* ==========================================================================
+   INFINITE TECHNOLOGY MARQUEE
+   ========================================================================== */
+.dm-tech-marquee-section {
+    position: relative;
+    margin: 40px auto 44px auto;
+    overflow: hidden;
+}
+
+.dm-tech-marquee-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    padding: 8px 0;
+}
+
+.dm-tech-marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: max-content;
+    animation: dmMarqueeScroll 38s linear infinite;
+    will-change: transform;
+}
+
+.dm-tech-marquee-wrapper:hover .dm-tech-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes dmMarqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.dm-marquee-item {
+    font-family: var(--dm-font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.dm-marquee-item:hover {
+    color: #4f46e5;
+}
+
+.dm-marquee-sep {
+    color: #a5b4fc;
+    font-size: 0.75rem;
+    user-select: none;
+}
+
+/* ==========================================================================
+   BOTTOM CTA CARD
+   ========================================================================== */
+.dm-tech-cta {
+    position: relative;
+    margin-top: 10px;
+}
+
+.dm-tech-cta-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 36px;
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-radius: 24px;
+    box-shadow:
+        0 14px 34px -8px rgba(15, 23, 42, 0.06),
+        0 2px 6px rgba(0, 0, 0, 0.02);
+    gap: 24px;
+}
+
+.dm-tech-cta-eyebrow {
+    display: block;
+    font-family: var(--dm-font-mono, monospace);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #4f46e5;
+    margin-bottom: 6px;
+}
+
+.dm-tech-cta-title {
+    font-family: var(--dm-font-sans);
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.025em;
+    margin-bottom: 6px;
+}
+
+.dm-tech-cta-subtext {
+    font-family: var(--dm-font-sans);
+    font-size: 0.92rem;
+    color: #64748b;
+    margin: 0;
+    max-width: 600px;
+}
+
+.dm-tech-cta-btn {
+    padding: 13px 28px;
+    border-radius: 9999px;
+    font-family: var(--dm-font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN FOR TECHNOLOGY EXPLORER
+   ========================================================================== */
+@media (max-width: 991.98px) {
+    .dm-tech-explorer {
+        padding: 30px 0 64px 0;
+        margin: 0 12px 28px 12px !important;
+        border-top-left-radius: 0 !important;
+        border-top-right-radius: 0 !important;
+        border-bottom-left-radius: 24px !important;
+        border-bottom-right-radius: 24px !important;
+        border-top: none !important;
+    }
+
+    .dm-tech-ecosystem {
+        height: 480px;
+    }
+
+    .dm-tech-info {
+        padding: 26px 22px;
+    }
+
+    .dm-tech-cta-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 24px;
+    }
+
+    .dm-tech-cta-subtext {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .dm-tech-explorer {
+        padding: 24px 0 36px 0;
+        margin: 0 10px 0 10px !important;
+        border-top-left-radius: 0 !important;
+        border-top-right-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        border-top: none !important;
+        border-bottom: none !important;
+    }
+
+    .dm-tech-header {
+        margin-bottom: 24px;
+        padding: 0 4px;
+    }
+
+    .dm-tech-title {
+        font-size: 1.8rem;
+        line-height: 1.22;
+        margin-bottom: 10px;
+    }
+
+    .dm-tech-description {
+        font-size: 0.92rem;
+        line-height: 1.55;
+    }
+
+    .dm-tech-categories-wrap {
+        margin-bottom: 24px;
+        padding: 0 4px;
+    }
+
+    .dm-tech-categories {
+        padding: 5px 6px;
+        gap: 4px;
+        width: 100%;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .dm-tech-category-btn {
+        padding: 7px 15px;
+        font-size: 0.84rem;
+        flex-shrink: 0;
+    }
+
+    .dm-tech-info-col {
+        order: 2;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .dm-tech-ecosystem-col {
+        order: 1;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-bottom: 18px;
+    }
+
+    .dm-tech-showcase .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .dm-tech-ecosystem {
+        height: auto;
+        padding: 16px 14px 20px 14px;
+        min-height: auto;
+        border-radius: 20px;
+        background: #ffffff;
+        box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.06);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dm-tech-orbit {
+        display: none;
+    }
+
+    /* Modern top pill indicator for the ecosystem card list */
+    .dm-tech-core {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+        margin: 0 0 14px 0;
+        transform: none !important;
+        background: transparent;
+    }
+
+    .dm-core-glow {
+        display: none;
+    }
+
+    .dm-core-inner {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #09090b 0%, #1e1b4b 100%);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        gap: 12px;
+    }
+
+    .dm-core-code {
+        font-size: 0.95rem;
+        margin-bottom: 0;
+    }
+
+    .dm-core-title {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+    }
+
+    .dm-core-sub {
+        font-size: 0.65rem;
+        opacity: 0.85;
+    }
+
+    .dm-tech-cards-stage {
+        position: relative;
+        inset: auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        width: 100%;
+        pointer-events: auto;
+    }
+
+    .dm-tech-card {
+        position: relative;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: flex-start;
+        padding: 9px 12px;
+        border-radius: 14px;
+        animation: none !important;
+        transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dm-tech-card:hover {
+        transform: none !important;
+    }
+
+    .dm-tech-card.dm-card-active {
+        background: #0f172a !important;
+        border-color: #4338ca !important;
+        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3) !important;
+    }
+
+    .dm-tech-card.dm-card-hidden {
+        display: none !important;
+    }
+
+    .dm-tech-card-name {
+        font-size: 0.82rem;
+    }
+
+    .dm-tech-card-tag {
+        font-size: 0.65rem;
+    }
+
+    /* Spotlight Info Card on Mobile */
+    .dm-tech-info {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        margin: 0 auto !important;
+        transform: none !important;
+        padding: 22px 18px;
+        border-radius: 20px;
+    }
+
+    .dm-tech-info-top {
+        margin-bottom: 16px;
+    }
+
+    .dm-tech-info-icon-wrap {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+    }
+
+    .dm-tech-info-title {
+        font-size: 1.55rem;
+        margin-bottom: 6px;
+    }
+
+    .dm-tech-info-description {
+        font-size: 0.88rem;
+        line-height: 1.52;
+        margin-bottom: 18px;
+        min-height: auto;
+    }
+
+    .dm-tech-info-meta {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-bottom: 18px;
+    }
+
+    .dm-tech-meta-card {
+        padding: 8px 6px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .dm-tech-meta-label {
+        font-size: 0.62rem;
+        margin-bottom: 2px;
+    }
+
+    .dm-tech-meta-val {
+        font-size: 0.78rem;
+    }
+
+    .dm-tech-info-highlights {
+        padding-top: 12px;
+        margin-bottom: 20px;
+        gap: 6px;
+    }
+
+    .dm-tech-highlight-item {
+        font-size: 0.78rem;
+        gap: 8px;
+    }
+
+    .dm-tech-view-btn {
+        padding: 11px 18px;
+        font-size: 0.88rem;
+    }
+
+    .dm-tech-marquee-section {
+        margin: 28px auto 32px auto;
+    }
+
+    .dm-tech-cta-card {
+        padding: 24px 18px;
+        border-radius: 20px;
+    }
+
+    .dm-tech-cta-title {
+        font-size: 1.25rem;
+    }
+
+    .dm-tech-cta-subtext {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .dm-tech-cards-stage {
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+    }
+
+    .dm-tech-card {
+        padding: 8px 9px;
+        gap: 7px;
+    }
+
+    .dm-tech-card-icon {
+        width: 24px;
+        height: 24px;
+        font-size: 0.65rem;
+    }
+
+    .dm-tech-card-name {
+        font-size: 0.78rem;
+    }
+
+    .dm-tech-info-meta {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .dm-tech-meta-card {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 9px 12px;
+        text-align: left;
+    }
+
+    .dm-tech-meta-label {
+        margin-bottom: 0;
+    }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .dm-tech-card,
+    .dm-tech-view-btn,
+    .dm-tech-category-btn,
+    .dm-core-glow,
+    .dm-tech-info-pulse-dot {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .dm-tech-marquee-track {
+        animation: none !important;
+    }
+}
+
+/* ==========================================================================
+   HOW DEVMARKET LITE WORKS SECTION
+   ========================================================================== */
+.dm-how-it-works {
+    position: relative;
+    margin: 0 16px 0 16px !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    /* Compact padding to decrease gap */
+    padding: 38px 0 45px;
+    /* Soft continuous blend matching and flowing naturally into split section */
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(224, 231, 255, 0.35) 0%, rgba(216, 180, 254, 0.12) 35%, transparent 65%),
+        radial-gradient(ellipse at 88% 25%, rgba(125, 211, 252, 0.2) 0%, transparent 55%),
+        radial-gradient(ellipse at 12% 65%, rgba(199, 210, 254, 0.22) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(243, 232, 255, 0.3) 0%, transparent 65%),
+        linear-gradient(180deg, #f6f9fc 0%, #f1f6fb 25%, #f8fafc 55%, #ffffff 82%, #f8fafc 100%);
+    overflow: hidden;
+    isolation: isolate;
+    z-index: 10;
+    font-family: var(--dm-font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+}
+
+/* Backdrop Orbs & Ambient Developer Glows */
+.dm-how-bg-glow {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    top: 15%;
+    left: 45%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.04) 45%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.dm-how-bg-glow-bottom {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    bottom: -10%;
+    right: 5%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, rgba(99, 102, 241, 0.04) 50%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.dm-how-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    opacity: 0.55;
+    z-index: 1;
+}
+
+/* Attractive Developer Coding Watermarks */
+.dm-how-bg-symbols {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.dm-how-symbol {
+    position: absolute;
+    font-family: var(--dm-font-mono, "SF Mono", Monaco, Consolas, "Liberation Mono", Menlo, Courier, monospace);
+    font-weight: 700;
+    color: #4f46e5;
+    opacity: 0.055;
+    user-select: none;
+    letter-spacing: -0.02em;
+    transition: opacity 0.4s ease;
+}
+
+.dm-how-symbol.sym-tag {
+    top: 5%;
+    left: 5%;
+    font-size: 3.2rem;
+    color: #3b82f6;
+    opacity: 0.06;
+    transform: rotate(-8deg);
+}
+
+.dm-how-symbol.sym-fn {
+    top: 8%;
+    right: 6%;
+    font-size: 2.2rem;
+    color: #7c3aed;
+    opacity: 0.065;
+    transform: rotate(6deg);
+}
+
+.dm-how-symbol.sym-git {
+    top: 36%;
+    left: 2%;
+    font-size: 1.15rem;
+    color: #0f172a;
+    opacity: 0.045;
+    letter-spacing: 0.08em;
+}
+
+.dm-how-symbol.sym-curly {
+    bottom: 22%;
+    left: 4%;
+    font-size: 3.8rem;
+    color: #6366f1;
+    opacity: 0.06;
+    transform: rotate(-10deg);
+}
+
+.dm-how-symbol.sym-comment {
+    bottom: 8%;
+    left: 22%;
+    font-size: 1.25rem;
+    color: #059669;
+    opacity: 0.06;
+    font-style: italic;
+}
+
+.dm-how-symbol.sym-prompt {
+    top: 40%;
+    right: 3%;
+    font-size: 1.2rem;
+    color: #2563eb;
+    opacity: 0.055;
+    transform: rotate(-4deg);
+}
+
+.dm-how-symbol.sym-return {
+    bottom: 28%;
+    right: 6%;
+    font-size: 2rem;
+    color: #ec4899;
+    opacity: 0.055;
+    transform: rotate(8deg);
+}
+
+.dm-how-symbol.sym-arrow {
+    bottom: 12%;
+    right: 18%;
+    font-size: 2.8rem;
+    color: #06b6d4;
+    opacity: 0.06;
+    transform: rotate(-12deg);
+}
+
+.dm-how-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Section Header
+   -------------------------------------------------------------------------- */
+.dm-how-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 46px;
+}
+
+.dm-how-eyebrow-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 9999px;
+    margin-bottom: 18px;
+}
+
+.dm-how-eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6366f1;
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.6);
+}
+
+.dm-how-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #4f46e5;
+    text-transform: uppercase;
+}
+
+.dm-how-title {
+    font-size: clamp(2rem, 3.2vw, 2.65rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.22;
+    color: #0f172a;
+    margin-bottom: 14px;
+}
+
+.dm-how-title-gradient {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dm-how-description {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Mode Switcher (Segmented Control)
+   -------------------------------------------------------------------------- */
+.dm-workflow-switcher-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 56px;
+}
+
+.dm-workflow-switcher {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9999px;
+    box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+    gap: 4px;
+    position: relative;
+    z-index: 2;
+}
+
+.dm-workflow-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 24px;
+    border-radius: 9999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #64748b;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+    user-select: none;
+}
+
+.dm-workflow-tab:focus-visible {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35);
+}
+
+.dm-workflow-tab:hover:not(.active) {
+    color: #0f172a;
+    background: rgba(241, 245, 249, 0.8);
+}
+
+.dm-workflow-tab.active {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 20px -3px rgba(99, 102, 241, 0.45);
+}
+
+.dm-tab-icon {
+    transition: transform 0.25s ease;
+}
+
+.dm-workflow-tab.active .dm-tab-icon {
+    stroke: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Workflow Container & Connecting Track
+   -------------------------------------------------------------------------- */
+.dm-workflow-wrapper {
+    position: relative;
+    margin-bottom: 50px;
+}
+
+.dm-workflow-track {
+    position: absolute;
+    top: 24px;
+    left: 8%;
+    right: 8%;
+    height: 3px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.dm-workflow-line {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(79, 70, 229, 0.2), rgba(124, 58, 237, 0.3), rgba(6, 182, 212, 0.2));
+}
+
+.dm-workflow-line-glow {
+    position: absolute;
+    top: 0;
+    left: -20%;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, #6366f1, #06b6d4, transparent);
+    box-shadow: 0 0 10px #6366f1;
+    border-radius: 4px;
+    animation: dmFlowGlow 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes dmFlowGlow {
+    0% {
+        left: -30%;
+    }
+    100% {
+        left: 110%;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Workflow Grid & Step Cards
+   -------------------------------------------------------------------------- */
+.dm-workflow-viewport {
+    position: relative;
+    z-index: 2;
+}
+
+.dm-workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.dm-workflow-step {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Top Node Badge */
+.dm-step-badge-node {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 20px;
+    background: #ffffff;
+    border: 2px solid #e0e7ff;
+    border-radius: 50%;
+    position: relative;
+    z-index: 3;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.12);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dm-step-node-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(99, 102, 241, 0.3);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.dm-workflow-step-number {
+    font-size: 0.95rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+}
+
+/* Main Step Card Container with Electric Lightning Border (Matching Button Purple/Indigo) */
+.dm-step-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    z-index: 2;
+    /* Soft subtle matching border + gentle aura */
+    border: 1.5px solid rgba(124, 58, 237, 0.35);
+    box-shadow:
+        0 4px 18px -2px rgba(99, 102, 241, 0.1),
+        0 0 10px rgba(124, 58, 237, 0.14);
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease;
+}
+
+/* Electric Border Outer Lightning Aura (Balanced Vibrant Glow) */
+.dm-step-card::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 20px;
+    border: 1.5px solid #8b5cf6;
+    filter: url(#electricFilter) drop-shadow(0 0 4px rgba(139, 92, 246, 0.85)) drop-shadow(0 0 10px rgba(99, 102, 241, 0.55));
+    opacity: 0.72;
+    pointer-events: none;
+    z-index: -1;
+    animation: dmElectricFlicker 3s ease-in-out infinite alternate;
+}
+
+/* Electric Border Secondary Shimmer Ray (Subtle Indigo) */
+.dm-step-card::after {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    border-radius: 19px;
+    border: 1px solid rgba(168, 85, 247, 0.65);
+    filter: url(#electricFilter);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: -1;
+    animation: dmElectricPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes dmElectricFlicker {
+    0% {
+        opacity: 0.6;
+        filter: url(#electricFilter) drop-shadow(0 0 3px rgba(139, 92, 246, 0.75)) drop-shadow(0 0 8px rgba(99, 102, 241, 0.45));
+    }
+    50% {
+        opacity: 0.82;
+        filter: url(#electricFilter) drop-shadow(0 0 5px rgba(168, 85, 247, 0.9)) drop-shadow(0 0 12px rgba(124, 58, 237, 0.6));
+    }
+    100% {
+        opacity: 0.68;
+        filter: url(#electricFilter) drop-shadow(0 0 4px rgba(129, 140, 248, 0.8)) drop-shadow(0 0 9px rgba(99, 102, 241, 0.5));
+    }
+}
+
+@keyframes dmElectricPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+    50% {
+        transform: scale(1.006);
+        opacity: 0.65;
+    }
+}
+
+.dm-workflow-step:hover .dm-step-badge-node {
+    transform: scale(1.08);
+    border-color: #7c3aed;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.25);
+}
+
+.dm-workflow-step:hover .dm-step-node-pulse {
+    opacity: 0.8;
+    transform: scale(1.08);
+}
+
+.dm-workflow-step:hover .dm-step-card {
+    transform: translateY(-4px);
+    border-color: rgba(124, 58, 237, 0.5);
+    box-shadow:
+        0 12px 28px -6px rgba(99, 102, 241, 0.14),
+        0 0 14px rgba(139, 92, 246, 0.22);
+}
+
+.dm-workflow-step:hover .dm-step-card::before {
+    opacity: 0.75;
+    filter: url(#electricFilter) drop-shadow(0 0 4px rgba(168, 85, 247, 0.85)) drop-shadow(0 0 10px rgba(124, 58, 237, 0.5));
+}
+
+.dm-workflow-step-icon {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(99, 102, 241, 0.08);
+    color: #4f46e5;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.dm-workflow-step:hover .dm-workflow-step-icon {
+    transform: scale(1.08);
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+}
+
+.dm-workflow-step-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    line-height: 1.35;
+}
+
+.dm-workflow-step-description {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #64748b;
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Mini Step Visuals (Pure CSS/HTML, Clean SaaS UI)
+   -------------------------------------------------------------------------- */
+.dm-workflow-step-visual {
+    margin-top: auto;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #edf2f7;
+    padding: 12px;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.02);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    min-height: 104px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dm-workflow-step:hover .dm-workflow-step-visual {
+    border-color: #e2e8f0;
+    transform: translateY(-2px);
+}
+
+/* Visual: Search Window (Buyer 01) */
+.dm-mini-search-window {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dm-mini-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dm-mini-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.dm-mini-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #cbd5e1;
+}
+
+.dm-mini-title {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.dm-mini-search-input {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+.dm-mini-search-icon {
+    font-size: 0.7rem;
+}
+
+.dm-mini-tags {
+    display: flex;
+    gap: 5px;
+}
+
+.dm-mini-pill {
+    font-size: 0.64rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.dm-mini-pill.active {
+    background: rgba(99, 102, 241, 0.15);
+    color: #4f46e5;
+}
+
+/* Visual: Browser Preview (Buyer 02) */
+.dm-mini-browser-preview {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dm-mini-browser-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 3px 8px;
+}
+
+.dm-mini-browser-url {
+    font-size: 0.65rem;
+    color: #64748b;
+    font-family: monospace;
+}
+
+.dm-mini-badge-live {
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: #10b981;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+
+.dm-mini-browser-screen {
+    display: flex;
+    gap: 6px;
+    height: 52px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 6px;
+}
+
+.dm-mini-screen-sidebar {
+    width: 22%;
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.dm-mini-screen-main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dm-mini-stat-card {
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 3px;
+}
+
+.dm-mini-stat-chart {
+    flex-grow: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding-top: 4px;
+}
+
+.dm-mini-stat-chart span {
+    flex-grow: 1;
+    background: linear-gradient(180deg, #6366f1, #818cf8);
+    border-radius: 2px 2px 0 0;
+}
+
+.dm-mini-stat-chart span:nth-child(1) { height: 40%; }
+.dm-mini-stat-chart span:nth-child(2) { height: 75%; }
+.dm-mini-stat-chart span:nth-child(3) { height: 55%; }
+.dm-mini-stat-chart span:nth-child(4) { height: 95%; }
+
+/* Visual: Secure Checkout Panel (Buyer 03) */
+.dm-mini-checkout-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dm-mini-checkout-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.dm-mini-label {
+    color: #64748b;
+}
+
+.dm-mini-price {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.dm-mini-card-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 0.65rem;
+    font-family: monospace;
+}
+
+.dm-mini-chip {
+    width: 10px;
+    height: 8px;
+    background: #fbbf24;
+    border-radius: 2px;
+}
+
+.dm-mini-btn-complete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 5px;
+}
+
+/* Visual: Repo Download Card (Buyer 04) */
+.dm-mini-download-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dm-mini-repo-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dm-mini-repo-zip {
+    font-size: 1.2rem;
+}
+
+.dm-mini-repo-meta {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.dm-mini-repo-name {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #0f172a;
+    font-family: monospace;
+}
+
+.dm-mini-repo-size {
+    font-size: 0.6rem;
+    color: #64748b;
+}
+
+.dm-mini-progress-bar {
+    width: 100%;
+    height: 5px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.dm-mini-progress-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #4f46e5, #06b6d4);
+}
+
+.dm-mini-download-ready {
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: #059669;
+    text-align: right;
+}
+
+/* Developer Visuals (Pure CSS) */
+.dm-mini-code-editor {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-family: monospace;
+    font-size: 0.65rem;
+    background: #0f172a;
+    color: #94a3b8;
+    padding: 8px;
+    border-radius: 6px;
+    text-align: left;
+}
+
+.dm-mini-code-editor .line-1 { color: #818cf8; }
+.dm-mini-code-editor .line-2 { color: #38bdf8; padding-left: 8px; }
+.dm-mini-code-editor .line-3 { color: #34d399; padding-left: 8px; }
+
+.dm-mini-upload-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dm-mini-form-row {
+    height: 13px;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.58rem;
+    color: #64748b;
+}
+
+.dm-mini-pricing-widget {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+.dm-mini-pricing-currency {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #4f46e5;
+}
+
+.dm-mini-analytics-widget {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dm-mini-analytics-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* --------------------------------------------------------------------------
+   Micro CTA Container
+   -------------------------------------------------------------------------- */
+.dm-workflow-cta-wrap {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+}
+
+.dm-workflow-cta {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 14px 28px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9999px;
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+}
+
+.dm-workflow-cta-title {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.dm-workflow-cta-btn {
+    padding: 9px 20px;
+    font-size: 0.88rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #ffffff;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    transition: all 0.25s ease;
+}
+
+.dm-workflow-cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.45);
+    color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .dm-workflow-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .dm-workflow-track {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .dm-how-it-works {
+        padding: 30px 0 35px;
+        margin: 0 10px 0 10px !important;
+        border-top-left-radius: 0 !important;
+        border-top-right-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        border-top: none !important;
+        border-bottom: none !important;
+    }
+
+    .dm-how-header {
+        margin-bottom: 36px;
+    }
+
+    .dm-workflow-switcher-wrap {
+        margin-bottom: 34px;
+        padding: 0 4px;
+    }
+
+    .dm-workflow-switcher {
+        width: 100%;
+        max-width: 350px;
+        padding: 4px;
+        gap: 3px;
+    }
+
+    .dm-workflow-tab {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 0.82rem;
+        white-space: nowrap;
+        gap: 6px;
+    }
+
+    .dm-tab-icon {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+    }
+
+    /* Centered Workflow Card Layout for Mobile */
+    .dm-workflow-wrapper {
+        margin-bottom: 36px;
+    }
+
+    .dm-workflow-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        position: relative;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    /* Vertical line is hidden on mobile to allow cards to be fully centered without awkward side push */
+    .dm-workflow-track {
+        display: none;
+    }
+
+    .dm-workflow-step {
+        padding-left: 0;
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Elegant Top Centered Badge Node on Mobile */
+    .dm-step-badge-node {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 42px;
+        height: 42px;
+        margin: 0 auto 12px auto;
+        box-shadow: 0 4px 14px rgba(99, 102, 241, 0.16);
+    }
+
+    .dm-workflow-step-number {
+        font-size: 0.88rem;
+    }
+
+    /* Step Card centered with left-aligned internal text */
+    .dm-step-card {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        text-align: left;
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .dm-workflow-step-icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 14px;
+    }
+
+    .dm-workflow-step-title {
+        font-size: 1.05rem;
+        text-align: left;
+    }
+
+    .dm-workflow-step-description {
+        font-size: 0.86rem;
+        text-align: left;
+        margin-bottom: 16px;
+    }
+
+    .dm-workflow-step-visual {
+        min-height: auto;
+        padding: 10px;
+    }
+
+    .dm-workflow-cta {
+        border-radius: 18px;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 16px;
+    }
+
+    .dm-workflow-cta-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Reduced Motion Preference Support */
+@media (prefers-reduced-motion: reduce) {
+    .dm-workflow-line-glow {
+        animation: none !important;
+        display: none !important;
+    }
+
+    .dm-workflow-step:hover .dm-step-card,
+    .dm-workflow-step:hover .dm-step-badge-node,
+    .dm-workflow-step:hover .dm-workflow-step-icon {
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   DEVELOPER + BUYER SPLIT SECTION (BUILT FOR BOTH SIDES)
+   Theme: Connected Two-Sided Marketplace Ecosystem
+   Section: #developer-buyer-split
+   ========================================================================== */
+.dm-split-section {
+    position: relative;
+    margin: 0 16px 0 16px !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    /* Decreased top and bottom gap to seamlessly connect */
+    padding: 30px 0 45px;
+    background:
+        radial-gradient(ellipse at 20% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 65%),
+        linear-gradient(180deg, #f8fafc 0%, #ffffff 30%, #f8fafc 70%, #f1f5f9 100%);
+    overflow: hidden;
+    isolation: isolate;
+    z-index: 10;
+    font-family: var(--dm-font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+}
+
+/* Ambient Split Background Glows */
+.dm-split-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(95px);
+    z-index: 1;
+}
+
+.dm-split-orb-buyer {
+    top: 15%;
+    left: -5%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, rgba(99, 102, 241, 0.04) 60%, transparent 80%);
+    opacity: 0.85;
+}
+
+.dm-split-orb-dev {
+    top: 25%;
+    right: -5%;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, rgba(236, 72, 153, 0.04) 60%, transparent 80%);
+    opacity: 0.85;
+}
+
+.dm-split-orb-center {
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+    opacity: 0.9;
+}
+
+.dm-split-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.15) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    opacity: 0.6;
+    z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Unique Stylish Coding Watermarks for Where Ideas Meet Code Section
+   -------------------------------------------------------------------------- */
+.dm-split-bg-symbols {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.dm-split-symbol {
+    position: absolute;
+    font-family: var(--dm-font-mono, "SF Mono", Monaco, Consolas, "Liberation Mono", Menlo, Courier, monospace);
+    font-weight: 700;
+    user-select: none;
+    letter-spacing: -0.01em;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.dm-split-symbol.split-sym-ide {
+    top: 5%;
+    left: 4%;
+    font-size: 1.15rem;
+    color: #0284c7;
+    opacity: 0.07;
+    transform: rotate(-3deg);
+}
+
+.dm-split-symbol.split-sym-api {
+    top: 6%;
+    right: 5%;
+    font-size: 1.1rem;
+    color: #7c3aed;
+    opacity: 0.07;
+    transform: rotate(2deg);
+}
+
+.dm-split-symbol.split-sym-binary {
+    top: 46%;
+    left: 1%;
+    font-size: 0.95rem;
+    color: #0369a1;
+    opacity: 0.05;
+    letter-spacing: 0.12em;
+}
+
+.dm-split-symbol.split-sym-export {
+    bottom: 22%;
+    left: 5%;
+    font-size: 1.1rem;
+    color: #6366f1;
+    opacity: 0.065;
+    transform: rotate(-4deg);
+}
+
+.dm-split-symbol.split-sym-zip {
+    bottom: 6%;
+    left: 24%;
+    font-size: 1.15rem;
+    color: #0284c7;
+    opacity: 0.06;
+}
+
+.dm-split-symbol.split-sym-curly {
+    top: 48%;
+    right: 2%;
+    font-size: 1.2rem;
+    color: #a855f7;
+    opacity: 0.065;
+    transform: rotate(4deg);
+}
+
+.dm-split-symbol.split-sym-commit {
+    bottom: 8%;
+    right: 5%;
+    font-size: 1.1rem;
+    color: #059669;
+    opacity: 0.07;
+}
+
+.dm-split-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Section Header
+   -------------------------------------------------------------------------- */
+.dm-split-header {
+    max-width: 720px;
+    margin: 0 auto 52px;
+}
+
+.dm-split-eyebrow-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.22);
+    border-radius: 9999px;
+    margin-bottom: 16px;
+}
+
+.dm-split-eyebrow-pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6366f1;
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.7);
+}
+
+.dm-split-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #4f46e5;
+    text-transform: uppercase;
+}
+
+.dm-split-title {
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    color: #0f172a;
+    margin-bottom: 14px;
+}
+
+.dm-split-title-gradient {
+    background: linear-gradient(135deg, #0284c7 0%, #4f46e5 50%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dm-split-subtitle {
+    font-size: 1.05rem;
+    line-height: 1.62;
+    color: #475569;
+    margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Split Ecosystem Layout Wrapper
+   -------------------------------------------------------------------------- */
+.dm-split-wrapper {
+    position: relative;
+    margin-bottom: 48px;
+}
+
+.dm-split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    position: relative;
+    z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Center Element: Modern Stylized "VS" Badge
+   -------------------------------------------------------------------------- */
+.dm-split-vs-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    pointer-events: none;
+    user-select: none;
+    background: radial-gradient(circle at 35% 35%, #1e293b, #090d16 90%);
+    box-shadow:
+        0 10px 25px -4px rgba(2, 6, 23, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.12),
+        0 0 20px -2px rgba(99, 102, 241, 0.35);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+/* Outer Gradient Border Layer */
+.dm-split-vs-badge::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0284c7 0%, #6366f1 50%, #a855f7 100%);
+    z-index: -1;
+    opacity: 0.9;
+}
+
+/* Ambient Pulse Aura Behind VS */
+.dm-vs-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.35) 0%, rgba(168, 85, 247, 0.35) 100%);
+    filter: blur(8px);
+    z-index: -2;
+    animation: dmVsAuraPulse 3s ease-in-out infinite;
+}
+
+@keyframes dmVsAuraPulse {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.96);
+    }
+    50% {
+        opacity: 0.85;
+        transform: scale(1.15);
+    }
+}
+
+/* Stylized VS Typography */
+.dm-vs-text {
+    font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    background: linear-gradient(135deg, #38bdf8 0%, #e0e7ff 50%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
+    display: inline-block;
+    padding-left: 2px;
+    line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Split Panels (Buyer & Developer Cards)
+   -------------------------------------------------------------------------- */
+.dm-split-panel {
+    position: relative;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 40px 36px 36px;
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+        0 8px 30px -4px rgba(15, 23, 42, 0.05),
+        0 1px 3px rgba(15, 23, 42, 0.03);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, opacity 0.4s ease;
+    overflow: hidden;
+}
+
+.dm-panel-ambient-aura {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 24px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Buyer Panel Theming */
+.dm-buyer-panel {
+    border: 1px solid rgba(186, 230, 253, 0.85);
+}
+
+.dm-buyer-panel .dm-panel-ambient-aura {
+    background: radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.08) 0%, transparent 60%);
+}
+
+.dm-buyer-panel:hover {
+    border-color: rgba(2, 132, 199, 0.4);
+    box-shadow:
+        0 20px 45px -8px rgba(2, 132, 199, 0.15),
+        0 4px 16px rgba(15, 23, 42, 0.04);
+    transform: translateY(-6px);
+}
+
+/* Developer Panel Theming */
+.dm-developer-panel {
+    border: 1px solid rgba(221, 214, 254, 0.85);
+}
+
+.dm-developer-panel .dm-panel-ambient-aura {
+    background: radial-gradient(circle at 90% 10%, rgba(168, 85, 247, 0.08) 0%, transparent 60%);
+}
+
+.dm-developer-panel:hover {
+    border-color: rgba(124, 58, 237, 0.4);
+    box-shadow:
+        0 20px 45px -8px rgba(124, 58, 237, 0.15),
+        0 4px 16px rgba(15, 23, 42, 0.04);
+    transform: translateY(-6px);
+}
+
+/* --------------------------------------------------------------------------
+   Panel Content Elements
+   -------------------------------------------------------------------------- */
+.dm-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.dm-panel-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.dm-buyer-badge {
+    background: rgba(2, 132, 199, 0.1);
+    color: #0284c7;
+    border: 1px solid rgba(2, 132, 199, 0.25);
+}
+
+.dm-dev-badge {
+    background: rgba(124, 58, 237, 0.1);
+    color: #7c3aed;
+    border: 1px solid rgba(124, 58, 237, 0.25);
+}
+
+.dm-panel-micro-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.dm-panel-title {
+    font-size: clamp(1.4rem, 2.2vw, 1.7rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.28;
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+.dm-panel-desc {
+    font-size: 0.95rem;
+    line-height: 1.62;
+    color: #475569;
+    margin-bottom: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Buyer Visual Mockup (Mini Marketplace Window)
+   -------------------------------------------------------------------------- */
+.dm-buyer-mockup-stage,
+.dm-dev-mockup-stage {
+    position: relative;
+    margin-bottom: 26px;
+    perspective: 800px;
+}
+
+.dm-buyer-mockup-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.dm-buyer-panel:hover .dm-buyer-mockup-card {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 10px 24px -4px rgba(2, 132, 199, 0.12);
+}
+
+.dm-mockup-browser-bar,
+.dm-mockup-ide-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.dm-mockup-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.dm-mockup-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #cbd5e1;
+}
+
+.dm-mockup-search-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.68rem;
+    color: #94a3b8;
+}
+
+.dm-mockup-projects-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.dm-mockup-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.dm-mockup-item-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.dm-mockup-item-tag {
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: #0284c7;
+    background: rgba(2, 132, 199, 0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.dm-mockup-item-verified {
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: #10b981;
+}
+
+.dm-mockup-item-live {
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: #8b5cf6;
+}
+
+.dm-mockup-item-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.dm-mockup-item-price {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #0284c7;
+    margin-top: 2px;
+}
+
+.dm-mockup-stack-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.64rem;
+    color: #64748b;
+    padding-top: 4px;
+}
+
+.dm-mockup-tech {
+    font-weight: 600;
+}
+
+.dm-mockup-tech-sep {
+    opacity: 0.5;
+}
+
+.dm-mockup-rating {
+    margin-left: auto;
+    color: #f59e0b;
+    font-weight: 700;
+}
+
+/* Floating Chips Around Mockups */
+.dm-floating-chip {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border-radius: 9999px;
+    padding: 5px 12px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    box-shadow: 0 6px 18px -2px rgba(15, 23, 42, 0.1);
+    z-index: 3;
+    pointer-events: none;
+    transition: transform 0.3s ease;
+}
+
+.chip-demo {
+    top: -10px;
+    right: 12px;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #059669;
+}
+
+.chip-demo .chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 6px #10b981;
+}
+
+.chip-download {
+    bottom: -10px;
+    left: 12px;
+    border: 1px solid rgba(2, 132, 199, 0.3);
+    color: #0284c7;
+}
+
+/* --------------------------------------------------------------------------
+   Developer Visual Mockup (Mini Code & Publish IDE)
+   -------------------------------------------------------------------------- */
+.dm-dev-mockup-card {
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.dm-developer-panel:hover .dm-dev-mockup-card {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 10px 24px -4px rgba(124, 58, 237, 0.25);
+}
+
+.dm-mockup-ide-bar {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dm-mockup-file-label {
+    font-size: 0.65rem;
+    font-family: var(--dm-font-mono, monospace);
+    color: #94a3b8;
+}
+
+.dm-mockup-status-live {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: #10b981;
+    background: rgba(16, 185, 129, 0.15);
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.dm-mockup-ide-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dm-mockup-project-label {
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.08em;
+}
+
+.dm-mockup-project-value {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.01em;
+}
+
+.dm-mockup-tech-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.dm-pill-tag {
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2px 7px;
+    border-radius: 4px;
+}
+
+.dm-pill-tag.active {
+    background: rgba(124, 58, 237, 0.25);
+    border-color: rgba(168, 85, 247, 0.4);
+    color: #c4b5fd;
+}
+
+.dm-mockup-publish-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin-top: 2px;
+}
+
+.dm-price-label {
+    display: block;
+    font-size: 0.54rem;
+    font-weight: 700;
+    color: #94a3b8;
+}
+
+.dm-price-amount {
+    font-size: 0.88rem;
+    font-weight: 900;
+    color: #38bdf8;
+}
+
+.dm-mockup-btn-fake {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 5px;
+}
+
+.chip-revenue {
+    top: -10px;
+    left: 12px;
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    color: #7c3aed;
+}
+
+.chip-git {
+    bottom: -10px;
+    right: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #0284c7;
+}
+
+/* --------------------------------------------------------------------------
+   Feature Checklists
+   -------------------------------------------------------------------------- */
+.dm-split-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.dm-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    cursor: default;
+    transition: transform 0.25s ease;
+}
+
+.dm-feature-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+}
+
+.dm-buyer-panel .dm-feature-check {
+    background: rgba(2, 132, 199, 0.12);
+    color: #0284c7;
+}
+
+.dm-developer-panel .dm-feature-check {
+    background: rgba(124, 58, 237, 0.12);
+    color: #7c3aed;
+}
+
+.dm-feature-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #334155;
+    transition: color 0.2s ease, transform 0.25s ease;
+}
+
+.dm-feature-item:hover {
+    transform: translateX(4px);
+}
+
+.dm-feature-item:hover .dm-feature-check {
+    transform: scale(1.18);
+}
+
+.dm-buyer-panel .dm-feature-item:hover .dm-feature-check {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+.dm-developer-panel .dm-feature-item:hover .dm-feature-check {
+    background: #7c3aed;
+    color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Panel Footer Actions & Micro-Stats
+   -------------------------------------------------------------------------- */
+.dm-panel-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dm-split-cta {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 24px;
+    font-size: 0.94rem;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dm-buyer-cta {
+    background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+    box-shadow: 0 4px 16px rgba(2, 132, 199, 0.32);
+}
+
+.dm-buyer-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.45);
+    color: #ffffff;
+}
+
+.dm-developer-cta {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.32);
+}
+
+.dm-developer-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.45);
+    color: #ffffff;
+}
+
+.dm-split-cta .dm-btn-icon {
+    transition: transform 0.25s ease;
+}
+
+.dm-split-cta:hover .dm-btn-icon {
+    transform: translateX(4px);
+}
+
+.dm-panel-micro-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.stat-dot {
+    opacity: 0.5;
+}
+
+/* --------------------------------------------------------------------------
+   Section Bottom Unifying Note
+   -------------------------------------------------------------------------- */
+.dm-split-bottom {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.dm-split-bottom-msg {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 12px;
+}
+
+.dm-split-bottom-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.dm-split-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.dm-split-link.link-buyer {
+    color: #0284c7;
+}
+
+.dm-split-link.link-dev {
+    color: #7c3aed;
+}
+
+.dm-split-link:hover {
+    transform: translateX(2px);
+}
+
+.dm-split-link-divider {
+    color: #cbd5e1;
+    font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Design (Desktop, Tablet, Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .dm-split-grid {
+        gap: 24px;
+    }
+
+    .dm-split-panel {
+        padding: 32px 26px 28px;
+    }
+
+    .dm-split-vs-badge {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .dm-split-section {
+        padding: 24px 0 35px;
+        margin: 0 10px 0 10px !important;
+        border-top-left-radius: 0 !important;
+        border-top-right-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        border-top: none !important;
+        border-bottom: none !important;
+    }
+
+    .dm-split-header {
+        margin-bottom: 36px;
+    }
+
+    .dm-split-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .dm-split-vs-badge {
+        display: none;
+    }
+
+    .dm-split-panel {
+        padding: 28px 20px 24px;
+    }
+
+    .dm-mockup-projects-row {
+        grid-template-columns: 1fr;
+    }
+
+    .dm-split-bottom {
+        margin-top: 36px;
+        padding-top: 24px;
+    }
+
+    .dm-split-bottom-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .dm-split-link-divider {
+        display: none;
+    }
+}
+
+/* Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+    .dm-vs-ring,
+    .dm-split-vs-badge,
+    .dm-buyer-mockup-card,
+    .dm-dev-mockup-card,
+    .dm-testimonial-code-chip,
+    .dm-card-featured,
+    .dm-card-side {
+        animation: none !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   TESTIMONIALS SECTION (FROM THE DEVMARKET COMMUNITY)
+   Theme: Connected Developers & Buyers Trust Community
+   Section: #testimonials
+   ========================================================================== */
+.dm-testimonials-section {
+    position: relative;
+    margin: 0 16px 55px 16px !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-left-radius: 28px !important;
+    border-bottom-right-radius: 28px !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-top: none !important;
+    box-shadow:
+        0 25px 60px -15px rgba(15, 23, 42, 0.07),
+        0 0 1px rgba(15, 23, 42, 0.08) !important;
+    /* Decreased top and bottom gap to keep trust badge clean & visible */
+    padding: 30px 0 38px;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 20%, rgba(168, 85, 247, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.06) 0%, transparent 65%),
+        linear-gradient(180deg, #f8fafc 0%, #ffffff 35%, #f8fafc 75%, #f1f5f9 100%);
+    overflow: hidden;
+    isolation: isolate;
+    z-index: 10;
+    font-family: var(--dm-font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+}
+
+/* Ambient Subtle Lighting Orbs */
+.dm-test-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(90px);
+    z-index: 1;
+}
+
+.dm-test-orb-1 {
+    top: 20%;
+    left: -6%;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, rgba(99, 102, 241, 0.04) 60%, transparent 80%);
+    opacity: 0.85;
+}
+
+.dm-test-orb-2 {
+    top: 30%;
+    right: -6%;
+    width: 540px;
+    height: 540px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, rgba(236, 72, 153, 0.04) 60%, transparent 80%);
+    opacity: 0.85;
+}
+
+.dm-test-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.15) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    opacity: 0.55;
+    z-index: 1;
+}
+
+/* Faint Floating Coding Watermarks & Developer Symbols */
+.dm-test-bg-symbols {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.dm-test-symbol {
+    position: absolute;
+    font-family: var(--dm-font-mono, monospace);
+    font-weight: 700;
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+    opacity: 0.06;
+}
+
+.dm-test-symbol.sym-curly {
+    top: 6%;
+    left: 4%;
+    font-size: 1.8rem;
+    color: #0284c7;
+    transform: rotate(-6deg);
+}
+
+.dm-test-symbol.sym-tag {
+    top: 8%;
+    right: 5%;
+    font-size: 1.6rem;
+    color: #7c3aed;
+    transform: rotate(4deg);
+}
+
+.dm-test-symbol.sym-prompt {
+    top: 48%;
+    left: -1%;
+    font-size: 0.95rem;
+    color: #475569;
+    letter-spacing: 0.05em;
+}
+
+.dm-test-symbol.sym-rating {
+    top: 46%;
+    right: 2%;
+    font-size: 1.5rem;
+    color: #f59e0b;
+    opacity: 0.08;
+    transform: rotate(-4deg);
+}
+
+.dm-test-symbol.sym-commit {
+    bottom: 8%;
+    left: 20%;
+    font-size: 1.05rem;
+    color: #059669;
+    font-style: italic;
+}
+
+.dm-testimonials-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Section Header
+   -------------------------------------------------------------------------- */
+.dm-testimonials-header {
+    max-width: 720px;
+    margin: 0 auto 52px;
+}
+
+.dm-testimonial-eyebrow-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.22);
+    border-radius: 9999px;
+    margin-bottom: 16px;
+}
+
+.dm-testimonial-eyebrow-pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6366f1;
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.7);
+}
+
+.dm-testimonial-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #4f46e5;
+    text-transform: uppercase;
+}
+
+.dm-testimonial-title {
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    color: #0f172a;
+    margin-bottom: 14px;
+}
+
+.dm-testimonial-title-gradient {
+    background: linear-gradient(135deg, #0284c7 0%, #4f46e5 50%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dm-testimonial-subtitle {
+    font-size: 1.05rem;
+    line-height: 1.62;
+    color: #475569;
+    margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Layered Asymmetric Stage Layout
+   -------------------------------------------------------------------------- */
+.dm-testimonial-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 310px 1fr 310px;
+    gap: 28px;
+    align-items: center;
+    max-width: 1140px;
+    margin: 0 auto 40px;
+    perspective: 1000px;
+}
+
+/* Floating Micro Code Snippet Chip */
+.dm-testimonial-code-chip {
+    position: absolute;
+    top: -26px;
+    left: 24%;
+    background: #090d16;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 8px 14px;
+    box-shadow:
+        0 12px 28px -6px rgba(15, 23, 42, 0.25),
+        0 0 14px rgba(99, 102, 241, 0.2);
+    z-index: 6;
+    pointer-events: none;
+    user-select: none;
+    transition: transform 0.4s ease;
+}
+
+.dm-code-chip-header {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 4px;
+}
+
+.chip-file {
+    font-size: 0.62rem;
+    font-family: var(--dm-font-mono, monospace);
+    color: #94a3b8;
+    margin-left: 4px;
+}
+
+.dm-code-chip-body {
+    font-family: var(--dm-font-mono, monospace);
+    font-size: 0.72rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.c-kw { color: #c084fc; font-weight: 700; }
+.c-fn { color: #38bdf8; }
+.c-str { color: #4ade80; }
+.c-comment { color: #64748b; font-style: italic; margin-left: 6px; }
+
+/* --------------------------------------------------------------------------
+   Testimonial Cards Base
+   -------------------------------------------------------------------------- */
+.dm-testimonial-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 22px;
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow:
+        0 8px 26px -6px rgba(15, 23, 42, 0.06),
+        0 1px 3px rgba(15, 23, 42, 0.02);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition:
+        transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease;
+}
+
+.dm-card-accent-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+}
+
+.bar-buyer {
+    background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+}
+
+.bar-dev {
+    background: linear-gradient(90deg, #7c3aed 0%, #c084fc 100%);
+}
+
+.dm-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.dm-card-quote-icon {
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.dm-card-quote-icon.main-quote {
+    color: #6366f1;
+    opacity: 0.85;
+}
+
+.dm-card-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #f59e0b;
+    font-size: 0.95rem;
+}
+
+.dm-card-rating.rating-lg {
+    font-size: 1.05rem;
+    gap: 4px;
+}
+
+.dm-rating-text {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-left: 5px;
+}
+
+.dm-card-quote {
+    margin: 0 0 20px;
+    font-size: 0.95rem;
+    line-height: 1.62;
+    color: #334155;
+    font-style: normal;
+}
+
+.quote-featured {
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.68;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+/* Technology Pills inside cards */
+.dm-card-tech-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.dm-tech-pill {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 3px 8px;
+    transition: all 0.2s ease;
+}
+
+.dm-tech-pill.active {
+    background: rgba(99, 102, 241, 0.1);
+    color: #4f46e5;
+    border-color: rgba(99, 102, 241, 0.25);
+}
+
+/* Card Footer & Author Info */
+.dm-card-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.dm-avatar-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #ffffff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.avatar-featured {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    width: 48px;
+    height: 48px;
+    font-size: 0.95rem;
+}
+
+.avatar-buyer {
+    background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+}
+
+.avatar-dev {
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+}
+
+.dm-author-info {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.dm-author-name {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 2px;
+    letter-spacing: -0.01em;
+}
+
+.dm-author-role {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dm-badge-type {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 9999px;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+.badge-buyer {
+    background: rgba(2, 132, 199, 0.1);
+    color: #0284c7;
+    border: 1px solid rgba(2, 132, 199, 0.22);
+}
+
+.badge-dev {
+    background: rgba(124, 58, 237, 0.1);
+    color: #7c3aed;
+    border: 1px solid rgba(124, 58, 237, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   Side Testimonials (Left & Right Flanking Cards)
+   -------------------------------------------------------------------------- */
+.dm-card-side {
+    padding: 28px 24px 24px;
+    opacity: 0.92;
+    transform: scale(0.96);
+    background: #ffffff;
+}
+
+.dm-card-left {
+    transform-origin: right center;
+}
+
+.dm-card-right {
+    transform-origin: left center;
+}
+
+.dm-card-side:hover {
+    opacity: 1;
+    transform: scale(0.98) translateY(-4px);
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow:
+        0 14px 34px -8px rgba(15, 23, 42, 0.1),
+        0 2px 8px -2px rgba(15, 23, 42, 0.04);
+}
+
+.dm-card-side:hover .dm-card-quote-icon {
+    transform: scale(1.1);
+    color: #4f46e5;
+}
+
+.dm-card-side:hover .dm-avatar-circle {
+    transform: scale(1.06);
+}
+
+/* --------------------------------------------------------------------------
+   Center Featured Testimonial Card (Visual Focus)
+   -------------------------------------------------------------------------- */
+.dm-testimonial-featured-wrap {
+    position: relative;
+    z-index: 5;
+    min-height: 380px;
+}
+
+.dm-card-featured {
+    padding: 36px 36px 32px;
+    border-radius: 26px;
+    border: 2px solid rgba(99, 102, 241, 0.22);
+    box-shadow:
+        0 20px 48px -12px rgba(79, 70, 229, 0.12),
+        0 4px 18px -2px rgba(15, 23, 42, 0.04);
+    background: #ffffff;
+    transform: translateY(0);
+}
+
+.dm-featured-top-glow {
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 3px;
+    background: linear-gradient(90deg, #38bdf8 0%, #6366f1 50%, #c084fc 100%);
+    border-radius: 9999px;
+}
+
+.dm-card-featured:hover {
+    transform: translateY(-6px);
+    border-color: rgba(99, 102, 241, 0.45);
+    box-shadow:
+        0 26px 56px -12px rgba(79, 70, 229, 0.18),
+        0 8px 24px -4px rgba(15, 23, 42, 0.06);
+}
+
+.dm-card-featured:hover .dm-card-quote-icon.main-quote {
+    transform: scale(1.12);
+}
+
+.dm-card-featured:hover .dm-avatar-circle {
+    transform: scale(1.08);
+}
+
+.dm-card-featured:hover .dm-tech-pill {
+    transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   Controls & Pagination Indicators
+   -------------------------------------------------------------------------- */
+.dm-testimonial-controls {
+    margin-bottom: 28px;
+}
+
+.dm-testimonial-indicators {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9999px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.dm-testimonial-dot {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.dm-testimonial-dot .dot-inner {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dm-testimonial-dot.active .dot-inner {
+    width: 22px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #0284c7 0%, #6366f1 100%);
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+}
+
+.dm-testimonial-dot:hover:not(.active) .dot-inner {
+    background: #94a3b8;
+    transform: scale(1.2);
+}
+
+.dm-testimonial-dot:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Trust Micro Element
+   -------------------------------------------------------------------------- */
+.dm-testimonial-trust {
+    margin-top: 4px;
+}
+
+.dm-trust-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: #475569;
+    padding: 7px 18px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 9999px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.dm-trust-badge svg {
+    color: #10b981;
+    flex-shrink: 0;
+}
+
+.dm-trust-primary {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.dm-trust-sep {
+    color: #cbd5e1;
+}
+
+.dm-trust-secondary {
+    font-weight: 500;
+    color: #64748b;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Design
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+    .dm-testimonial-stage {
+        grid-template-columns: 270px 1fr 270px;
+        gap: 18px;
+    }
+
+    .dm-testimonial-code-chip {
+        left: 18%;
+    }
+
+    .quote-featured {
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .dm-testimonial-stage {
+        grid-template-columns: 1fr;
+        max-width: 640px;
+        gap: 24px;
+    }
+
+    .dm-card-side {
+        transform: none !important;
+        opacity: 1;
+        padding: 24px 22px;
+    }
+
+    .dm-card-side:hover {
+        transform: translateY(-4px) !important;
+    }
+
+    .dm-testimonial-code-chip {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .dm-testimonials-section {
+        padding: 24px 0 24px;
+        margin: 0 10px 45px 10px !important;
+        border-top-left-radius: 0 !important;
+        border-top-right-radius: 0 !important;
+        border-bottom-left-radius: 20px !important;
+        border-bottom-right-radius: 20px !important;
+        border-top: none !important;
+        overflow: hidden;
+    }
+
+    .dm-testimonials-container {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .dm-testimonials-header {
+        margin-bottom: 28px;
+        padding: 0 16px;
+    }
+
+    /* Horizontal Scrollable Carousel Stage on Mobile */
+    .dm-testimonial-stage {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scroll-snap-type: x mandatory !important;
+        scroll-behavior: smooth !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 10px calc(50vw - 150px) 24px calc(50vw - 150px) !important;
+        gap: 16px !important;
+        margin: 0 0 24px 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        scrollbar-width: none !important; /* Firefox */
+    }
+
+    .dm-testimonial-stage::-webkit-scrollbar {
+        display: none !important; /* Chrome, Safari, Edge */
+    }
+
+    /* Each Card Centered & Snapped on Mobile */
+    .dm-testimonial-stage > * {
+        flex: 0 0 300px !important;
+        width: 300px !important;
+        max-width: 85vw !important;
+        scroll-snap-align: center !important;
+        scroll-snap-stop: always !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+    }
+
+    .dm-testimonial-featured-wrap {
+        min-height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .dm-card-side {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 24px 20px 22px !important;
+        border-radius: 20px !important;
+        background: #ffffff !important;
+    }
+
+    .dm-card-featured {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 24px 20px 22px !important;
+        border-radius: 20px !important;
+        background: #ffffff !important;
+    }
+
+    .quote-featured {
+        font-size: 0.95rem !important;
+        line-height: 1.58 !important;
+    }
+
+    .dm-testimonial-controls {
+        padding: 0 16px;
+        margin-bottom: 22px;
+    }
+
+    .dm-testimonial-trust {
+        padding: 0 16px;
+    }
+
+    .dm-trust-badge {
+        flex-direction: column;
+        gap: 4px;
+        border-radius: 16px;
+        padding: 10px 16px;
+        text-align: center;
+    }
+
+    .dm-trust-sep {
+        display: none;
+    }
+}
+
