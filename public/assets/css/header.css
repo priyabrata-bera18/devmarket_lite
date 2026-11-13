@@ -47,7 +47,7 @@ body {
     padding: 0 !important;
 }
 
-body:not(.auth-page):not(:has(.auth-container)):not(.dm-page-home):not(:has(.dm-hero)) > main {
+body:not(.auth-page):not(:has(.auth-container)):not(.dm-page-home):not(:has(.dm-hero)):not(.dm-page-about):not(:has(.about-page)):not(.dm-page-profile):not(:has(.profile-page)) > main {
     flex: 1 0 auto;
     width: auto !important;
     display: flex;
@@ -168,7 +168,7 @@ body:not(.auth-page):not(:has(.auth-container)):not(.dm-page-home):not(:has(.dm-
     min-height: 54px;
   }
 
-  body:not(.auth-page):not(:has(.auth-container)):not(.dm-page-home):not(:has(.dm-hero)) > main {
+  body:not(.auth-page):not(:has(.auth-container)):not(.dm-page-home):not(:has(.dm-hero)):not(.dm-page-about):not(:has(.about-page)) > main {
     margin: 10px 16px 28px 16px !important;
     border-radius: 28px !important;
     border: 1px solid rgba(15, 23, 42, 0.1) !important;
@@ -1019,7 +1019,22 @@ body:not(.auth-page):not(:has(.auth-container)):not(.dm-page-home):not(:has(.dm-
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    font-size: 1.15rem;
+    line-height: 1;
     transition: transform 0.25s var(--dm-spring-bounce);
+}
+
+.category-item-icon i {
+    font-size: 1.15rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.category-item-icon svg {
+    width: 18px;
+    height: 18px;
 }
 
 .cat-icon-web {

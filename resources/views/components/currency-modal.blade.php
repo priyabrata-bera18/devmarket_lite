@@ -26,10 +26,10 @@
                     <span class="dm-cmodal-globe-icon">🌍</span>
                 </div>
                 <h3 class="dm-cmodal-title" id="dmCurrencyModalTitle">
-                    Welcome to <span class="dm-cmodal-brand">DevMarket Lite</span>
+                    Region &amp; <span class="dm-cmodal-brand">Currency</span>
                 </h3>
                 <p class="dm-cmodal-subtitle">
-                    Choose your preferred region and currency to view project prices accordingly.
+                    Select your preferred region and currency to display project prices in your local currency.
                 </p>
             </div>
 
@@ -65,19 +65,26 @@
                     </div>
                 </div>
 
-                <!-- Primary Action: Continue -->
+                <!-- Primary Action: Continue / Save -->
                 <div class="dm-cmodal-actions">
                     <button type="submit" class="dm-cmodal-submit-btn" id="dmModalContinueBtn">
-                        <span>Continue</span>
+                        <span>Save &amp; Apply</span>
                         <span class="dm-cmodal-btn-arrow" aria-hidden="true">→</span>
                     </button>
                     
-                    <!-- Secondary Action: Skip for now -->
+                    <!-- Secondary Action: Cancel -->
                     <button type="button" class="dm-cmodal-skip-btn" id="dmModalSkipBtn">
-                        Skip for now
+                        Cancel
                     </button>
                 </div>
             </form>
         </div>
     </div>
 </div>
+
+<script>
+    window.DevMarketCurrencyRoutes = {
+        meta: "{{ route('currency.meta') }}",
+        preference: "{{ route('currency.preference') }}"
+    };
+</script>

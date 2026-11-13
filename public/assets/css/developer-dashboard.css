@@ -1,0 +1,1528 @@
+/* ==========================================================================
+   DevMarket Lite - Developer Dashboard Dedicated Stylesheet
+   Design Language: Glassmorphic SaaS aesthetic, Neo-blur glow cards,
+   Curated palette, Accessible controls, micro-interactions & responsive layout.
+   File: public/assets/css/developer-dashboard.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Root Page & Reset Overrides
+   -------------------------------------------------------------------------- */
+body.dm-page-developer-dashboard,
+body:has(.dm-developer-dashboard-page) {
+    background-color: #f8fafc !important;
+    background: #f8fafc !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+body.dm-page-developer-dashboard > main,
+main:has(.dm-developer-dashboard-page) {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+}
+
+.dm-developer-dashboard-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 5rem;
+    color: #0f172a;
+    font-family:
+        "Plus Jakarta Sans",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    background: #f8fafc;
+}
+
+/* --------------------------------------------------------------------------
+   2. Ambient Mesh Glow Layer
+   -------------------------------------------------------------------------- */
+.dm-dev-mesh {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.dm-dev-mesh .dm-dev-glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.45;
+    will-change: transform, opacity;
+}
+
+.dm-dev-glow-orb.glow-indigo {
+    top: -80px;
+    right: 8%;
+    width: 580px;
+    height: 580px;
+    background: radial-gradient(
+        circle,
+        rgba(99, 102, 241, 0.22) 0%,
+        rgba(99, 102, 241, 0) 70%
+    );
+}
+
+.dm-dev-glow-orb.glow-purple {
+    top: 280px;
+    left: -120px;
+    width: 620px;
+    height: 620px;
+    background: radial-gradient(
+        circle,
+        rgba(168, 85, 247, 0.16) 0%,
+        rgba(168, 85, 247, 0) 70%
+    );
+}
+
+.dm-dev-glow-orb.glow-cyan {
+    bottom: 240px;
+    right: -60px;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(
+        circle,
+        rgba(6, 182, 212, 0.13) 0%,
+        rgba(6, 182, 212, 0) 70%
+    );
+}
+
+.dm-dev-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(99, 102, 241, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(99, 102, 241, 0.035) 1px,
+            transparent 1px
+        );
+    background-size: 56px 56px;
+    mask-image: radial-gradient(
+        ellipse 90% 60% at 50% 25%,
+        black 40%,
+        transparent 95%
+    );
+    -webkit-mask-image: radial-gradient(
+        ellipse 90% 60% at 50% 25%,
+        black 40%,
+        transparent 95%
+    );
+    pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Breadcrumb Navigation
+   -------------------------------------------------------------------------- */
+.dm-dev-breadcrumb-wrap {
+    position: relative;
+    z-index: 2;
+    padding: 1.25rem 0 0.5rem;
+}
+
+.dm-dev-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.dm-dev-breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+}
+
+.dm-dev-breadcrumb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #64748b;
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+.dm-dev-breadcrumb-link:hover {
+    color: #4f46e5;
+}
+
+.dm-dev-breadcrumb-separator {
+    display: inline-flex;
+    align-items: center;
+    color: #cbd5e1;
+}
+
+.dm-dev-breadcrumb-current {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   4. Welcome Header Hero Banner
+   -------------------------------------------------------------------------- */
+.dm-dev-header-hero {
+    position: relative;
+    z-index: 2;
+    padding: 1rem 0 2rem;
+}
+
+.dm-dev-hero-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 2.2rem 2.4rem;
+    box-shadow:
+        0 20px 45px -12px rgba(15, 23, 42, 0.06),
+        0 4px 16px -2px rgba(15, 23, 42, 0.02);
+    position: relative;
+    overflow: hidden;
+}
+
+.dm-dev-hero-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4f46e5, #7c3aed, #06b6d4);
+}
+
+.dm-dev-hero-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.dm-dev-hero-main {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.dm-dev-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.dm-dev-avatar-img {
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.25);
+    display: block;
+}
+
+.dm-dev-avatar-initials {
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #0284c7 100%);
+    color: #ffffff;
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    border: 3px solid #ffffff;
+    box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.3);
+}
+
+.dm-dev-avatar-online {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 18px;
+    height: 18px;
+    background: #10b981;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+}
+
+.dm-dev-hero-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.dm-dev-badge-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: 9999px;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    font-size: 0.74rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+    margin-bottom: 0.6rem;
+    width: fit-content;
+}
+
+.dm-dev-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4f46e5;
+    box-shadow: 0 0 8px #4f46e5;
+}
+
+.dm-dev-hero-title {
+    font-size: 1.95rem;
+    font-weight: 850;
+    color: #0f172a;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.4rem 0;
+    line-height: 1.2;
+}
+
+.dm-gradient-text {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.dm-dev-hero-desc {
+    font-size: 0.95rem;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.dm-dev-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+}
+
+/* Primary and Outline Action Buttons */
+.dm-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #ffffff !important;
+    font-size: 0.9rem;
+    font-weight: 750;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.4);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dm-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -4px rgba(79, 70, 229, 0.52);
+    color: #ffffff !important;
+}
+
+.dm-btn-primary:active {
+    transform: translateY(0);
+}
+
+.dm-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.72rem 1.3rem;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #334155 !important;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1.5px solid #e2e8f0;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dm-btn-secondary:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #0f172a !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   5. Summary Metric Cards Grid (5-Card Layout)
+   -------------------------------------------------------------------------- */
+.dm-dev-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2.25rem;
+    position: relative;
+    z-index: 2;
+}
+
+.dm-stat-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    border-radius: 20px;
+    padding: 1.35rem 1.4rem;
+    box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.04);
+    transition:
+        transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.25s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.dm-stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    opacity: 0.9;
+    transition: height 0.25s ease;
+}
+
+.dm-stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.dm-stat-card:hover::before {
+    height: 4px;
+}
+
+/* Card 1: My Projects (Indigo Gradient) */
+.dm-stat-card.stat-projects {
+    background: linear-gradient(145deg, #ffffff 0%, #f5f3ff 65%, #ede9fe 100%);
+    border-color: rgba(221, 214, 254, 0.9);
+}
+.dm-stat-card.stat-projects::before {
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+}
+.dm-stat-card.stat-projects:hover {
+    border-color: rgba(196, 181, 253, 1);
+    box-shadow: 0 12px 28px -6px rgba(124, 58, 237, 0.18);
+}
+.dm-stat-card.stat-projects .dm-stat-icon {
+    background: #ffffff;
+    color: #7c3aed;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+}
+
+/* Card 2: Approved Projects (Emerald Gradient) */
+.dm-stat-card.stat-approved {
+    background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 65%, #dcfce7 100%);
+    border-color: rgba(187, 247, 208, 0.9);
+}
+.dm-stat-card.stat-approved::before {
+    background: linear-gradient(90deg, #10b981, #059669);
+}
+.dm-stat-card.stat-approved:hover {
+    border-color: rgba(134, 239, 172, 1);
+    box-shadow: 0 12px 28px -6px rgba(16, 185, 129, 0.18);
+}
+.dm-stat-card.stat-approved .dm-stat-icon {
+    background: #ffffff;
+    color: #10b981;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+}
+
+/* Card 3: Pending Projects (Amber Gradient) */
+.dm-stat-card.stat-pending {
+    background: linear-gradient(145deg, #ffffff 0%, #fffbeb 65%, #fef3c7 100%);
+    border-color: rgba(254, 240, 138, 0.9);
+}
+.dm-stat-card.stat-pending::before {
+    background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+.dm-stat-card.stat-pending:hover {
+    border-color: rgba(253, 224, 71, 1);
+    box-shadow: 0 12px 28px -6px rgba(245, 158, 11, 0.18);
+}
+.dm-stat-card.stat-pending .dm-stat-icon {
+    background: #ffffff;
+    color: #f59e0b;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+}
+
+/* Card 4: Total Sales (Blue Gradient) */
+.dm-stat-card.stat-sales {
+    background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 65%, #e0f2fe 100%);
+    border-color: rgba(186, 230, 253, 0.9);
+}
+.dm-stat-card.stat-sales::before {
+    background: linear-gradient(90deg, #0284c7, #0ea5e9);
+}
+.dm-stat-card.stat-sales:hover {
+    border-color: rgba(125, 211, 252, 1);
+    box-shadow: 0 12px 28px -6px rgba(2, 132, 199, 0.18);
+}
+.dm-stat-card.stat-sales .dm-stat-icon {
+    background: #ffffff;
+    color: #0284c7;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+}
+
+/* Card 5: Total Earnings (Violet / Cyan Gradient) */
+.dm-stat-card.stat-earnings {
+    background: linear-gradient(145deg, #ffffff 0%, #faf5ff 65%, #f3e8ff 100%);
+    border-color: rgba(233, 213, 255, 0.9);
+}
+.dm-stat-card.stat-earnings::before {
+    background: linear-gradient(90deg, #9333ea, #c026d3);
+}
+.dm-stat-card.stat-earnings:hover {
+    border-color: rgba(216, 180, 254, 1);
+    box-shadow: 0 12px 28px -6px rgba(147, 51, 234, 0.18);
+}
+.dm-stat-card.stat-earnings .dm-stat-icon {
+    background: #ffffff;
+    color: #9333ea;
+    box-shadow: 0 4px 12px rgba(147, 51, 234, 0.15);
+}
+
+.dm-stat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+}
+
+.dm-stat-label {
+    font-size: 0.76rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+}
+
+.dm-stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: transform 0.2s ease;
+}
+
+.dm-stat-card:hover .dm-stat-icon {
+    transform: scale(1.08);
+}
+
+.dm-stat-body {
+    margin-bottom: 0.45rem;
+}
+
+.dm-stat-value {
+    font-size: 1.85rem;
+    font-weight: 850;
+    letter-spacing: -0.025em;
+    color: #0f172a;
+    line-height: 1.15;
+}
+
+.dm-stat-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.dm-stat-badge-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    background: rgba(100, 116, 139, 0.1);
+    color: #475569;
+}
+
+/* --------------------------------------------------------------------------
+   6. Two-Column Workspace (Projects List & Quick Actions)
+   -------------------------------------------------------------------------- */
+.dm-dev-workspace-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 1.75rem;
+    position: relative;
+    z-index: 2;
+    align-items: flex-start;
+}
+
+/* Card Container Styles */
+.dm-dev-card {
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    border-radius: 22px;
+    box-shadow:
+        0 12px 32px -4px rgba(15, 23, 42, 0.04),
+        0 4px 12px -2px rgba(15, 23, 42, 0.02);
+    overflow: hidden;
+}
+
+.dm-dev-card-header {
+    padding: 1.4rem 1.6rem;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: #ffffff;
+}
+
+.dm-dev-card-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.dm-dev-card-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.dm-dev-card-title i {
+    color: #4f46e5;
+}
+
+.dm-dev-card-subtitle {
+    font-size: 0.82rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.dm-dev-card-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 750;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* --------------------------------------------------------------------------
+   7. Recent Projects Table & Empty States
+   -------------------------------------------------------------------------- */
+.dm-dev-table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.dm-dev-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+}
+
+.dm-dev-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.95rem 1.4rem;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.dm-dev-table td {
+    padding: 1.15rem 1.4rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.88rem;
+    color: #334155;
+    background: #ffffff;
+    transition: background-color 0.18s ease;
+}
+
+.dm-dev-table tr:hover td {
+    background-color: #fbfcfe;
+}
+
+.dm-dev-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Project Row Info */
+.dm-proj-cell {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 240px;
+}
+
+.dm-proj-thumb-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dm-proj-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dm-proj-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    color: #6366f1;
+    font-size: 1.35rem;
+}
+
+.dm-proj-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.dm-proj-title {
+    font-size: 0.92rem;
+    font-weight: 750;
+    color: #0f172a;
+    text-decoration: none;
+    line-height: 1.3;
+    transition: color 0.18s ease;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 280px;
+}
+
+.dm-proj-title:hover {
+    color: #4f46e5;
+}
+
+.dm-proj-slug {
+    font-size: 0.75rem;
+    font-family: "JetBrains Mono", monospace;
+    color: #94a3b8;
+}
+
+/* Category Pill */
+.dm-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 0.78rem;
+    font-weight: 650;
+    color: #334155;
+    white-space: nowrap;
+}
+
+/* Price & Currency Cell */
+.dm-price-val {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.95rem;
+    font-weight: 750;
+    color: #0f172a;
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+}
+
+.dm-currency-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* Status Badges */
+.dm-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.8rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.dm-status-badge.status-approved {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.dm-status-badge.status-pending {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.dm-status-badge.status-rejected {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.dm-status-badge.status-inactive {
+    background: #f8fafc;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+.dm-status-badge .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-approved .status-dot {
+    background: #10b981;
+    box-shadow: 0 0 6px #10b981;
+}
+.status-pending .status-dot {
+    background: #f59e0b;
+    box-shadow: 0 0 6px #f59e0b;
+}
+.status-rejected .status-dot {
+    background: #ef4444;
+    box-shadow: 0 0 6px #ef4444;
+}
+.status-inactive .status-dot {
+    background: #94a3b8;
+}
+
+/* Table Action Buttons */
+.dm-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.dm-tbl-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.18s ease;
+}
+
+.dm-tbl-btn:hover {
+    background: #4f46e5;
+    border-color: #4f46e5;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+/* Empty State Box */
+.dm-dev-empty-box {
+    padding: 3.5rem 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.dm-dev-empty-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: #f1f5f9;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    border: 1px solid #e2e8f0;
+}
+
+.dm-dev-empty-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 0.4rem;
+}
+
+.dm-dev-empty-desc {
+    font-size: 0.88rem;
+    color: #64748b;
+    max-width: 420px;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   8. Quick Actions Sidebar Panel
+   -------------------------------------------------------------------------- */
+.dm-quick-actions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+}
+
+.dm-action-item {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 0.95rem 1.1rem;
+    border-radius: 16px;
+    background: #f8fafc;
+    border: 1.5px solid #f1f5f9;
+    text-decoration: none;
+    color: #0f172a;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    cursor: pointer;
+}
+
+.dm-action-item:hover {
+    background: #ffffff;
+    border-color: #e0e7ff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.12);
+    color: #0f172a;
+}
+
+.dm-action-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.dm-action-item:hover .dm-action-icon {
+    transform: scale(1.08);
+}
+
+.dm-action-icon.act-indigo {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+.dm-action-icon.act-purple {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+.dm-action-icon.act-amber {
+    background: #fef3c7;
+    color: #d97706;
+}
+.dm-action-icon.act-cyan {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.dm-action-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.dm-action-title {
+    font-size: 0.88rem;
+    font-weight: 750;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+.dm-action-desc {
+    font-size: 0.74rem;
+    color: #64748b;
+    margin-top: 0.15rem;
+}
+
+.dm-action-arrow {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+.dm-action-item:hover .dm-action-arrow {
+    color: #4f46e5;
+    transform: translateX(3px);
+}
+
+/* Quick Action Notice / Feature Status Callout */
+.dm-action-callout {
+    margin: 0 1.25rem 1.25rem;
+    padding: 1rem;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.dm-action-callout i {
+    color: #6366f1;
+    font-size: 1.1rem;
+    margin-top: 2px;
+}
+
+.dm-action-callout-text {
+    font-size: 0.76rem;
+    color: #64748b;
+    line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   9. Suggest Category Interactive Modal (Namespaced to avoid collisions)
+   -------------------------------------------------------------------------- */
+#suggestCategoryModal.dm-cat-modal-backdrop,
+#suggestCategoryModal.dm-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100000 !important;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+#suggestCategoryModal.dm-cat-modal-backdrop.show,
+#suggestCategoryModal.dm-modal-backdrop.show,
+#suggestCategoryModal[aria-hidden="false"] {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+#suggestCategoryModal .dm-cat-modal-card,
+#suggestCategoryModal .dm-modal-card {
+    background: #ffffff;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 430px;
+    max-height: calc(100vh - 3rem);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px -10px rgba(15, 23, 42, 0.22);
+    overflow: hidden;
+    position: relative;
+    opacity: 1 !important;
+    transform: scale(1) translateY(0) !important;
+    animation: catModalPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes catModalPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+#suggestCategoryModal form {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin: 0;
+    max-height: 100%;
+}
+
+#suggestCategoryModal .dm-modal-head {
+    padding: 0.85rem 1.25rem 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+#suggestCategoryModal .dm-modal-title {
+    font-size: 1.05rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+#suggestCategoryModal .dm-modal-close-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: none;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+#suggestCategoryModal .dm-modal-close-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+#suggestCategoryModal .dm-modal-body {
+    padding: 0.9rem 1.25rem;
+    overflow-y: auto;
+    max-height: calc(100vh - 13.5rem);
+}
+
+#suggestCategoryModal .dm-modal-notice-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    margin-bottom: 0.75rem;
+}
+
+#suggestCategoryModal .form-control {
+    font-size: 0.86rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 9px;
+}
+
+#suggestCategoryModal textarea.form-control {
+    min-height: 52px;
+    resize: vertical;
+}
+
+#suggestCategoryModal .dm-modal-foot {
+    padding: 0.7rem 1.25rem;
+    background: #f8fafc;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    flex-shrink: 0;
+}
+
+#suggestCategoryModal .dm-modal-foot .dm-btn-primary,
+#suggestCategoryModal .dm-modal-foot .dm-btn-secondary {
+    padding: 0.42rem 0.95rem;
+    font-size: 0.82rem;
+    border-radius: 8px;
+    font-weight: 650;
+}
+
+#suggestCategoryModal .dm-modal-subfoot {
+    padding: 0.5rem 1.25rem 0.6rem;
+    background: #f8fafc;
+    border-top: 1px dashed #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+#suggestCategoryModal .dm-modal-subfoot-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #4f46e5;
+    text-decoration: none;
+    padding: 0.28rem 0.65rem;
+    border-radius: 8px;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.18);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#suggestCategoryModal .dm-modal-subfoot-link:hover {
+    background: #4f46e5;
+    border-color: #4f46e5;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+#suggestCategoryModal .dm-modal-subfoot-link:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+#suggestCategoryModal .dm-modal-subfoot-link i {
+    font-size: 0.85rem;
+    line-height: 1;
+}
+
+#suggestCategoryModal .dm-modal-subfoot-text {
+    font-size: 0.72rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Modal Error Feedback */
+.dm-error-feedback {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #dc2626;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1399.98px) {
+    .dm-dev-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .dm-dev-workspace-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .dm-dev-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dm-dev-hero-card {
+        padding: 1.6rem;
+    }
+
+    .dm-dev-hero-title {
+        font-size: 1.6rem;
+    }
+
+    .dm-dev-hero-flex {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .dm-dev-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dm-dev-hero-main {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dm-dev-avatar-wrap {
+        align-self: center;
+        margin: 0 auto;
+    }
+
+    .dm-dev-hero-actions {
+        width: 100%;
+    }
+
+    .dm-btn-primary,
+    .dm-btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   Suggest Category Modal Image Dropzone & Preview (Optional Field)
+   ========================================================================== */
+.dm-modal-image-dropzone {
+    position: relative;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    padding: 0.45rem 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+.dm-modal-image-dropzone:hover {
+    border-color: #4f46e5;
+    background: #f5f7ff;
+}
+
+.dm-modal-image-dropzone.dragover {
+    border-color: #4f46e5;
+    background: #eef2ff;
+}
+
+.dm-modal-file-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.dm-modal-dropzone-content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    pointer-events: none;
+}
+
+.dm-modal-image-preview {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.dm-modal-image-preview i {
+    font-size: 1.15rem;
+    color: #94a3b8;
+}
+
+.dm-modal-image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.dm-modal-dropzone-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.78rem;
+    line-height: 1.25;
+}
+
+.dm-modal-remove-img-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.dm-modal-remove-img-btn:hover {
+    background: #fca5a5;
+    color: #991b1b;
+}
+
+/* ==========================================================================
+   Responsive: Mobile Modal Optimization (Below 576px)
+   ========================================================================== */
+@media (max-width: 576px) {
+    #suggestCategoryModal.dm-cat-modal-backdrop,
+    #suggestCategoryModal.dm-modal-backdrop {
+        padding: 0.5rem;
+        align-items: center;
+    }
+
+    #suggestCategoryModal .dm-cat-modal-card,
+    #suggestCategoryModal .dm-modal-card {
+        max-width: 100%;
+        max-height: calc(100vh - 1.5rem);
+        border-radius: 16px;
+    }
+
+    #suggestCategoryModal .dm-modal-head {
+        padding: 0.65rem 0.95rem;
+    }
+
+    #suggestCategoryModal .dm-modal-title {
+        font-size: 0.95rem;
+    }
+
+    #suggestCategoryModal .dm-modal-close-btn {
+        width: 26px;
+        height: 26px;
+        font-size: 0.78rem;
+    }
+
+    #suggestCategoryModal .dm-modal-body {
+        padding: 0.75rem 0.95rem;
+        max-height: calc(100vh - 10rem);
+    }
+
+    #suggestCategoryModal .dm-modal-notice-banner {
+        padding: 0.35rem 0.55rem;
+        font-size: 0.72rem;
+        margin-bottom: 0.55rem;
+    }
+
+    #suggestCategoryModal .form-label {
+        font-size: 0.75rem !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    #suggestCategoryModal .form-control {
+        font-size: 0.8rem !important;
+        padding: 0.38rem 0.65rem !important;
+    }
+
+    #suggestCategoryModal textarea.form-control {
+        min-height: 48px !important;
+    }
+
+    #suggestCategoryModal .dm-modal-image-dropzone {
+        padding: 0.35rem 0.55rem;
+    }
+
+    #suggestCategoryModal .dm-modal-image-preview {
+        width: 30px;
+        height: 30px;
+    }
+
+    #suggestCategoryModal .dm-modal-image-preview i {
+        font-size: 0.95rem;
+    }
+
+    #suggestCategoryModal .dm-modal-dropzone-text {
+        font-size: 0.72rem;
+    }
+
+    #suggestCategoryModal .dm-modal-foot {
+        padding: 0.55rem 0.95rem;
+    }
+
+    #suggestCategoryModal .dm-modal-foot .dm-btn-primary,
+    #suggestCategoryModal .dm-modal-foot .dm-btn-secondary {
+        padding: 0.36rem 0.75rem !important;
+        font-size: 0.78rem !important;
+    }
+
+    #suggestCategoryModal .dm-modal-subfoot {
+        padding: 0.45rem 0.95rem;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #suggestCategoryModal .dm-modal-subfoot-text {
+        display: none !important;
+    }
+
+    #suggestCategoryModal .dm-modal-subfoot-link {
+        font-size: 0.72rem !important;
+        padding: 0.22rem 0.55rem !important;
+    }
+}
+
+

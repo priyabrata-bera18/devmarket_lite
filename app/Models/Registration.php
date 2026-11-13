@@ -29,4 +29,20 @@ class Registration extends Authenticatable
     protected $hidden = [
         'password',
     ];
+
+    /**
+     * All projects submitted by this user (if role is developer).
+     */
+    public function projects()
+    {
+        return $this->hasMany(Project::class, 'developer_id');
+    }
+
+    /**
+     * Approved projects submitted by this developer.
+     */
+    public function approvedProjects()
+    {
+        return $this->hasMany(Project::class, 'developer_id')->where('status', 'approved');
+    }
 }

@@ -1,0 +1,783 @@
+/* ==========================================================================
+   DevMarket Lite - Admin Portal Stylesheet (admin.css)
+   Clean, Attractive, Ultra-Modern Light Theme
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* --------------------------------------------------------------------------
+   1. ROOT DESIGN TOKENS & VARIABLES (SOFT LIGHT THEME)
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   1. ROOT DESIGN TOKENS & VARIABLES (GLASSMORPHISM THEME)
+   -------------------------------------------------------------------------- */
+:root {
+    --admin-bg-base: #e8eef8;
+    --admin-glass-bg: rgba(255, 255, 255, 0.68);
+    --admin-glass-border: rgba(255, 255, 255, 0.85);
+    --admin-glass-inner-border: rgba(255, 255, 255, 0.5);
+    
+    /* Primary & Vibrant Gradients */
+    --admin-primary: #2563eb;
+    --admin-primary-dark: #1d4ed8;
+    --admin-primary-light: #eff6ff;
+    --admin-primary-glow: rgba(37, 99, 235, 0.28);
+    --admin-gradient: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%);
+    --admin-gradient-hover: linear-gradient(135deg, #1e40af 0%, #1d4ed8 50%, #2563eb 100%);
+
+    /* Typography Colors */
+    --text-heading: #0f172a;
+    --text-body: #475569;
+    --text-muted: #64748b;
+    --text-light: #94a3b8;
+
+    /* Frosted Inputs & Form Elements */
+    --input-glass-bg: rgba(255, 255, 255, 0.62);
+    --input-glass-focus: rgba(255, 255, 255, 0.95);
+    --input-glass-border: rgba(255, 255, 255, 0.95);
+    --input-glass-border-focus: rgba(37, 99, 235, 0.5);
+    --input-focus-glow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+
+    /* Multilayer Frosted Glass Shadows */
+    --admin-glass-shadow: 
+        0 25px 60px -12px rgba(37, 99, 235, 0.14),
+        0 15px 35px -8px rgba(15, 23, 42, 0.08),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL RESET & BASE STYLES
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body.admin-auth-page {
+    background-color: #dbeafe;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(96, 165, 250, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 90% 15%, rgba(129, 140, 248, 0.5) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.4) 0%, transparent 50%),
+        linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+    background-attachment: fixed;
+    color: var(--text-body);
+    height: 100vh;
+    max-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating Glass Ambient 3D Spheres in Background */
+body.admin-auth-page::before {
+    content: '';
+    position: fixed;
+    width: 380px;
+    height: 380px;
+    top: -50px;
+    left: -40px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(96, 165, 250, 0.8) 55%, rgba(37, 99, 235, 0.6) 100%);
+    box-shadow: 
+        inset 0 -20px 30px rgba(29, 78, 216, 0.35),
+        0 30px 70px rgba(37, 99, 235, 0.28);
+    pointer-events: none;
+    z-index: 0;
+    animation: floatOrb 12s ease-in-out infinite alternate;
+}
+
+body.admin-auth-page::after {
+    content: '';
+    position: fixed;
+    width: 460px;
+    height: 460px;
+    bottom: -100px;
+    right: -60px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), rgba(129, 140, 248, 0.8) 55%, rgba(79, 70, 229, 0.6) 100%);
+    box-shadow: 
+        inset 0 -25px 35px rgba(67, 56, 202, 0.3),
+        0 35px 80px rgba(79, 70, 229, 0.25);
+    pointer-events: none;
+    z-index: 0;
+    animation: floatOrb2 15s ease-in-out infinite alternate;
+}
+
+@keyframes floatOrb {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(24px) scale(1.04); }
+}
+
+@keyframes floatOrb2 {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* --------------------------------------------------------------------------
+   3. ADMIN GLASS CARD WRAPPER
+   -------------------------------------------------------------------------- */
+.admin-login-wrapper {
+    width: 100%;
+    max-width: 450px;
+    margin: auto;
+    position: relative;
+    z-index: 5;
+    border-radius: 36px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.15) 100%);
+    box-shadow: 
+        0 30px 80px -15px rgba(37, 99, 235, 0.22),
+        0 15px 40px -8px rgba(15, 23, 42, 0.12);
+}
+
+.admin-login-card {
+    background: rgba(255, 255, 255, 0.38);
+    backdrop-filter: blur(35px) saturate(200%);
+    -webkit-backdrop-filter: blur(35px) saturate(200%);
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    border-radius: 35px;
+    padding: 2.4rem 2.25rem 2rem 2.25rem;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    box-shadow: 
+        inset 0 1px 2px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -2px 4px 0 rgba(255, 255, 255, 0.2),
+        0 8px 32px 0 rgba(31, 38, 135, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   4. HEADER & OFFICIAL ADMIN LOGO (NEUMORPHIC GLASS BADGE)
+   -------------------------------------------------------------------------- */
+.admin-header {
+    text-align: center;
+    margin-bottom: 1.35rem;
+}
+
+.admin-brand-logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.9rem auto;
+    width: 110px;
+    height: 110px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 
+        0 16px 36px -10px rgba(37, 99, 235, 0.18),
+        0 4px 12px rgba(15, 23, 42, 0.04),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.admin-brand-logo-container:hover {
+    transform: translateY(-3px) scale(1.02);
+}
+
+.admin-brand-logo-img {
+    max-width: 86px;
+    max-height: 86px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 10px rgba(37, 99, 235, 0.22));
+}
+
+.admin-subtitle {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin: 0;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   5. FROSTED PILL FORM CONTROLS & INPUT GROUPS
+   -------------------------------------------------------------------------- */
+.form-label-admin {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    margin-bottom: 0.4rem;
+    padding-left: 0.35rem;
+}
+
+.form-label-admin span.required {
+    color: #ef4444;
+}
+
+.admin-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.05rem;
+}
+
+.input-icon-left {
+    position: absolute;
+    left: 18px;
+    color: #94a3b8;
+    pointer-events: none;
+    transition: color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.input-icon-right {
+    position: absolute;
+    right: 16px;
+    color: #94a3b8;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+    border-radius: 8px;
+    z-index: 2;
+}
+
+.input-icon-right:hover {
+    color: var(--text-heading);
+}
+
+/* Modern Frosted Pill Inputs */
+.admin-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    border-radius: 20px;
+    padding: 0.82rem 1.15rem 0.82rem 3rem;
+    color: var(--text-heading);
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 
+        inset 0 1px 3px rgba(255, 255, 255, 0.8),
+        inset 0 -1px 2px rgba(15, 23, 42, 0.04),
+        0 4px 16px rgba(15, 23, 42, 0.04);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+}
+
+.admin-input.has-right-icon {
+    padding-right: 3rem;
+}
+
+.admin-input::placeholder {
+    color: #94a3b8;
+    font-weight: 450;
+}
+
+.admin-input:hover {
+    background: rgba(255, 255, 255, 0.65);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 
+        inset 0 1px 3px rgba(255, 255, 255, 0.9),
+        0 6px 18px rgba(37, 99, 235, 0.08);
+}
+
+.admin-input:focus {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(37, 99, 235, 0.5);
+    box-shadow: 
+        0 0 0 4px rgba(37, 99, 235, 0.14),
+        0 8px 20px rgba(37, 99, 235, 0.1);
+}
+
+.admin-input.is-invalid {
+    border-color: rgba(239, 68, 68, 0.7) !important;
+    background: rgba(254, 242, 242, 0.65) !important;
+    box-shadow: 
+        0 0 0 4px rgba(239, 68, 68, 0.14),
+        0 4px 16px rgba(239, 68, 68, 0.08) !important;
+}
+
+.admin-input.is-invalid:focus {
+    border-color: #ef4444 !important;
+    box-shadow: 
+        0 0 0 4px rgba(239, 68, 68, 0.22),
+        0 8px 20px rgba(239, 68, 68, 0.12) !important;
+}
+
+.admin-input-group:focus-within .input-icon-left {
+    color: var(--admin-primary);
+}
+
+/* Invalid feedback error under input */
+.invalid-feedback-custom {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ef4444;
+    margin-top: 0.35rem;
+    padding-left: 0.6rem;
+    animation: alertSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.invalid-feedback-custom svg {
+    flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5.1 FROSTED GLASS SESSION ALERTS
+   -------------------------------------------------------------------------- */
+.admin-alert {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.85rem 1.15rem;
+    border-radius: 18px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-bottom: 1.25rem;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    animation: alertSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 6px 20px -2px rgba(15, 23, 42, 0.08);
+}
+
+.admin-alert svg {
+    flex-shrink: 0;
+}
+
+.admin-alert-danger {
+    background: rgba(254, 242, 242, 0.82);
+    border: 1.5px solid rgba(248, 113, 113, 0.45);
+    color: #b91c1c;
+}
+
+.admin-alert-danger svg {
+    color: #ef4444;
+}
+
+.admin-alert-success {
+    background: rgba(240, 253, 244, 0.82);
+    border: 1.5px solid rgba(74, 222, 128, 0.45);
+    color: #15803d;
+}
+
+.admin-alert-success svg {
+    color: #16a34a;
+}
+
+@keyframes alertSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   6. SESSION ROW (CHECKBOX & FORGOT PASSWORD)
+   -------------------------------------------------------------------------- */
+.admin-session-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding: 0 0.25rem;
+}
+
+.admin-checkbox-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+    margin: 0;
+}
+
+.admin-checkbox-input {
+    width: 17px;
+    height: 17px;
+    border-radius: 6px;
+    border: 1.5px solid rgba(203, 213, 225, 0.9);
+    accent-color: var(--admin-primary);
+    cursor: pointer;
+}
+
+.admin-checkbox-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-heading);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.admin-forgot-link {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--admin-primary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.admin-forgot-link:hover {
+    color: var(--admin-primary-dark);
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   7. FROSTED PILL SUBMIT BUTTON
+   -------------------------------------------------------------------------- */
+.btn-admin-submit {
+    width: 100%;
+    padding: 0.85rem 1.4rem;
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 22px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.94rem;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 
+        0 10px 24px -4px rgba(37, 99, 235, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.btn-admin-submit:hover {
+    background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 55%, #2563eb 100%);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 14px 28px -4px rgba(37, 99, 235, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.btn-admin-submit:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   8. FOOTER SECURITY NOTICE & BACK TO WEBSITE LINK
+   -------------------------------------------------------------------------- */
+.admin-footer-security {
+    margin-top: 1.15rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.admin-footer-security svg {
+    color: #10b981;
+}
+
+.admin-back-website-wrap {
+    margin-top: 0.65rem;
+    text-align: center;
+}
+
+.admin-back-website-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+}
+
+.admin-back-website-link svg {
+    transition: transform 0.2s ease;
+}
+
+.admin-back-website-link:hover {
+    color: var(--admin-primary);
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(37, 99, 235, 0.2);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.admin-back-website-link:hover svg {
+    transform: translateX(-3px);
+}
+
+.invalid-feedback-custom {
+    color: #dc2626;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: -0.75rem;
+    margin-bottom: 0.85rem;
+    padding-left: 0.35rem;
+    display: block;
+}
+
+/* --------------------------------------------------------------------------
+   9. RESPONSIVE MEDIA QUERIES
+   -------------------------------------------------------------------------- */
+@media (max-width: 576px) {
+    .admin-login-wrapper {
+        border-radius: 28px;
+    }
+
+    .admin-login-card {
+        padding: 2rem 1.5rem 1.6rem 1.5rem;
+        border-radius: 27px;
+    }
+
+    .admin-brand-logo-container {
+        width: 95px;
+        height: 95px;
+        border-radius: 24px;
+    }
+
+    .admin-brand-logo-img {
+        max-width: 72px;
+        max-height: 72px;
+    }
+
+    .admin-session-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   10. ADMIN WATERMARK & AMBIENT BRANDING LAYER
+   -------------------------------------------------------------------------- */
+.admin-watermark-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* Big Centered DevMarket Lite Emblem & Typography Watermark */
+.admin-watermark-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    opacity: 1;
+}
+
+.admin-watermark-icon-wrap {
+    position: relative;
+    width: 360px;
+    height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: gentlePulse 8s ease-in-out infinite alternate;
+}
+
+.admin-watermark-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.085; /* Clearly visible, soft & attractive watermark */
+    filter: drop-shadow(0 20px 45px rgba(37, 99, 235, 0.22));
+}
+
+.admin-watermark-svg-fallback {
+    display: none;
+    width: 300px;
+    height: 300px;
+    color: rgba(37, 99, 235, 0.08);
+}
+
+.admin-watermark-text {
+    font-size: clamp(3rem, 7vw, 5.2rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: rgba(37, 99, 235, 0.07);
+    white-space: nowrap;
+    margin-top: -20px;
+    line-height: 1;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    animation: floatDriftText 10s ease-in-out infinite alternate;
+}
+
+/* Code Syntax Glyph Watermarks */
+.admin-wm-code-symbol {
+    position: absolute;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 800;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    color: rgba(37, 99, 235, 0.085);
+    z-index: 0;
+}
+
+.wm-code-left {
+    top: 14%;
+    left: 4%;
+    font-size: 88px;
+    animation: floatSlow 9s ease-in-out infinite alternate;
+}
+
+.wm-code-right {
+    bottom: 12%;
+    right: 4%;
+    font-size: 78px;
+    letter-spacing: 2px;
+    animation: floatSlow 12s ease-in-out infinite alternate-reverse;
+}
+
+/* Floating Tech/Security Badges (Atmosphere) */
+.admin-floating-pill {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 1rem;
+    background: #ffffff;
+    border: 1px solid rgba(203, 213, 225, 0.85);
+    border-radius: 9999px;
+    box-shadow: 
+        0 8px 24px -4px rgba(15, 23, 42, 0.08),
+        0 2px 6px rgba(37, 99, 235, 0.05);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-body);
+    user-select: none;
+    pointer-events: auto;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.admin-floating-pill:hover {
+    background: #ffffff;
+    border-color: rgba(37, 99, 235, 0.4);
+    color: var(--admin-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -4px rgba(37, 99, 235, 0.15);
+}
+
+.admin-floating-pill svg {
+    color: var(--admin-primary);
+}
+
+.pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.pill-dot.green {
+    background-color: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+}
+
+.pill-dot.blue {
+    background-color: #3b82f6;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+}
+
+/* Specific Badge Positions on Desktop */
+.pill-top-left {
+    top: 8%;
+    left: 8%;
+    animation: floatDrift 7s ease-in-out infinite alternate;
+}
+
+.pill-top-right {
+    top: 10%;
+    right: 8%;
+    animation: floatDrift 8s ease-in-out infinite alternate-reverse;
+}
+
+.pill-bottom-left {
+    bottom: 8%;
+    left: 9%;
+    animation: floatDrift 9s ease-in-out infinite alternate;
+}
+
+.pill-bottom-right {
+    bottom: 9%;
+    right: 9%;
+    animation: floatDrift 7.5s ease-in-out infinite alternate-reverse;
+}
+
+/* Animations */
+@keyframes floatDrift {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-10px) rotate(0.8deg); }
+}
+
+@keyframes floatDriftText {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(-8px) scale(1.02); }
+}
+
+@keyframes floatSlow {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-14px) rotate(-1.5deg); }
+}
+
+@keyframes gentlePulse {
+    0% { transform: scale(1); opacity: 0.95; }
+    100% { transform: scale(1.05); opacity: 1; }
+}
+
+/* Hide ambient floating pills on small mobile displays to avoid clutter */
+@media (max-width: 900px) {
+    .admin-floating-pill,
+    .admin-wm-code-symbol {
+        display: none !important;
+    }
+    
+    .admin-watermark-icon-wrap {
+        width: 220px;
+        height: 220px;
+    }
+}
+

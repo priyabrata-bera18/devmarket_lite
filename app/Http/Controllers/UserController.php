@@ -283,6 +283,83 @@ class UserController extends Controller
         return redirect()->route('home.index');
     }
 
+    // User Profile
+    public function edit()
+    {
+        $user = Auth::guard('test')->user();
+        return view('user.profile', compact('user'));
+    }
+
+    // Update Profile Information
+    public function update(Request $request, string $id)
+    {
+
+        $user = Auth::guard('test')->user();
+
+        if (!$user || $user->id != $id) {
+            return redirect()
+                ->route('login')
+                ->with('failed', 'Please login to update your profile.');
+        }
+
+        // 3. Form validation
+        $validated = $request->validate([
+            'name' => 'required|string|max:100|regex:/^[a-zA-Z\s]+$/',
+            'phone' => 'required|digits:10',
+            'country_code' => 'nullable|string|max:10',
+            'currency_code' => 'nullable|string|max:10',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+        ]);
+
+        // 4. Basic information update
+        $user->name = $validated['name'];
+        $user->phone = $validated['phone'];
+        $user->country_code = $validated['country_code'] ?? $user->country_code;
+        $user->currency_code = $validated['currency_code'] ?? $user->currency_code;
+
+        // 5. Image upload
+        if ($request->hasFile('image')) {
+
+            // Old image
+            $oldImage = $user->image;
+
+            // New image
+            $image = $request->file('image');
+
+            $imageName = 'users_' . uniqid() . '.' .
+                $image->getClientOriginalExtension();
+
+            // Upload folder
+            $uploadPath = public_path('uploads');
+
+            // Upload new image
+            $image->move($uploadPath, $imageName);
+
+            // Save new image name
+            $user->image = $imageName;
+
+            // Delete old image
+            if (
+                !empty($oldImage) &&
+                file_exists($uploadPath . '/' . $oldImage)
+            ) {
+                unlink($uploadPath . '/' . $oldImage);
+            }
+        }
+
+        // 6. Save everything
+        $user->save();
+
+        // 7. Update currency session
+        session([
+            'preferred_country' => $user->country_code,
+            'preferred_currency' => $user->currency_code,
+        ]);
+
+        // 8. Back to profile
+        return redirect()->route('profile')->with('success', 'Profile updated successfully!');
+    }
+
     /**
      * Display the specified resource.
      */
@@ -290,23 +367,6 @@ class UserController extends Controller
     {
         //
     }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
     /**
      * Remove the specified resource from storage.
      */

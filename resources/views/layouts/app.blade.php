@@ -13,14 +13,30 @@
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="{{ asset('assets/bootstrap-5.3/css/bootstrap.min.css') }}">
+    <!-- Icon Fonts: Bootstrap Icons & FontAwesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/index.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/mobile-navbar.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/toast.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/confirm-modal.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/developer-notifications.css') }}">
     @stack('styles')
+
+    <!-- Scripts via Vite (Laravel Echo, Pusher) -->
+    @vite(['resources/js/app.js'])
 
 </head>
 
 <body class="@yield('body_class')">
+
+    <!-- Global Toast Notifications -->
+    @include('components.toast')
+
+    <!-- Common Confirmation & Alert Modal -->
+    @include('components.confirm-modal')
 
     <!-- Common Navbar -->
     @include('components.header')
@@ -34,6 +50,9 @@
     <!-- Footer -->
     @include('components.footer')
 
+    <!-- Floating Mobile Bottom Navigation (Mobile Screens Only) -->
+    @include('components.mobile-navbar')
+
     <!-- First Visit Currency & Region Onboarding Modal -->
     @include('components.currency-modal')
 
@@ -46,6 +65,15 @@
 
     <!-- Multi-Currency Engine Script -->
     <script src="{{ asset('assets/js/currency.js') }}"></script>
+
+    <!-- Global Toast Notification Script -->
+    <script src="{{ asset('assets/js/toast.js') }}"></script>
+
+    <!-- Common Confirmation & Alert Modal Script -->
+    <script src="{{ asset('assets/js/confirm-modal.js') }}"></script>
+
+    <!-- Developer Notifications Client Script -->
+    <script src="{{ asset('assets/js/developer-notifications.js') }}"></script>
 
     <!-- Custom JS -->
     <script src="{{ asset('assets/js/index.js') }}"></script>

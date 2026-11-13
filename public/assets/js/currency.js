@@ -120,7 +120,8 @@
 
         init: function () {
             // Fetch latest metadata from server asynchronously if available
-            fetch('/currency/meta', { headers: { 'Accept': 'application/json' } })
+            const metaUrl = (window.DevMarketCurrencyRoutes && window.DevMarketCurrencyRoutes.meta) || '/currency/meta';
+            fetch(metaUrl, { headers: { 'Accept': 'application/json' } })
                 .then(res => res.ok ? res.json() : null)
                 .then(data => {
                     if (data && data.currencies && data.rates) {
@@ -283,7 +284,8 @@
 
             // Post to Laravel backend to update session & user profile if authenticated
             const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-            fetch('/currency/preference', {
+            const prefUrl = (window.DevMarketCurrencyRoutes && window.DevMarketCurrencyRoutes.preference) || '/currency/preference';
+            fetch(prefUrl, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -351,14 +353,24 @@
             const backdrop = document.getElementById('dmCurrencyModalBackdrop');
             if (!backdrop) return;
 
-            backdrop.style.display = 'flex';
+            // Close any open Bootstrap dropdowns (like 3-dot dropdown or user profile dropdown)
+            try {
+                document.querySelectorAll('.dropdown-menu.show').forEach(m => m.classList.remove('show'));
+                const moreDrop = document.getElementById('dmNavbarMoreDropdown');
+                if (moreDrop && window.bootstrap && window.bootstrap.Dropdown) {
+                    const inst = window.bootstrap.Dropdown.getInstance(moreDrop);
+                    if (inst) inst.hide();
+                }
+            } catch(e) {}
+
+            backdrop.style.setProperty('display', 'flex', 'important');
             backdrop.setAttribute('aria-hidden', 'false');
             document.body.classList.add('dm-modal-open');
 
-            // Animate using requestAnimationFrame for smooth CSS spring
-            requestAnimationFrame(() => {
-                backdrop.classList.add('is-active');
-            });
+            // Force reflow for reliable transition
+            void backdrop.offsetWidth;
+
+            backdrop.classList.add('is-active');
         },
 
         hideModal: function () {
@@ -371,7 +383,7 @@
 
             setTimeout(() => {
                 backdrop.style.display = 'none';
-            }, 350);
+            }, 300);
         },
 
         bindEvents: function () {
@@ -379,15 +391,34 @@
             const skipCross = document.getElementById('dmModalSkipCross');
             const backdrop = document.getElementById('dmCurrencyModalBackdrop');
 
-            if (skipBtn) skipBtn.addEventListener('click', () => this.skipOnboarding());
-            if (skipCross) skipCross.addEventListener('click', () => this.skipOnboarding());
+            if (skipBtn) skipBtn.addEventListener('click', () => this.hideModal());
+            if (skipCross) skipCross.addEventListener('click', () => this.hideModal());
+
+            // Click outside dialog to dismiss modal safely
+            if (backdrop) {
+                backdrop.addEventListener('click', (e) => {
+                    if (e.target === backdrop) {
+                        this.hideModal();
+                    }
+                });
+            }
 
             // Escape key dismisses modal
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && backdrop && backdrop.classList.contains('is-active')) {
-                    this.skipOnboarding();
+                    this.hideModal();
                 }
             });
+
+            // Dedicated event listener for 3-dot currency button
+            const moreCurBtn = document.getElementById('dmNavbarMoreCurrencyBtn');
+            if (moreCurBtn) {
+                moreCurBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    this.showModal();
+                });
+            }
         }
     };
 

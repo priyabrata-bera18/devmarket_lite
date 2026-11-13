@@ -45,7 +45,12 @@ return [
         'test' => [
             'driver' => 'session',
             'provider' => 'registrations',
-        ]
+        ],
+
+        'admin' => [
+            'driver' => 'session',
+            'provider' => 'admins',
+        ],
     ],
 
     /*
@@ -73,7 +78,12 @@ return [
         'registrations' => [
             'driver' => 'eloquent',
             'model' => App\Models\Registration::class,
-        ]
+        ],
+
+        'admins' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Admin::class,
+        ],
 
         // 'users' => [
         //     'driver' => 'database',

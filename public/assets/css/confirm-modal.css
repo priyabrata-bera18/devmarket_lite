@@ -1,0 +1,294 @@
+/* ==========================================================================
+   DevMarket Lite - Common Confirmation & Alert Modal System
+   ========================================================================== */
+
+.dm-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dm-modal-backdrop.dm-modal-active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex !important;
+}
+
+.dm-modal-card {
+    position: relative;
+    background: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 20px;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+    padding: 1.75rem 1.75rem 1.5rem;
+    text-align: center;
+    transform: scale(0.92) translateY(12px);
+    opacity: 0;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    box-sizing: border-box;
+}
+
+.dm-modal-backdrop.dm-modal-active .dm-modal-card {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+/* Close corner 'x' button */
+.dm-modal-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: none;
+    background: #f8fafc;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    transition: all 0.15s ease;
+}
+
+.dm-modal-close-btn:hover {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* Icon Wrap & Type Variations */
+.dm-modal-icon-wrap {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.dm-modal-backdrop.dm-modal-active .dm-modal-icon-wrap {
+    animation: dmModalBounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes dmModalBounce {
+    0% { transform: scale(0.5); opacity: 0; }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Danger / Delete */
+.dm-modal-type-danger .dm-modal-icon-wrap {
+    background: #fee2e2;
+    color: #ef4444;
+    border: 2px solid #fecaca;
+    box-shadow: 0 8px 20px -4px rgba(239, 68, 68, 0.25);
+}
+
+/* Warning */
+.dm-modal-type-warning .dm-modal-icon-wrap {
+    background: #fef3c7;
+    color: #d97706;
+    border: 2px solid #fde68a;
+    box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.25);
+}
+
+/* Primary / Info */
+.dm-modal-type-info .dm-modal-icon-wrap,
+.dm-modal-type-primary .dm-modal-icon-wrap {
+    background: #e0e7ff;
+    color: #4f46e5;
+    border: 2px solid #c7d2fe;
+    box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.25);
+}
+
+/* Success */
+.dm-modal-type-success .dm-modal-icon-wrap {
+    background: #d1fae5;
+    color: #059669;
+    border: 2px solid #a7f3d0;
+    box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.25);
+}
+
+.dm-modal-icon-wrap svg {
+    width: 28px;
+    height: 28px;
+    stroke-width: 2.2;
+}
+
+/* Typography */
+.dm-modal-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+}
+
+.dm-modal-message {
+    font-size: 0.925rem;
+    color: #64748b;
+    line-height: 1.55;
+    margin: 0 0 1.6rem;
+    word-break: break-word;
+}
+
+/* Action Button Layout */
+.dm-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.dm-modal-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.675rem 1.25rem;
+    font-size: 0.925rem;
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-decoration: none;
+    min-height: 44px;
+    outline: none;
+}
+
+.dm-modal-btn:focus-visible {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35);
+}
+
+/* Cancel / Neutral Button */
+.dm-modal-btn-cancel {
+    background: #f8fafc;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.dm-modal-btn-cancel:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+    border-color: #cbd5e1;
+}
+
+/* Confirm Buttons by Type */
+.dm-modal-btn-confirm {
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Danger Confirm */
+.dm-modal-type-danger .dm-modal-btn-confirm {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+}
+.dm-modal-type-danger .dm-modal-btn-confirm:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.45);
+}
+
+/* Warning Confirm */
+.dm-modal-type-warning .dm-modal-btn-confirm {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+.dm-modal-type-warning .dm-modal-btn-confirm:hover {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.45);
+}
+
+/* Primary / Info Confirm */
+.dm-modal-type-info .dm-modal-btn-confirm,
+.dm-modal-type-primary .dm-modal-btn-confirm {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+}
+.dm-modal-type-info .dm-modal-btn-confirm:hover,
+.dm-modal-type-primary .dm-modal-btn-confirm:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.45);
+}
+
+/* Success Confirm */
+.dm-modal-type-success .dm-modal-btn-confirm {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+.dm-modal-type-success .dm-modal-btn-confirm:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
+}
+
+.dm-modal-btn:active {
+    transform: translateY(0);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 576px) {
+    .dm-modal-card {
+        padding: 1.5rem 1.25rem 1.25rem;
+        border-radius: 18px;
+    }
+
+    .dm-modal-icon-wrap {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        margin-bottom: 1rem;
+    }
+
+    .dm-modal-icon-wrap svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .dm-modal-title {
+        font-size: 1.1rem;
+    }
+
+    .dm-modal-message {
+        font-size: 0.875rem;
+        margin-bottom: 1.35rem;
+    }
+
+    .dm-modal-actions {
+        flex-direction: column-reverse;
+        gap: 0.625rem;
+    }
+
+    .dm-modal-btn {
+        width: 100%;
+    }
+}
+
