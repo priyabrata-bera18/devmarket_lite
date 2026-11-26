@@ -10,17 +10,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 
-
 class DeveloperCategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
     /**
      * Show the form for creating a new resource and list developer's suggestions.
      */
@@ -31,8 +22,12 @@ class DeveloperCategoryController extends Controller
 
         // Retrieve category proposals authored strictly by this authenticated developer
         $mySuggestions = Category::where('created_by', $developer->id)
+            ->with('parent')
             ->latest()
             ->get();
+
+        // Approved Main Categories for parent dropdown in suggestion form
+        $approvedMainCategories = Category::main()->where('status', 'approved')->orderBy('name')->get();
 
         // Calculate real status metrics
         $totalSuggestionsCount = $mySuggestions->count();
@@ -42,6 +37,7 @@ class DeveloperCategoryController extends Controller
 
         return view('developer.categories_suggest', compact(
             'mySuggestions',
+            'approvedMainCategories',
             'totalSuggestionsCount',
             'pendingSuggestionsCount',
             'approvedSuggestionsCount',
@@ -50,7 +46,7 @@ class DeveloperCategoryController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store a newly created category proposal in storage.
      */
     public function store(Request $request)
     {
@@ -63,6 +59,19 @@ class DeveloperCategoryController extends Controller
                 'string',
                 'max:100',
                 Rule::unique('categories', 'name'),
+            ],
+            'parent_id' => [
+                'nullable',
+                'integer',
+                'exists:categories,id',
+                function ($attribute, $value, $fail) {
+                    if (!empty($value)) {
+                        $parent = Category::find($value);
+                        if (!$parent || $parent->status !== 'approved' || $parent->isSubcategory()) {
+                            $fail('The selected parent must be an approved Main Category.');
+                        }
+                    }
+                },
             ],
             'description' => 'nullable|string|max:1000',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:2048',
@@ -89,6 +98,7 @@ class DeveloperCategoryController extends Controller
         }
 
         $category = Category::create([
+            'parent_id' => $validated['parent_id'] ?? null,
             'name' => $validated['name'],
             'slug' => $slug,
             'description' => $validated['description'] ?? null,
@@ -104,41 +114,9 @@ class DeveloperCategoryController extends Controller
             );
         }
 
+        $typeLabel = empty($validated['parent_id']) ? 'Main Category' : 'Subcategory';
         return redirect()
             ->back()
-            ->with('success', 'Category suggestion submitted successfully. Waiting for admin review.');
-    }
-
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+            ->with('success', "{$typeLabel} suggestion submitted successfully. Waiting for admin review.");
     }
 }

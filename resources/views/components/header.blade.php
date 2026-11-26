@@ -399,7 +399,7 @@
                                 </div>
                                 <div class="dm-mob-user-links">
                                     <a href="{{ route('profile') }}" class="dm-mob-user-btn">Profile</a>
-                                    <a href="#" class="dm-mob-user-btn">Dashboard</a>
+                                    <a href="{{ $mobUser->role === 'buyer' ? route('buyer.dashboard') : route('developer.dashboard') }}" class="dm-mob-user-btn">Dashboard</a>
                                     <a href="{{ route('logout') }}" class="dm-mob-user-btn dm-mob-logout">Logout</a>
                                 </div>
                             </div>
@@ -630,7 +630,7 @@
                         <span class="nav-badge-pill">0</span>
                     </a>
 
-                    <a href="#" class="nav-action-link" title="My Orders">
+                    <a href="{{ route('orders.index') }}" class="nav-action-link" title="My Orders">
                         <svg class="action-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="16.5" y1="9.4" x2="7.55" y2="4.24"></line>
                             <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
@@ -711,7 +711,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="{{ route('developer.dashboard') }}">
+                                <a class="dropdown-item" href="{{ $currentUser->role === 'buyer' ? route('buyer.dashboard') : route('developer.dashboard') }}">
                                     <svg class="dropdown-item-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <rect x="3" y="3" width="7" height="9"></rect>
                                         <rect x="14" y="3" width="7" height="5"></rect>

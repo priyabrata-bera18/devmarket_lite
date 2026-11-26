@@ -97,7 +97,7 @@
     <!-- ==========================================================================
          3. MAIN TWO-COLUMN WORKSPACE
          ========================================================================== -->
-    <div class="container-xl position-relative z-2">
+    <div class="dm-project-create-container position-relative z-2">
 
         {{-- Flash Notification Alerts --}}
         @if (session('success'))
@@ -114,12 +114,12 @@
             </div>
         @endif
 
-        <div class="row g-4 g-xl-5 align-items-start">
+        <div class="row g-4 g-xl-4 align-items-start dm-project-layout-row">
 
             <!-- ==============================================================
-                 LEFT COLUMN: PROJECT INFORMATION FORM
+                 LEFT COLUMN: PROJECT INFORMATION FORM (Approx 65%)
                  ============================================================== -->
-            <div class="col-lg-7 col-xl-7">
+            <div class="col-lg-8 col-xl-8 dm-project-form-col">
                 <form action="{{ route('projects.store') }}" method="POST" enctype="multipart/form-data" class="dm-project-form" id="dmProjectCreateForm" novalidate>
                     @csrf
 
@@ -163,37 +163,61 @@
                             @endif
                         </div>
 
-                        {{-- 2. Category --}}
-                        <div class="dm-project-form-group">
-                            <div class="dm-project-form-label-wrap">
-                                <label for="projectCategorySelect" class="dm-project-form-label">
-                                    Category <span class="dm-required">*</span>
-                                </label>
-                            </div>
-                            <select 
-                                name="category_id" 
-                                id="projectCategorySelect" 
-                                class="dm-project-form-select @if($errors->has('category_id')) is-invalid @endif" 
-                                required
-                            >
-                                <option value="" disabled {{ old('category_id') ? '' : 'selected' }}>Select a category for your project...</option>
-                                @foreach($categories as $category)
-                                    <option 
-                                        value="{{ $category->id }}" 
-                                        data-name="{{ $category->name }}" 
-                                        {{ old('category_id') == $category->id ? 'selected' : '' }}
-                                    >
-                                        {{ $category->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            <span class="dm-field-hint">Helps developers discover your project inside curated marketplace taxonomies.</span>
-                            @if ($errors->has('category_id'))
-                                <div class="dm-project-form-error">
-                                    <i class="bi bi-exclamation-circle-fill"></i>
-                                    <span>{{ $errors->first('category_id') }}</span>
+                        {{-- 2. Domain & Subcategory Selection --}}
+                        <div class="row g-3">
+                            <div class="col-md-6 dm-project-form-group">
+                                <div class="dm-project-form-label-wrap">
+                                    <label for="projectMainCategorySelect" class="dm-project-form-label">
+                                        Main Category (Domain) <span class="dm-required">*</span>
+                                    </label>
                                 </div>
-                            @endif
+                                <select 
+                                    name="main_category_id" 
+                                    id="projectMainCategorySelect" 
+                                    class="dm-project-form-select @if($errors->has('main_category_id')) is-invalid @endif" 
+                                    required
+                                >
+                                    <option value="" disabled {{ old('main_category_id') ? '' : 'selected' }}>Select domain category...</option>
+                                    @foreach($mainCategories as $mainCat)
+                                        <option 
+                                            value="{{ $mainCat->id }}" 
+                                            {{ old('main_category_id') == $mainCat->id ? 'selected' : '' }}
+                                        >
+                                            {{ $mainCat->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <span class="dm-field-hint">Broad software domain (e.g., Web Development, App Development).</span>
+                                @if ($errors->has('main_category_id'))
+                                    <div class="dm-project-form-error">
+                                        <i class="bi bi-exclamation-circle-fill"></i>
+                                        <span>{{ $errors->first('main_category_id') }}</span>
+                                    </div>
+                                @endif
+                            </div>
+
+                            <div class="col-md-6 dm-project-form-group">
+                                <div class="dm-project-form-label-wrap">
+                                    <label for="projectCategorySelect" class="dm-project-form-label">
+                                        Subcategory <span class="dm-required">*</span>
+                                    </label>
+                                </div>
+                                <select 
+                                    name="category_id" 
+                                    id="projectCategorySelect" 
+                                    class="dm-project-form-select @if($errors->has('category_id')) is-invalid @endif" 
+                                    required
+                                >
+                                    <option value="" disabled {{ old('category_id') ? '' : 'selected' }}>Select domain first...</option>
+                                </select>
+                                <span class="dm-field-hint">Specific specialization or application type.</span>
+                                @if ($errors->has('category_id'))
+                                    <div class="dm-project-form-error">
+                                        <i class="bi bi-exclamation-circle-fill"></i>
+                                        <span>{{ $errors->first('category_id') }}</span>
+                                    </div>
+                                @endif
+                            </div>
                         </div>
 
                         {{-- 3. Project Description --}}
@@ -297,76 +321,179 @@
                     </div>
 
                     <!-- ------------------------------------------------------
-                         SECTION 3: PROJECT MEDIA
+                         SECTION 3: PROJECT MEDIA & DEMO
                          ------------------------------------------------------ -->
                     <div class="dm-project-form-card dm-project-form-card-media">
                         <div class="dm-project-form-card-header">
                             <div>
                                 <span class="dm-project-form-section-pill">03 &bull; MEDIA & DEMO</span>
-                                <h2 class="dm-project-form-card-title">Project Media</h2>
-                                <p class="dm-project-form-card-desc">Visual assets and live demonstrations significantly improve buyer conversion rates.</p>
+                                <h2 class="dm-project-form-card-title">Project Media &amp; Demo</h2>
+                                <p class="dm-project-form-card-desc">Visual assets, source packages, and live demonstrations significantly improve buyer conversion rates.</p>
                             </div>
                         </div>
 
-                        {{-- 6. Project Thumbnail --}}
+                        {{-- 6. Project Image Gallery (Up to 5 images, max 5MB each) --}}
                         <div class="dm-project-form-group">
-                            <label class="dm-project-form-label">
-                                Project Thumbnail <span class="dm-required">*</span>
-                            </label>
+                            <div class="dm-project-form-label-wrap">
+                                <label class="dm-project-form-label">
+                                    Project Gallery Images <span class="dm-required">*</span>
+                                </label>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="dm-gallery-capacity-pill" id="galleryCountBadge">0/5 Images</span>
+                                </div>
+                            </div>
 
-                            <div class="dm-project-upload-dropzone" id="projectThumbnailDropzone">
+                            <input type="hidden" name="primary_image_index" id="primaryImageIndexInput" value="0">
+                            {{-- Compatibility input for single thumbnail fallbacks --}}
+                            <input type="file" name="thumbnail" id="projectThumbnailLegacyInput" class="d-none" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+                            <div class="dm-project-upload-dropzone dm-upload-dropzone-thumb" id="projectGalleryDropzone">
                                 <input 
                                     type="file" 
-                                    name="thumbnail" 
-                                    id="projectThumbnailInput" 
+                                    name="gallery_images[]" 
+                                    id="projectGalleryInput" 
                                     class="dm-project-upload-input" 
                                     accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                    multiple
                                 >
                                 <div class="dm-project-upload-content">
                                     <div class="dm-project-upload-icon-circle">
                                         <i class="bi bi-cloud-arrow-up"></i>
                                     </div>
                                     <p class="dm-project-upload-title">
-                                        <strong>Click to upload</strong> or drag and drop your project cover
+                                        <strong>Click to browse</strong> or drag and drop software screenshots
                                     </p>
                                     <p class="dm-project-upload-subtitle">
-                                        Recommended resolution 1200 &times; 675 (16:9 ratio, max 5MB)
+                                        Upload up to 5 screenshots &bull; Recommended 1200 &times; 675 (16:9 ratio, max 5MB each)
                                     </p>
                                     <div class="dm-project-upload-badges">
-                                        <span class="dm-project-upload-badge">JPG</span>
-                                        <span class="dm-project-upload-badge">JPEG</span>
-                                        <span class="dm-project-upload-badge">PNG</span>
-                                        <span class="dm-project-upload-badge">WEBP</span>
+                                        <span class="dm-project-upload-badge"><i class="bi bi-image me-1"></i>JPG / PNG / WEBP</span>
+                                        <span class="dm-project-upload-badge"><i class="bi bi-file-earmark-check me-1"></i>MAX 5 MB</span>
+                                        <span class="dm-project-upload-badge dm-badge-capacity"><i class="bi bi-stack me-1"></i>MAX 5 SLOTS</span>
                                     </div>
                                 </div>
                             </div>
 
-                            {{-- Active Uploaded File Info Bar --}}
-                            <div class="dm-project-upload-active-file" id="uploadFileMeta">
-                                <div class="dm-project-upload-file-info">
-                                    <div class="dm-project-upload-file-icon">
-                                        <i class="bi bi-file-earmark-image"></i>
-                                    </div>
-                                    <div class="dm-project-upload-file-details">
-                                        <span class="dm-project-upload-file-name" id="uploadFileName">thumbnail.png</span>
-                                        <span class="dm-project-upload-file-size" id="uploadFileSize">1.2 MB</span>
-                                    </div>
-                                </div>
-                                <button type="button" class="dm-project-upload-remove-btn" id="uploadRemoveBtn">
-                                    <i class="bi bi-trash3"></i> Remove
-                                </button>
-                            </div>
+                            {{-- Gallery Previews Container --}}
+                            <div class="dm-gallery-preview-grid mt-3" id="galleryPreviewGrid" style="display: none;"></div>
 
-                            {{-- Visual Format Error Alert --}}
-                            <div class="dm-project-form-error" id="uploadFormatAlert" style="display: none;">
+                            {{-- Visual Format / Limit Error Alert --}}
+                            <div class="dm-project-form-error" id="galleryFormatAlert" style="display: none;">
                                 <i class="bi bi-exclamation-circle-fill"></i>
-                                <span>Please select a valid image file: JPG, JPEG, PNG, or WEBP.</span>
+                                <span id="galleryFormatAlertText">Please select up to 5 valid image files: JPG, JPEG, PNG, or WEBP (max 5 MB each).</span>
                             </div>
 
+                            @if ($errors->has('gallery_images'))
+                                <div class="dm-project-form-error">
+                                    <i class="bi bi-exclamation-circle-fill"></i>
+                                    <span>{{ $errors->first('gallery_images') }}</span>
+                                </div>
+                            @endif
+                            @if ($errors->has('gallery_images.*'))
+                                <div class="dm-project-form-error">
+                                    <i class="bi bi-exclamation-circle-fill"></i>
+                                    <span>{{ $errors->first('gallery_images.*') }}</span>
+                                </div>
+                            @endif
                             @if ($errors->has('thumbnail'))
                                 <div class="dm-project-form-error">
                                     <i class="bi bi-exclamation-circle-fill"></i>
                                     <span>{{ $errors->first('thumbnail') }}</span>
+                                </div>
+                            @endif
+                        </div>
+
+                        {{-- 6b. Direct Multipart Project ZIP Upload (Backblaze B2 Private Cloud Storage) --}}
+                        <div class="dm-project-form-group">
+                            <div class="dm-project-form-label-wrap">
+                                <label class="dm-project-form-label">
+                                    Source Code Archive <span class="dm-optional">(Optional — ZIP only, direct cloud upload)</span>
+                                </label>
+                                <span class="dm-field-hint">Supports large archives directly to private cloud storage.</span>
+                            </div>
+
+                            {{-- Hidden input for completed B2 multipart upload session ID --}}
+                            <input type="hidden" name="b2_upload_session_id" id="b2UploadSessionId" value="{{ old('b2_upload_session_id') }}">
+
+                            <div class="dm-project-upload-dropzone dm-upload-dropzone-zip" id="projectZipDropzone">
+                                <input 
+                                    type="file" 
+                                    name="source_zip" 
+                                    id="projectZipInput" 
+                                    class="dm-project-upload-input" 
+                                    accept=".zip,application/zip,application/x-zip-compressed"
+                                >
+                                <div class="dm-project-upload-content">
+                                    <div class="dm-project-upload-icon-circle dm-zip-icon-circle">
+                                        <i class="bi bi-file-earmark-zip"></i>
+                                    </div>
+                                    <p class="dm-project-upload-title">
+                                        <strong>Select a project ZIP</strong> or drag it here for direct cloud upload
+                                    </p>
+                                    <p class="dm-project-upload-subtitle">
+                                        Direct multipart chunking to Backblaze B2 &bull; Automated technology detection &bull; Large file support
+                                    </p>
+                                    <div class="dm-project-upload-badges">
+                                        <span class="dm-project-upload-badge dm-zip-badge"><i class="bi bi-shield-lock-fill me-1"></i>PRIVATE B2 CLOUD STORAGE</span>
+                                        <span class="dm-project-upload-badge"><i class="bi bi-lightning-charge-fill me-1"></i>MULTIPART CHUNKS</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- Active Upload / Progress / Completed Card --}}
+                            <div class="dm-b2-upload-card" id="b2UploadCard" style="display: none;">
+                                <div class="dm-b2-header">
+                                    <div class="dm-b2-file-meta">
+                                        <div class="dm-b2-file-icon" id="b2FileIcon">
+                                            <i class="bi bi-file-earmark-zip-fill"></i>
+                                        </div>
+                                        <div class="dm-b2-file-details">
+                                            <span class="dm-b2-filename" id="b2FileName">project.zip</span>
+                                            <span class="dm-b2-filesize" id="b2FileSize">0 MB</span>
+                                        </div>
+                                    </div>
+                                    <span class="dm-b2-status-pill pill-uploading" id="b2StatusPill">
+                                        <span class="spinner-border spinner-border-sm me-1" id="b2Spinner" style="width: 0.75rem; height: 0.75rem; border-width: 0.15em;"></span>
+                                        <span id="b2StatusText">Uploading...</span>
+                                    </span>
+                                </div>
+
+                                <div class="dm-b2-progress-wrap" id="b2ProgressWrap">
+                                    <div class="dm-b2-progress-bar-bg">
+                                        <div class="dm-b2-progress-bar-fill" id="b2ProgressBar" style="width: 0%;"></div>
+                                    </div>
+                                    <div class="dm-b2-progress-stats">
+                                        <span class="dm-b2-stats-text" id="b2StatsText">0 MB / 0 MB</span>
+                                        <span class="dm-b2-stats-speed" id="b2StatsSpeed">0 KB/s</span>
+                                    </div>
+                                </div>
+
+                                <div class="dm-b2-actions">
+                                    <button type="button" class="dm-b2-action-btn dm-b2-action-cancel" id="b2CancelBtn" onclick="cancelB2ZipUpload()">
+                                        <i class="bi bi-x-circle"></i> Cancel Upload
+                                    </button>
+                                    <button type="button" class="dm-b2-action-btn dm-b2-action-remove" id="b2RemoveBtn" onclick="removeB2ZipUpload()" style="display: none;">
+                                        <i class="bi bi-trash3"></i> Remove File
+                                    </button>
+                                    <button type="button" class="dm-b2-action-btn dm-b2-action-retry" id="b2RetryBtn" onclick="retryB2ZipUpload()" style="display: none;">
+                                        <i class="bi bi-arrow-clockwise"></i> Retry
+                                    </button>
+                                </div>
+
+                                {{-- Lifecycle Notice after B2 upload completes --}}
+                                <div id="b2UploadLifecycleNotice" class="mt-3 p-2 rounded-2 align-items-center gap-2" style="display: none; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.85rem;">
+                                    <i class="bi bi-info-circle-fill text-success fs-5"></i>
+                                    <div>
+                                        <strong>Source ZIP uploaded &amp; verified.</strong>
+                                        <span class="d-block text-muted small" style="color: #047857 !important;">Automated technology detection will scan your codebase manifests immediately after you click <strong>Submit Project</strong>.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @if ($errors->has('source_zip'))
+                                <div class="dm-project-form-error">
+                                    <i class="bi bi-exclamation-circle-fill"></i>
+                                    <span>{{ $errors->first('source_zip') }}</span>
                                 </div>
                             @endif
                         </div>
@@ -397,6 +524,39 @@
                                 </div>
                             @endif
                         </div>
+
+                        {{-- 8. Technology Stack Selection --}}
+                        @if(isset($activeTechnologies) && $activeTechnologies->count() > 0)
+                        <div class="dm-project-form-group mt-4" id="dmTechnologySelectionGroup">
+                            <div class="dm-project-form-label-wrap">
+                                <label class="dm-project-form-label">
+                                    Technologies &amp; Frameworks <span class="dm-optional">(Select all that apply)</span>
+                                </label>
+                                <span class="badge bg-indigo-subtle text-indigo border border-indigo-subtle px-2 py-1" id="techSelectionCounter" style="font-size: 0.75rem; color: #4f46e5; background: #eef2ff; border-radius: 6px;">0 Selected</span>
+                            </div>
+                            <span class="dm-field-hint mb-2 d-block">Select the primary programming languages, frameworks, and databases used in this project. You can also review and modify these anytime after automated analysis.</span>
+                            <div class="row g-2 dm-tech-selection-container">
+                                @php
+                                    $selectedTech = old('technologies', []);
+                                @endphp
+                                @foreach($activeTechnologies as $tech)
+                                <div class="col-sm-6 col-md-4">
+                                    <label class="dm-tech-check-item @if(in_array($tech->id, $selectedTech)) is-selected @endif" for="tech_{{ $tech->id }}">
+                                        <input class="dm-tech-check-input" type="checkbox" name="technologies[]" value="{{ $tech->id }}" id="tech_{{ $tech->id }}" @if(in_array($tech->id, $selectedTech)) checked @endif onchange="this.closest('.dm-tech-check-item').classList.toggle('is-selected', this.checked); updateTechCounter();">
+                                        <span class="dm-tech-check-label">
+                                            @if($tech->icon)
+                                                <i class="{{ $tech->icon }}"></i>
+                                            @else
+                                                <i class="fa-solid fa-code"></i>
+                                            @endif
+                                            <span>{{ $tech->name }}</span>
+                                        </span>
+                                    </label>
+                                </div>
+                                @endforeach
+                            </div>
+                        </div>
+                        @endif
                     </div>
 
                     <!-- ------------------------------------------------------
@@ -406,8 +566,8 @@
                         <div class="dm-project-form-card-header">
                             <div>
                                 <span class="dm-project-form-section-pill">04 &bull; REVIEW &amp; SUBMIT</span>
-                                <h2 class="dm-project-form-card-title">Publish</h2>
-                                <p class="dm-project-form-card-desc">Review your project listing prior to submission.</p>
+                                <h2 class="dm-project-form-card-title">Review &amp; Submit</h2>
+                                <p class="dm-project-form-card-desc">Review your project listing prior to final submission for moderation.</p>
                             </div>
                         </div>
 
@@ -419,14 +579,14 @@
                             <div>
                                 <h3 class="dm-project-publish-notice-title">Quality &amp; Security Assurance</h3>
                                 <p class="dm-project-publish-notice-text">
-                                    Your project will be reviewed before appearing in the marketplace. Our verification team validates codebase integrity, security patterns, and asset structure to protect buyers.
+                                    Your project will be reviewed before appearing in the marketplace. Our verification team validates codebase integrity, security patterns, and asset structure to protect both developers and buyers.
                                 </p>
                             </div>
                         </div>
 
                         {{-- Form Action Buttons --}}
                         <div class="dm-project-form-actions">
-                            <a href="{{ \Illuminate\Support\Facades\Route::has('projects.index') ? route('projects.index') : url('/projects') }}" class="dm-project-btn-secondary">
+                            <a href="{{ \Illuminate\Support\Facades\Route::has('developer.projects.index') ? route('developer.projects.index') : (\Illuminate\Support\Facades\Route::has('projects.index') ? route('projects.index') : url('/projects')) }}" class="dm-project-btn-secondary">
                                 Cancel
                             </a>
                             <button type="submit" class="dm-project-btn-primary" id="dmSubmitProjectBtn">
@@ -439,121 +599,184 @@
             </div>
 
             <!-- ==============================================================
-                 RIGHT COLUMN: LIVE PROJECT PREVIEW CARD (BROWSER STYLE)
+                 RIGHT COLUMN: STICKY PROJECT PREVIEW & GUIDANCE (Approx 35%)
                  ============================================================== -->
-            <div class="col-lg-5 col-xl-5 dm-project-preview-col">
+            <div class="col-lg-4 col-xl-4 dm-project-preview-col">
                 <div class="dm-project-preview-sticky">
 
-                    <div class="dm-project-preview-header">
-                        <span class="dm-project-preview-header-label">
-                            <i class="bi bi-eye"></i> Live Marketplace Preview
-                        </span>
-                        <div class="dm-preview-live-indicator">
-                            <span class="dm-preview-pulse-dot"></span>
-                            <span>Interactive</span>
+                    <!-- 1. Live Marketplace Preview Card -->
+                    <div class="dm-sidebar-card dm-sidebar-preview-card">
+                        <div class="dm-project-preview-header">
+                            <span class="dm-project-preview-header-label">
+                                <i class="bi bi-eye"></i> Live Marketplace Preview
+                            </span>
+                            <div class="dm-preview-live-indicator">
+                                <span class="dm-preview-pulse-dot"></span>
+                                <span>Interactive</span>
+                            </div>
+                        </div>
+
+                        <!-- Browser-Style Window Container -->
+                        <div class="dm-project-preview-browser">
+                            <!-- Browser Window Chrome / Address Bar -->
+                            <div class="dm-preview-browser-chrome">
+                                <div class="dm-preview-browser-dots" aria-hidden="true">
+                                    <span class="dm-browser-dot dot-red"></span>
+                                    <span class="dm-browser-dot dot-yellow"></span>
+                                    <span class="dm-browser-dot dot-green"></span>
+                                </div>
+                                <div class="dm-preview-browser-url-bar">
+                                    <i class="bi bi-lock-fill" style="color: #10b981; font-size: 0.7rem;"></i>
+                                    <span class="dm-preview-url-host">devmarket.lite/projects/</span><span class="dm-preview-url-slug" id="previewUrlSlug">your-project-slug</span>
+                                </div>
+                            </div>
+
+                            <!-- Marketplace Project Card Preview -->
+                            <div class="dm-preview-card">
+                                <!-- Card Media / Thumbnail -->
+                                <div class="dm-preview-card-media">
+                                    {{-- Live Uploaded Image Preview --}}
+                                    <img src="" alt="Live Thumbnail Preview" id="previewImage" class="dm-preview-image">
+
+                                    {{-- Attractive CSS Browser / Project Placeholder --}}
+                                    <div class="dm-preview-placeholder" id="previewPlaceholder">
+                                        <div class="dm-preview-placeholder-grid" aria-hidden="true"></div>
+                                        <div class="dm-preview-placeholder-icon-wrap">
+                                            <i class="bi bi-code-slash"></i>
+                                        </div>
+                                        <p class="dm-preview-placeholder-text">Thumbnail Preview</p>
+                                        <span class="dm-preview-placeholder-sub">Upload a 16:9 cover image on the left</span>
+                                    </div>
+
+                                    {{-- Category Floating Badge --}}
+                                    <span class="dm-preview-floating-category" id="previewCategoryBadge">
+                                        <i class="bi bi-folder2-open"></i> Category
+                                    </span>
+
+                                    {{-- Price Floating Tag --}}
+                                    <span class="dm-preview-floating-price" id="previewPriceTag">
+                                        <span id="previewPriceCurrency">₹</span><span id="previewPriceAmount">0</span>
+                                    </span>
+                                </div>
+
+                                <!-- Card Body -->
+                                <div class="dm-preview-card-body">
+                                    <h3 class="dm-preview-card-title" id="previewTitle">
+                                        Your Project Title
+                                    </h3>
+
+                                    <p class="dm-preview-card-desc" id="previewDesc">
+                                        Enter your project description on the left to see how it renders to prospective buyers on DevMarket Lite.
+                                    </p>
+
+                                    <div class="dm-preview-card-footer">
+                                        <div class="dm-preview-developer-pill">
+                                            <span class="dm-preview-developer-avatar">
+                                                @php
+                                                    $currentUser = auth()->guard('test')->user() ?? auth()->user();
+                                                    $initial = $currentUser && $currentUser->name ? strtoupper(substr($currentUser->name, 0, 1)) : 'D';
+                                                @endphp
+                                                {{ $initial }}
+                                            </span>
+                                            <span>{{ $currentUser->name ?? 'You (Author)' }}</span>
+                                        </div>
+
+                                        <div class="d-flex align-items-center gap-2">
+                                            {{-- Live Demo Link Badge --}}
+                                            <a href="#" target="_blank" rel="noopener noreferrer" class="dm-preview-demo-badge" id="previewDemoBadge">
+                                                <i class="bi bi-box-arrow-up-right"></i> Demo
+                                            </a>
+
+                                            {{-- In Review Status --}}
+                                            <span class="dm-preview-status-pill">
+                                                <span class="dm-status-dot"></span> In Review
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Browser-Style Window Container -->
-                    <div class="dm-project-preview-browser">
-                        <!-- Browser Window Chrome / Address Bar -->
-                        <div class="dm-preview-browser-chrome">
-                            <div class="dm-preview-browser-dots" aria-hidden="true">
-                                <span class="dm-browser-dot dot-red"></span>
-                                <span class="dm-browser-dot dot-yellow"></span>
-                                <span class="dm-browser-dot dot-green"></span>
-                            </div>
-                            <div class="dm-preview-browser-url-bar">
-                                <i class="bi bi-lock-fill" style="color: #10b981; font-size: 0.7rem;"></i>
-                                <span class="dm-preview-url-host">devmarket.lite/projects/</span><span class="dm-preview-url-slug" id="previewUrlSlug">your-project-slug</span>
-                            </div>
+                    <!-- 2. Creator Checklist Card (Dynamic) -->
+                    <div class="dm-sidebar-card dm-project-guide-card">
+                        <div class="dm-sidebar-card-header">
+                            <h4 class="dm-project-guide-title">
+                                <i class="bi bi-card-checklist text-primary"></i> Creator Checklist
+                            </h4>
+                            <span class="dm-checklist-counter" id="checklistProgress">0/5 Completed</span>
                         </div>
-
-                        <!-- Marketplace Project Card Preview -->
-                        <div class="dm-preview-card">
-                            <!-- Card Media / Thumbnail -->
-                            <div class="dm-preview-card-media">
-                                {{-- Live Uploaded Image Preview --}}
-                                <img src="" alt="Live Thumbnail Preview" id="previewImage" class="dm-preview-image">
-
-                                {{-- Attractive CSS Browser / Project Placeholder --}}
-                                <div class="dm-preview-placeholder" id="previewPlaceholder">
-                                    <div class="dm-preview-placeholder-grid" aria-hidden="true"></div>
-                                    <div class="dm-preview-placeholder-icon-wrap">
-                                        <i class="bi bi-code-slash"></i>
-                                    </div>
-                                    <p class="dm-preview-placeholder-text">Thumbnail Preview</p>
-                                    <span class="dm-preview-placeholder-sub">Upload a 16:9 cover image on the left</span>
-                                </div>
-
-                                {{-- Category Floating Badge --}}
-                                <span class="dm-preview-floating-category" id="previewCategoryBadge">
-                                    <i class="bi bi-folder2-open"></i> Category
-                                </span>
-
-                                {{-- Price Floating Tag --}}
-                                <span class="dm-preview-floating-price" id="previewPriceTag">
-                                    <span id="previewPriceCurrency">₹</span><span id="previewPriceAmount">0</span>
-                                </span>
-                            </div>
-
-                            <!-- Card Body -->
-                            <div class="dm-preview-card-body">
-                                <h3 class="dm-preview-card-title" id="previewTitle">
-                                    Your Project Title
-                                </h3>
-
-                                <p class="dm-preview-card-desc" id="previewDesc">
-                                    Enter your project description on the left to see how it renders to prospective buyers on DevMarket Lite.
-                                </p>
-
-                                <div class="dm-preview-card-footer">
-                                    <div class="dm-preview-developer-pill">
-                                        <span class="dm-preview-developer-avatar">
-                                            @php
-                                                $currentUser = auth()->guard('test')->user() ?? auth()->user();
-                                                $initial = $currentUser && $currentUser->name ? strtoupper(substr($currentUser->name, 0, 1)) : 'D';
-                                            @endphp
-                                            {{ $initial }}
-                                        </span>
-                                        <span>{{ $currentUser->name ?? 'You (Author)' }}</span>
-                                    </div>
-
-                                    <div class="d-flex align-items-center gap-2">
-                                        {{-- Live Demo Link Badge --}}
-                                        <a href="#" target="_blank" rel="noopener noreferrer" class="dm-preview-demo-badge" id="previewDemoBadge">
-                                            <i class="bi bi-box-arrow-up-right"></i> Demo
-                                        </a>
-
-                                        {{-- In Review Status --}}
-                                        <span class="dm-preview-status-pill">
-                                            <span class="dm-status-dot"></span> In Review
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Helpful Publishing Guide Box -->
-                    <div class="dm-project-guide-card">
-                        <h4 class="dm-project-guide-title">
-                            <i class="bi bi-lightbulb-fill text-warning"></i> Creator Checklist
-                        </h4>
-                        <ul class="dm-project-guide-list">
-                            <li class="dm-project-guide-item">
-                                <i class="bi bi-check-circle-fill"></i>
-                                <span>High-resolution thumbnail (1200&times;675) with clean contrast</span>
+                        <ul class="dm-project-guide-list" id="creatorChecklist">
+                            <li class="dm-project-guide-item" id="checkItemTitle">
+                                <i class="bi bi-circle"></i>
+                                <span>Add a clear, descriptive project title</span>
                             </li>
-                            <li class="dm-project-guide-item">
-                                <i class="bi bi-check-circle-fill"></i>
-                                <span>Concise documentation covering dependencies and installation</span>
+                            <li class="dm-project-guide-item" id="checkItemCategory">
+                                <i class="bi bi-circle"></i>
+                                <span>Select an approved project category</span>
                             </li>
-                            <li class="dm-project-guide-item">
-                                <i class="bi bi-check-circle-fill"></i>
-                                <span>Accurate category assignment helps relevant developers discover you</span>
+                            <li class="dm-project-guide-item" id="checkItemDesc">
+                                <i class="bi bi-circle"></i>
+                                <span>Write a detailed project description (min 30 chars)</span>
+                            </li>
+                            <li class="dm-project-guide-item" id="checkItemThumb">
+                                <i class="bi bi-circle"></i>
+                                <span>Upload a high-resolution cover thumbnail</span>
+                            </li>
+                            <li class="dm-project-guide-item" id="checkItemCode">
+                                <i class="bi bi-circle"></i>
+                                <span>Provide source code ZIP or live sandbox demo</span>
                             </li>
                         </ul>
+                    </div>
+
+                    <!-- 3. Upload Guidelines Card -->
+                    <div class="dm-sidebar-card dm-project-guidelines-card">
+                        <h4 class="dm-sidebar-card-title">
+                            <i class="bi bi-info-circle text-info"></i> Upload Specifications
+                        </h4>
+                        <div class="dm-guideline-specs">
+                            <div class="dm-spec-row">
+                                <span class="dm-spec-name"><i class="bi bi-image me-1"></i> Thumbnail</span>
+                                <span class="dm-spec-val">JPG, PNG, WEBP (Max 5 MB)</span>
+                            </div>
+                            <div class="dm-spec-row">
+                                <span class="dm-spec-name"><i class="bi bi-file-earmark-zip me-1"></i> Source Archive</span>
+                                <span class="dm-spec-val">ZIP format (Max 50 MB)</span>
+                            </div>
+                            <div class="dm-spec-row">
+                                <span class="dm-spec-name"><i class="bi bi-shield-check me-1"></i> Storage</span>
+                                <span class="dm-spec-val">Encrypted private storage</span>
+                            </div>
+                            <div class="dm-spec-row">
+                                <span class="dm-spec-name"><i class="bi bi-cpu me-1"></i> Tech Detection</span>
+                                <span class="dm-spec-val">Automated manifest scan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Publishing Information Card -->
+                    <div class="dm-sidebar-card dm-project-publishing-card">
+                        <h4 class="dm-sidebar-card-title">
+                            <i class="bi bi-clock-history text-warning"></i> Moderation Process
+                        </h4>
+                        <p class="dm-sidebar-card-text">
+                            All newly created products are queued for staff review to verify dependencies, description accuracy, and pricing fairness before going live.
+                        </p>
+                        <div class="dm-publishing-steps">
+                            <div class="dm-pub-step active">
+                                <span class="dm-step-num">1</span>
+                                <span>Draft Submission</span>
+                            </div>
+                            <div class="dm-pub-step">
+                                <span class="dm-step-num">2</span>
+                                <span>Staff Review</span>
+                            </div>
+                            <div class="dm-pub-step">
+                                <span class="dm-step-num">3</span>
+                                <span>Live on Market</span>
+                            </div>
+                        </div>
                     </div>
 
                 </div>
@@ -564,3 +787,254 @@
 
 </div>
 @endsection
+
+@push('scripts')
+<script src="{{ asset('assets/js/b2-multipart-uploader.js') }}"></script>
+<script>
+    let b2UploaderInstance = null;
+    let selectedZipFile = null;
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Dynamic Dependent Subcategory Dropdown Logic
+        const mainCatSelect = document.getElementById('projectMainCategorySelect');
+        const subCatSelect = document.getElementById('projectCategorySelect');
+        const selectedSubId = "{{ old('category_id') }}";
+
+        function loadSubcategories(mainCatId, preselectedId = null) {
+            if (!subCatSelect) return;
+            subCatSelect.innerHTML = '<option value="" disabled selected>Loading subcategories...</option>';
+            subCatSelect.disabled = true;
+
+            if (!mainCatId) {
+                subCatSelect.innerHTML = '<option value="" disabled selected>Select domain first...</option>';
+                return;
+            }
+
+            const url = "{{ url('/categories') }}/" + encodeURIComponent(mainCatId) + "/subcategories";
+            fetch(url, {
+                headers: { 'Accept': 'application/json' }
+            })
+            .then(res => res.json())
+            .then(data => {
+                subCatSelect.innerHTML = '<option value="" disabled ' + (!preselectedId ? 'selected' : '') + '>Select a subcategory...</option>';
+                if (data.subcategories && data.subcategories.length > 0) {
+                    data.subcategories.forEach(sub => {
+                        const opt = document.createElement('option');
+                        opt.value = sub.id;
+                        opt.textContent = sub.name;
+                        opt.setAttribute('data-name', sub.name);
+                        if (preselectedId && String(sub.id) === String(preselectedId)) {
+                            opt.selected = true;
+                        }
+                        subCatSelect.appendChild(opt);
+                    });
+                    subCatSelect.disabled = false;
+                } else {
+                    subCatSelect.innerHTML = '<option value="" disabled selected>No subcategories available</option>';
+                    subCatSelect.disabled = true;
+                }
+
+                // Trigger change event to update preview badge and checklist
+                subCatSelect.dispatchEvent(new Event('change'));
+            })
+            .catch(err => {
+                console.error('Failed to load subcategories:', err);
+                subCatSelect.innerHTML = '<option value="" disabled selected>Failed to load subcategories</option>';
+                subCatSelect.disabled = false;
+            });
+        }
+
+        if (mainCatSelect) {
+            mainCatSelect.addEventListener('change', function () {
+                loadSubcategories(this.value);
+            });
+
+            if (mainCatSelect.value) {
+                loadSubcategories(mainCatSelect.value, selectedSubId);
+            }
+        }
+
+        const zipInput = document.getElementById('projectZipInput');
+        if (zipInput) {
+            zipInput.addEventListener('change', function () {
+                if (this.files && this.files[0]) {
+                    initiateB2ZipUpload(this.files[0]);
+                }
+            });
+        }
+
+        // Prevent form submission while upload is in progress
+        const projectForm = document.getElementById('developerCreateProjectForm');
+        if (projectForm) {
+            projectForm.addEventListener('submit', function (e) {
+                const sessionInput = document.getElementById('b2UploadSessionId');
+                const card = document.getElementById('b2UploadCard');
+                if (card && card.style.display !== 'none' && (!sessionInput || !sessionInput.value)) {
+                    e.preventDefault();
+                    alert('Please wait for the project ZIP cloud upload to finish verifying before submitting.');
+                }
+            });
+        }
+    });
+
+    function initiateB2ZipUpload(file) {
+        if (!file) return;
+        selectedZipFile = file;
+
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') 
+            || document.querySelector('input[name="_token"]')?.value;
+
+        const card = document.getElementById('b2UploadCard');
+        const dropzone = document.getElementById('projectZipDropzone');
+        const fileNameEl = document.getElementById('b2FileName');
+        const fileSizeEl = document.getElementById('b2FileSize');
+        const statusPill = document.getElementById('b2StatusPill');
+        const statusText = document.getElementById('b2StatusText');
+        const progressBar = document.getElementById('b2ProgressBar');
+        const progressWrap = document.getElementById('b2ProgressWrap');
+        const statsText = document.getElementById('b2StatsText');
+        const statsSpeed = document.getElementById('b2StatsSpeed');
+        const cancelBtn = document.getElementById('b2CancelBtn');
+        const removeBtn = document.getElementById('b2RemoveBtn');
+        const retryBtn = document.getElementById('b2RetryBtn');
+        const spinner = document.getElementById('b2Spinner');
+        const sessionInput = document.getElementById('b2UploadSessionId');
+
+        // Reset UI
+        if (sessionInput) sessionInput.value = '';
+        if (card) {
+            card.style.display = 'block';
+            card.classList.remove('is-completed', 'is-error');
+        }
+        if (dropzone) dropzone.style.display = 'none';
+        if (fileNameEl) fileNameEl.textContent = file.name;
+        if (fileSizeEl) fileSizeEl.textContent = B2MultipartUploader.formatBytes(file.size);
+        if (progressBar) progressBar.style.width = '0%';
+        if (progressWrap) progressWrap.style.display = 'block';
+        if (statsText) statsText.textContent = `0 B / ${B2MultipartUploader.formatBytes(file.size)}`;
+        if (statsSpeed) statsSpeed.textContent = '0 KB/s';
+        if (cancelBtn) cancelBtn.style.display = 'inline-flex';
+        if (removeBtn) removeBtn.style.display = 'none';
+        if (retryBtn) retryBtn.style.display = 'none';
+        if (spinner) spinner.style.display = 'inline-block';
+
+        b2UploaderInstance = new B2MultipartUploader({
+            initiateUrl: '{{ route('developer.projects.zip-upload.initiate') }}',
+            presignUrl: '{{ route('developer.projects.zip-upload.presign-part') }}',
+            completeUrl: '{{ route('developer.projects.zip-upload.complete') }}',
+            abortUrl: '{{ route('developer.projects.zip-upload.abort') }}',
+            csrfToken: csrfToken,
+            concurrency: 2,
+            maxRetries: 3,
+            onProgress: (percent, bytesUploaded, totalBytes, speedBytesSec) => {
+                if (progressBar) progressBar.style.width = percent + '%';
+                if (statsText) statsText.textContent = `${B2MultipartUploader.formatBytes(bytesUploaded)} / ${B2MultipartUploader.formatBytes(totalBytes)} (${percent}%)`;
+                if (statsSpeed) statsSpeed.textContent = `${B2MultipartUploader.formatBytes(speedBytesSec)}/s`;
+            },
+            onStateChange: (state, message) => {
+                if (statusText) statusText.textContent = message;
+                if (statusPill) {
+                    statusPill.className = 'dm-b2-status-pill ' + 
+                        (state === 'completed' ? 'pill-completed' : (state === 'error' || state === 'aborted' ? 'pill-error' : (state === 'completing' ? 'pill-completing' : 'pill-uploading')));
+                }
+            },
+            onComplete: (res) => {
+                if (sessionInput) sessionInput.value = res.uploadSessionId;
+                if (card) {
+                    card.classList.remove('is-error');
+                    card.classList.add('is-completed');
+                }
+                if (spinner) spinner.style.display = 'none';
+                if (cancelBtn) cancelBtn.style.display = 'none';
+                if (removeBtn) removeBtn.style.display = 'inline-flex';
+                if (retryBtn) retryBtn.style.display = 'none';
+                if (statsSpeed) statsSpeed.textContent = 'Verified in Backblaze B2';
+
+                // Display clear lifecycle banner informing developer when analysis starts
+                const b2Notice = document.getElementById('b2UploadLifecycleNotice');
+                if (b2Notice) {
+                    b2Notice.style.display = 'flex';
+                }
+
+                // Clear native input to prevent browser from submitting full file body to PHP
+                const zipInput = document.getElementById('projectZipInput');
+                if (zipInput) zipInput.value = '';
+
+                if (window.updateChecklistState) {
+                    window.updateChecklistState();
+                }
+            },
+            onError: (err) => {
+                if (card) {
+                    card.classList.remove('is-completed');
+                    card.classList.add('is-error');
+                }
+                if (spinner) spinner.style.display = 'none';
+                if (cancelBtn) cancelBtn.style.display = 'none';
+                if (removeBtn) removeBtn.style.display = 'inline-flex';
+                if (retryBtn) retryBtn.style.display = 'inline-flex';
+                if (statsSpeed) statsSpeed.textContent = 'Upload failed';
+            },
+            onAbort: () => {
+                resetB2ZipUploadUI();
+            }
+        });
+
+        b2UploaderInstance.start(file);
+    }
+
+    function cancelB2ZipUpload() {
+        if (b2UploaderInstance) {
+            b2UploaderInstance.abort();
+        } else {
+            resetB2ZipUploadUI();
+        }
+    }
+
+    function removeB2ZipUpload() {
+        if (b2UploaderInstance) {
+            b2UploaderInstance.abort();
+        }
+        resetB2ZipUploadUI();
+    }
+
+    function retryB2ZipUpload() {
+        if (selectedZipFile) {
+            initiateB2ZipUpload(selectedZipFile);
+        }
+    }
+
+    function resetB2ZipUploadUI() {
+        const card = document.getElementById('b2UploadCard');
+        const dropzone = document.getElementById('projectZipDropzone');
+        const sessionInput = document.getElementById('b2UploadSessionId');
+        const zipInput = document.getElementById('projectZipInput');
+
+        if (sessionInput) sessionInput.value = '';
+        if (zipInput) zipInput.value = '';
+        if (card) card.style.display = 'none';
+        if (dropzone) dropzone.style.display = 'flex';
+        selectedZipFile = null;
+        b2UploaderInstance = null;
+
+        if (window.updateChecklistState) {
+            window.updateChecklistState();
+        }
+
+        const b2Notice = document.getElementById('b2UploadLifecycleNotice');
+        if (b2Notice) {
+            b2Notice.style.display = 'none';
+        }
+    }
+
+    function updateTechCounter() {
+        const count = document.querySelectorAll('.dm-tech-check-input:checked').length;
+        const counter = document.getElementById('techSelectionCounter');
+        if (counter) {
+            counter.textContent = `${count} Selected`;
+        }
+    }
+    window.updateTechCounter = updateTechCounter;
+    document.addEventListener('DOMContentLoaded', updateTechCounter);
+</script>
+@endpush

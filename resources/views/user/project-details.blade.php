@@ -4,675 +4,732 @@
 @section('body_class', 'dm-page-project-details')
 
 @push('styles')
-{{-- Bootstrap Icons CDN for rich developer category & marketplace icons --}}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-{{-- Dedicated Project Details CSS --}}
 <link rel="stylesheet" href="{{ asset('assets/css/project-details.css') }}">
 @endpush
 
 @push('scripts')
-{{-- Dedicated Project Details Interactive JS (GSAP Animations, Smooth Scroll, Actions) --}}
 <script src="{{ asset('assets/js/project-details.js') }}"></script>
 @endpush
 
 @section('content')
-<div class="dm-project-details-page">
+@php
+    $curr = strtoupper($project->currency ?? 'INR');
+    $symbol = match($curr) {
+        'INR' => '₹',
+        'USD' => '$',
+        'EUR' => '€',
+        'GBP' => '£',
+        'AED' => 'AED ',
+        'AUD' => 'A$',
+        'CAD' => 'CA$',
+        'SGD' => 'S$',
+        'JPY' => '¥',
+        default => $curr . ' '
+    };
+    $priceVal = (float) ($project->price ?? 0);
+    $formattedPrice = fmod($priceVal, 1.0) !== 0.0
+        ? number_format($priceVal, 2)
+        : number_format($priceVal, 0);
 
-    <!-- Ambient Glowing Background Elements & Subtle Grid -->
-    <div class="dm-project-details-mesh" aria-hidden="true">
-        <div class="dm-proj-glow-orb glow-purple"></div>
-        <div class="dm-proj-glow-orb glow-blue"></div>
-        <div class="dm-proj-glow-orb glow-cyan"></div>
-        <div class="dm-project-details-grid-overlay"></div>
-        <div class="dm-project-details-code-glyphs">
-            <span class="dm-proj-glyph" style="top: 8%; left: 4%;">&lt;/&gt;</span>
-            <span class="dm-proj-glyph" style="top: 22%; right: 6%;">{ }</span>
-            <span class="dm-proj-glyph" style="top: 44%; left: 3%;">$()</span>
-            <span class="dm-proj-glyph" style="top: 66%; right: 5%;">//</span>
-            <span class="dm-proj-glyph" style="top: 85%; left: 5%;">#release</span>
-        </div>
-    </div>
+    $category = $project->category;
+    $parentCategory = $category?->parent;
+    $categoryUrl = ($category && $category->slug && \Illuminate\Support\Facades\Route::has('categories.show'))
+        ? route('categories.show', $category->slug)
+        : route('categories');
+    $parentCategoryUrl = ($parentCategory && $parentCategory->slug && \Illuminate\Support\Facades\Route::has('categories.show'))
+        ? route('categories.show', $parentCategory->slug)
+        : null;
 
-    <!-- ==========================================================================
-         1. BREADCRUMB
-         ========================================================================== -->
-    <div class="dm-project-details-breadcrumb-wrap">
+    // Build unified gallery image list (ordered gallery images, falling back to thumbnail_url)
+    $galleryItems = collect();
+    if ($project->images && $project->images->count() > 0) {
+        foreach ($project->images as $img) {
+            $path = $img->image_path;
+            $url = str_starts_with($path, 'http')
+                ? $path
+                : (str_starts_with($path, 'uploads/projects/') ? asset($path) : asset('uploads/projects/' . $path));
+            $galleryItems->push([
+                'url' => $url,
+                'is_primary' => (bool) $img->is_primary,
+                'alt' => $project->title . ' Screenshot',
+            ]);
+        }
+    } elseif (!empty($project->thumbnail_url)) {
+        $galleryItems->push([
+            'url' => $project->thumbnail_url,
+            'is_primary' => true,
+            'alt' => $project->title . ' Preview',
+        ]);
+    }
+
+    // Put primary image first
+    $primaryGalleryIndex = $galleryItems->search(fn ($item) => $item['is_primary'] === true);
+    if ($primaryGalleryIndex === false) {
+        $primaryGalleryIndex = 0;
+    }
+    $primaryImage = $galleryItems->get($primaryGalleryIndex);
+
+    $technologies = $project->technologies ?? collect();
+    $hasDemo = !empty($project->demo_url);
+    $hasSourceZip = !empty($project->source_zip);
+    $zipSizeBytes = (int) ($project->source_zip_size_bytes ?? 0);
+    $formattedZipSize = null;
+    if ($zipSizeBytes > 0) {
+        if ($zipSizeBytes >= 1048576) {
+            $formattedZipSize = number_format($zipSizeBytes / 1048576, 2) . ' MB';
+        } elseif ($zipSizeBytes >= 1024) {
+            $formattedZipSize = number_format($zipSizeBytes / 1024, 1) . ' KB';
+        } else {
+            $formattedZipSize = $zipSizeBytes . ' B';
+        }
+    }
+    $developer = $project->developer;
+    $developerApprovedCount = $developer?->approved_projects_count ?? null;
+@endphp
+
+<div class="dm-pdp-page">
+    <!-- Breadcrumb Bar -->
+    <div class="dm-pdp-breadcrumb-bar">
         <div class="container-xl">
             <nav aria-label="Breadcrumb navigation">
-                <ol class="dm-project-details-breadcrumb m-0 p-0 list-unstyled">
-                    <li class="dm-project-details-breadcrumb-item">
-                        <a href="{{ \Illuminate\Support\Facades\Route::has('home.index') ? route('home.index') : url('/') }}" class="dm-project-details-breadcrumb-link">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                            </svg>
+                <ol class="dm-pdp-breadcrumb">
+                    <li>
+                        <a href="{{ \Illuminate\Support\Facades\Route::has('home.index') ? route('home.index') : url('/') }}">
+                            <i class="bi bi-house-door" aria-hidden="true"></i>
                             <span>Home</span>
                         </a>
                     </li>
-                    <li class="dm-project-details-breadcrumb-separator" aria-hidden="true">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
+                    <li class="dm-pdp-bc-sep" aria-hidden="true"><i class="bi bi-chevron-right"></i></li>
+                    <li>
+                        <a href="{{ route('projects.index') }}">Projects</a>
                     </li>
-                    <li class="dm-project-details-breadcrumb-item">
-                        <a href="{{ route('projects.index') }}" class="dm-project-details-breadcrumb-link">
-                            <span>Projects</span>
-                        </a>
-                    </li>
-                    <li class="dm-project-details-breadcrumb-separator" aria-hidden="true">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </li>
-                    <li class="dm-project-details-breadcrumb-item dm-project-details-breadcrumb-current" aria-current="page">
-                        <span>{{ $project->title }}</span>
-                    </li>
+                    @if($parentCategory && $parentCategoryUrl)
+                        <li class="dm-pdp-bc-sep" aria-hidden="true"><i class="bi bi-chevron-right"></i></li>
+                        <li>
+                            <a href="{{ $parentCategoryUrl }}">{{ $parentCategory->name }}</a>
+                        </li>
+                    @endif
+                    @if($category)
+                        <li class="dm-pdp-bc-sep" aria-hidden="true"><i class="bi bi-chevron-right"></i></li>
+                        <li>
+                            <a href="{{ $categoryUrl }}">{{ $category->name }}</a>
+                        </li>
+                    @endif
+                    <li class="dm-pdp-bc-sep" aria-hidden="true"><i class="bi bi-chevron-right"></i></li>
+                    <li class="dm-pdp-bc-current" aria-current="page">{{ $project->title }}</li>
                 </ol>
             </nav>
         </div>
     </div>
 
-    <!-- ==========================================================================
-         2 & 3. PROJECT HERO & BROWSER PREVIEW
-         ========================================================================== -->
-    <header class="dm-project-details-hero" aria-label="Project Hero">
-        <div class="container-xl position-relative z-2">
-            <div class="row align-items-center gy-5">
+    <!-- Main Two-Column Product Container -->
+    <section class="dm-pdp-main-section" aria-label="Product Details">
+        <div class="container-xl">
+            <div class="dm-pdp-layout">
 
-                <!-- LEFT COLUMN: Project Thumbnail / Browser Preview -->
-                <div class="col-lg-6">
-                    <div class="dm-project-preview-wrap">
-                        <div class="dm-project-preview-window">
-                            <!-- Browser Window Chrome Frame -->
-                            <div class="dm-project-preview-chrome">
-                                <div class="dm-project-preview-dots" aria-hidden="true">
-                                    <span class="dm-preview-dot dot-red"></span>
-                                    <span class="dm-preview-dot dot-yellow"></span>
-                                    <span class="dm-preview-dot dot-green"></span>
-                                </div>
-                                <div class="dm-project-preview-address">
-                                    <span class="dm-project-preview-address-icon" aria-hidden="true">
-                                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                                        </svg>
-                                    </span>
-                                    <span>devmarket.lite/projects/{{ $project->slug ?? 'preview' }}</span>
-                                </div>
-                                <div class="dm-project-preview-badge">
-                                    <span>Preview</span>
-                                </div>
-                            </div>
+                <!-- ==========================================================
+                     LEFT COLUMN (~65%): Hero Identity, Gallery, Stack, Specs, Developer
+                     ========================================================== -->
+                <div class="dm-pdp-primary-col">
 
-                            <!-- Preview Viewport -->
-                            <div class="dm-project-preview-viewport">
-                                @php
-                                    $thumbnail = $project->thumbnail ?? null;
-                                @endphp
-
-                                @if(!empty($thumbnail))
-                                    @php
-                                        $thumbnailUrl = str_starts_with($thumbnail, 'http') ? $thumbnail : (file_exists(public_path('uploads/projects/' . $thumbnail)) ? asset('uploads/projects/' . $thumbnail) : asset($thumbnail));
-                                    @endphp
-                                    <img src="{{ $thumbnailUrl }}" 
-                                         alt="{{ $project->title }}" 
-                                         class="dm-project-preview-image" 
-                                         loading="lazy">
-                                @else
-                                    <!-- High-grade CSS/HTML Fallback Browser Preview -->
-                                    <div class="dm-project-preview-fallback">
-                                        <div class="dm-project-fallback-grid" aria-hidden="true"></div>
-                                        <div class="dm-project-fallback-top">
-                                            <span class="dm-project-fallback-tag">
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                                                    <polyline points="16 18 22 12 16 6"></polyline>
-                                                    <polyline points="8 6 2 12 8 18"></polyline>
-                                                </svg>
-                                                <span>{{ $project->category->name ?? 'Software Architecture' }}</span>
-                                            </span>
-                                            <span class="dm-fallback-punct">// devmarket-verified</span>
-                                        </div>
-
-                                        <div class="dm-project-fallback-code">
-                                            <div class="dm-fallback-code-line">
-                                                <span class="dm-fallback-code-num">01</span>
-                                                <span><span class="dm-fallback-keyword">namespace</span> App\Core;</span>
-                                            </div>
-                                            <div class="dm-fallback-code-line">
-                                                <span class="dm-fallback-code-num">02</span>
-                                                <span><span class="dm-fallback-keyword">class</span> <span class="dm-fallback-fn">{{ Str::studly(Str::slug($project->title ?? 'SoftwareProject')) }}</span> <span class="dm-fallback-keyword">implements</span> SystemContract {</span>
-                                            </div>
-                                            <div class="dm-fallback-code-line">
-                                                <span class="dm-fallback-code-num">03</span>
-                                                <span>&nbsp;&nbsp;<span class="dm-fallback-keyword">public function</span> <span class="dm-fallback-fn">launch</span>(): <span class="dm-fallback-str">bool</span> {</span>
-                                            </div>
-                                            <div class="dm-fallback-code-line">
-                                                <span class="dm-fallback-code-num">04</span>
-                                                <span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="dm-fallback-keyword">return</span> <span class="dm-fallback-var">$status</span> === <span class="dm-fallback-str">'ready'</span>;</span>
-                                            </div>
-                                            <div class="dm-fallback-code-line">
-                                                <span class="dm-fallback-code-num">05</span>
-                                                <span>&nbsp;&nbsp;}</span>
-                                            </div>
-                                            <div class="dm-fallback-code-line">
-                                                <span class="dm-fallback-code-num">06</span>
-                                                <span>}</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="dm-project-fallback-footer">
-                                            <span><strong>DevMarket Lite</strong> Engine</span>
-                                            <span>Production Codebase</span>
-                                        </div>
-                                    </div>
-                                @endif
-
-                                @if(!empty($project->category->name))
-                                    <div class="dm-project-preview-chip">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                                            <rect x="3" y="3" width="7" height="7"></rect>
-                                            <rect x="14" y="3" width="7" height="7"></rect>
-                                            <rect x="14" y="14" width="7" height="7"></rect>
-                                            <rect x="3" y="14" width="7" height="7"></rect>
-                                        </svg>
-                                        <span>{{ $project->category->name }}</span>
-                                    </div>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- RIGHT COLUMN: Project Metadata & CTA -->
-                <div class="col-lg-6">
-                    <div class="dm-project-details-hero-content">
-                        
-                        <!-- Category Badge -->
-                        <div class="dm-project-details-eyebrow-wrap">
-                            @php
-                                $categorySlug = $project->category->slug ?? null;
-                                $categoryUrl = ($categorySlug && \Illuminate\Support\Facades\Route::has('categories.show')) 
-                                    ? route('categories.show', $categorySlug) 
-                                    : '#';
-                            @endphp
-                            <a href="{{ $categoryUrl }}" class="dm-project-details-category-badge" title="Browse {{ $project->category->name ?? 'Category' }} Projects">
-                                <span class="dm-category-badge-dot"></span>
-                                <span>{{ $project->category->name ?? 'Software Project' }}</span>
+                    <!-- Product Hero Header -->
+                    <header class="dm-pdp-hero-header">
+                        <div class="dm-pdp-badges-row">
+                            <a href="{{ $categoryUrl }}" class="dm-pdp-cat-pill">
+                                <span class="dm-pdp-cat-dot" aria-hidden="true"></span>
+                                <span>
+                                    @if($parentCategory)
+                                        {{ $parentCategory->name }} &middot; {{ $category->name }}
+                                    @else
+                                        {{ $category->name ?? 'Software Project' }}
+                                    @endif
+                                </span>
                             </a>
+                            <span class="dm-pdp-status-pill">
+                                <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+                                <span>Approved Listing</span>
+                            </span>
                         </div>
 
-                        <!-- Project Title -->
-                        <h1 class="dm-project-details-title">
-                            {{ $project->title }}
-                        </h1>
+                        <h1 class="dm-pdp-title">{{ $project->title }}</h1>
 
-                        <!-- Short Description -->
-                        <p class="dm-project-details-short-desc">
-                            {{ $project->description ?? 'No description available for this project.' }}
+                        <p class="dm-pdp-lead">
+                            {{ Str::limit($project->description ?? 'Production-ready software codebase built with clean architecture.', 210) }}
                         </p>
+                    </header>
 
-                        <!-- Price Highlight -->
-                        <div class="dm-project-details-hero-price-wrap">
-                            <span class="dm-project-details-price-label">Price:</span>
-                            <div class="dm-project-details-hero-price">
-                                <span class="dm-project-details-hero-currency">{{ $project->currency }}</span>
-                                <span>{{ $project->price }}</span>
-                                <span class="dm-project-details-price-badge">One-time License</span>
-                            </div>
-                        </div>
+                    <!-- Main Product Gallery -->
+                    <div class="dm-pdp-gallery-card" id="dmPdpGallery" data-gallery-count="{{ $galleryItems->count() }}">
+                        <div class="dm-pdp-gallery-stage">
+                            @if($primaryImage)
+                                <button type="button"
+                                        class="dm-pdp-stage-btn"
+                                        id="dmPdpLightboxTrigger"
+                                        aria-label="Enlarge project preview image">
+                                    <img src="{{ $primaryImage['url'] }}"
+                                         alt="{{ $primaryImage['alt'] }}"
+                                         class="dm-pdp-stage-img"
+                                         id="mainProjectPreviewImage">
+                                    <span class="dm-pdp-zoom-pill">
+                                        <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                                        <span>Expand</span>
+                                    </span>
+                                </button>
 
-                        <!-- Hero Actions -->
-                        <div class="dm-project-details-hero-actions">
-                            {{-- Primary CTA: Buy This Project --}}
-                            <a href="#dmProjectPurchaseCard" id="dmHeroBuyBtn" class="dm-project-details-btn-primary">
-                                <span>Buy This Project →</span>
-                            </a>
-
-                            {{-- Secondary CTA: Live Demo (Only shown if demo_url exists) --}}
-                            @if(!empty($project->demo_url))
-                                <a href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer" class="dm-project-details-btn-secondary" title="Explore live interactive demo">
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                        <polyline points="15 3 21 3 21 9"></polyline>
-                                        <line x1="10" y1="14" x2="21" y2="3"></line>
-                                    </svg>
-                                    <span>Live Demo ↗</span>
-                                </a>
+                                @if($galleryItems->count() > 1)
+                                    <button type="button" class="dm-pdp-nav-btn dm-pdp-nav-prev" id="dmPdpPrevBtn" aria-label="Previous screenshot">
+                                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="dm-pdp-nav-btn dm-pdp-nav-next" id="dmPdpNextBtn" aria-label="Next screenshot">
+                                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                                    </button>
+                                    <span class="dm-pdp-counter-pill" id="dmPdpCounter">
+                                        {{ $primaryGalleryIndex + 1 }} / {{ $galleryItems->count() }}
+                                    </span>
+                                @endif
+                            @else
+                                <div class="dm-pdp-fallback-stage">
+                                    <div class="dm-pdp-fallback-grid" aria-hidden="true"></div>
+                                    <div class="dm-pdp-fallback-inner">
+                                        <div class="dm-pdp-fallback-code">&lt;/&gt;</div>
+                                        <div class="dm-pdp-fallback-title">{{ $project->title }}</div>
+                                        <div class="dm-pdp-fallback-sub">{{ $category->name ?? 'Software Architecture' }}</div>
+                                    </div>
+                                </div>
                             @endif
                         </div>
 
-                        <!-- Micro Trust Highlights -->
-                        <div class="dm-project-details-hero-trust">
-                            <div class="dm-project-trust-item">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                </svg>
-                                <span>Verified Source Code</span>
+                        @if($galleryItems->count() > 1)
+                            <div class="dm-pdp-thumbs-strip" role="list" aria-label="Project screenshots">
+                                @foreach($galleryItems as $idx => $item)
+                                    <button type="button"
+                                            role="listitem"
+                                            class="dm-pdp-thumb-btn {{ $idx === $primaryGalleryIndex ? 'is-active' : '' }}"
+                                            data-gallery-index="{{ $idx }}"
+                                            data-gallery-src="{{ $item['url'] }}"
+                                            data-gallery-alt="{{ $item['alt'] }}"
+                                            aria-label="View screenshot {{ $idx + 1 }}"
+                                            aria-pressed="{{ $idx === $primaryGalleryIndex ? 'true' : 'false' }}">
+                                        <img src="{{ $item['url'] }}" alt="Thumbnail {{ $idx + 1 }}" loading="lazy">
+                                        @if($item['is_primary'])
+                                            <span class="dm-pdp-thumb-cover">Cover</span>
+                                        @endif
+                                    </button>
+                                @endforeach
                             </div>
-                            <div class="dm-project-trust-item">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <polyline points="12 6 12 12 14 14"></polyline>
-                                </svg>
-                                <span>Instant Access</span>
-                            </div>
-                            <div class="dm-project-trust-item">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                <span>Approved Status</span>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </header>
-
-    <!-- ==========================================================================
-         MAIN BODY: CONTENT (COL-LG-8) & STICKY PURCHASE SIDEBAR (COL-LG-4)
-         ========================================================================== -->
-    <section class="dm-project-details-body-section" aria-label="Project Details and Specifications">
-        <div class="container-xl position-relative z-2">
-            <div class="row gy-4">
-
-                <!-- ==============================================================
-                     LEFT COLUMN: Information Panel, Description, Details & Developer
-                     ============================================================== -->
-                <div class="col-lg-8">
-
-                    <!-- 4. PROJECT INFORMATION -->
-                    <div class="dm-project-details-card dm-project-info-panel-card">
-                        <h2 class="dm-project-details-section-title">
-                            <span class="dm-project-section-icon-wrap" aria-hidden="true">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <line x1="12" y1="16" x2="12" y2="12"></line>
-                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                                </svg>
-                            </span>
-                            <span>Project Information</span>
-                        </h2>
-
-                        <div class="dm-project-info-grid">
-                            <!-- Category -->
-                            <div class="dm-project-info-pill">
-                                <span class="dm-project-info-label">Category</span>
-                                <span class="dm-project-info-value">{{ $project->category->name ?? 'Software' }}</span>
-                            </div>
-
-                            <!-- Price -->
-                            <div class="dm-project-info-pill">
-                                <span class="dm-project-info-label">Price</span>
-                                <span class="dm-project-info-value">{{ $project->price }}</span>
-                            </div>
-
-                            <!-- Currency -->
-                            <div class="dm-project-info-pill">
-                                <span class="dm-project-info-label">Currency</span>
-                                <span class="dm-project-info-value">{{ $project->currency }}</span>
-                            </div>
-
-                            <!-- Published -->
-                            <div class="dm-project-info-pill">
-                                <span class="dm-project-info-label">Published</span>
-                                <span class="dm-project-info-value">{{ $project->created_at->format('M d, Y') }}</span>
-                            </div>
-
-                            <!-- Status -->
-                            <div class="dm-project-info-pill">
-                                <span class="dm-project-info-label">Status</span>
-                                <span class="dm-project-status-badge">
-                                    <span class="dm-status-dot"></span>
-                                    <span>Approved</span>
-                                </span>
-                            </div>
-                        </div>
+                        @endif
                     </div>
 
-                    <!-- 5. ABOUT THIS PROJECT (DESCRIPTION) -->
-                    <div class="dm-project-details-card dm-project-description-card">
-                        <h2 class="dm-project-details-section-title">
-                            <span class="dm-project-section-icon-wrap" aria-hidden="true">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                    <polyline points="14 2 14 8 20 8"></polyline>
-                                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                                    <polyline points="10 9 9 9 8 9"></polyline>
-                                </svg>
-                            </span>
-                            <span>About This Project</span>
-                        </h2>
+                    <!-- Confirmed Technology Stack -->
+                    @if($technologies->count() > 0)
+                        <section class="dm-pdp-card" aria-labelledby="pdp-tech-heading">
+                            <div class="dm-pdp-card-head">
+                                <h2 class="dm-pdp-card-title" id="pdp-tech-heading">
+                                    <i class="bi bi-stack text-primary" aria-hidden="true"></i>
+                                    <span>Confirmed Technology Stack</span>
+                                </h2>
+                                <span class="dm-pdp-card-count">{{ $technologies->count() }} {{ Str::plural('technology', $technologies->count()) }}</span>
+                            </div>
+                            <div class="dm-pdp-tech-list">
+                                @foreach($technologies as $tech)
+                                    <a href="{{ route('projects.index', ['technology' => $tech->slug]) }}" class="dm-pdp-tech-pill">
+                                        @if(!empty($tech->icon))
+                                            <i class="{{ $tech->icon }}" aria-hidden="true"></i>
+                                        @else
+                                            <span class="dm-pdp-tech-dot" aria-hidden="true"></span>
+                                        @endif
+                                        <span>{{ $tech->name }}</span>
+                                    </a>
+                                @endforeach
+                            </div>
+                        </section>
+                    @endif
 
-                        <div class="dm-project-details-description-body">
+                    <!-- About This Project -->
+                    <section class="dm-pdp-card" aria-labelledby="pdp-about-heading">
+                        <div class="dm-pdp-card-head">
+                            <h2 class="dm-pdp-card-title" id="pdp-about-heading">
+                                <i class="bi bi-file-text text-primary" aria-hidden="true"></i>
+                                <span>About This Project</span>
+                            </h2>
+                        </div>
+                        <div class="dm-pdp-description">
                             @if(!empty($project->description))
                                 {!! nl2br(e($project->description)) !!}
                             @else
-                                <p class="dm-project-empty-desc">No description available for this project.</p>
+                                <p class="text-secondary mb-0">No detailed description provided for this project.</p>
                             @endif
                         </div>
-                    </div>
+                    </section>
 
-                    <!-- 6. PROJECT DETAILS (METADATA GRID) -->
-                    <div class="dm-project-details-card dm-project-metadata-card">
-                        <h2 class="dm-project-details-section-title">
-                            <span class="dm-project-section-icon-wrap" aria-hidden="true">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                    <polyline points="4 7 4 4 20 4 20 7"></polyline>
-                                    <line x1="9" y1="20" x2="15" y2="20"></line>
-                                    <line x1="12" y1="4" x2="12" y2="20"></line>
-                                </svg>
-                            </span>
-                            <span>Project Details</span>
-                        </h2>
-
-                        <div class="dm-project-details-meta-grid">
-                            <!-- Project Type -->
-                            <div class="dm-project-meta-item">
-                                <div class="dm-project-meta-item-left">
-                                    <span class="dm-project-meta-icon" aria-hidden="true">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                                            <line x1="8" y1="21" x2="16" y2="21"></line>
-                                            <line x1="12" y1="17" x2="12" y2="21"></line>
-                                        </svg>
-                                    </span>
-                                    <span class="dm-project-meta-item-label">Project Type</span>
-                                </div>
-                                <span class="dm-project-meta-item-value">Software Project</span>
+                    <!-- Project Specifications Grid (Single Consolidated Source of Metadata) -->
+                    <section class="dm-pdp-card" aria-labelledby="pdp-specs-heading">
+                        <div class="dm-pdp-card-head">
+                            <h2 class="dm-pdp-card-title" id="pdp-specs-heading">
+                                <i class="bi bi-sliders2 text-primary" aria-hidden="true"></i>
+                                <span>Project Specifications</span>
+                            </h2>
+                        </div>
+                        <dl class="dm-pdp-specs-grid">
+                            <div class="dm-pdp-spec-item">
+                                <dt>Category</dt>
+                                <dd>
+                                    <a href="{{ $categoryUrl }}" class="dm-pdp-spec-link">
+                                        @if($parentCategory)
+                                            {{ $parentCategory->name }} / {{ $category->name }}
+                                        @else
+                                            {{ $category->name ?? 'Software' }}
+                                        @endif
+                                    </a>
+                                </dd>
                             </div>
-
-                            <!-- Category -->
-                            <div class="dm-project-meta-item">
-                                <div class="dm-project-meta-item-left">
-                                    <span class="dm-project-meta-icon" aria-hidden="true">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                            <rect x="3" y="3" width="7" height="7"></rect>
-                                            <rect x="14" y="3" width="7" height="7"></rect>
-                                            <rect x="14" y="14" width="7" height="7"></rect>
-                                            <rect x="3" y="14" width="7" height="7"></rect>
-                                        </svg>
-                                    </span>
-                                    <span class="dm-project-meta-item-label">Category</span>
-                                </div>
-                                <span class="dm-project-meta-item-value">{{ $project->category->name ?? 'Software' }}</span>
+                            <div class="dm-pdp-spec-item">
+                                <dt>Listing Price</dt>
+                                <dd>{{ $symbol }}{{ $formattedPrice }} ({{ $curr }})</dd>
                             </div>
-
-                            <!-- Currency -->
-                            <div class="dm-project-meta-item">
-                                <div class="dm-project-meta-item-left">
-                                    <span class="dm-project-meta-icon" aria-hidden="true">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                            <circle cx="12" cy="12" r="10"></circle>
-                                            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path>
-                                            <line x1="12" y1="6" x2="12" y2="8"></line>
-                                            <line x1="12" y1="16" x2="12" y2="18"></line>
-                                        </svg>
-                                    </span>
-                                    <span class="dm-project-meta-item-label">Currency</span>
-                                </div>
-                                <span class="dm-project-meta-item-value">{{ $project->currency }}</span>
-                            </div>
-
-                            <!-- Price -->
-                            <div class="dm-project-meta-item">
-                                <div class="dm-project-meta-item-left">
-                                    <span class="dm-project-meta-icon" aria-hidden="true">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                            <line x1="12" y1="1" x2="12" y2="23"></line>
-                                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                                        </svg>
-                                    </span>
-                                    <span class="dm-project-meta-item-label">Price</span>
-                                </div>
-                                <span class="dm-project-meta-item-value">{{ $project->price }}</span>
-                            </div>
-
-                            <!-- Demo Availability -->
-                            <div class="dm-project-meta-item">
-                                <div class="dm-project-meta-item-left">
-                                    <span class="dm-project-meta-icon" aria-hidden="true">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                                        </svg>
-                                    </span>
-                                    <span class="dm-project-meta-item-label">Demo</span>
-                                </div>
-                                <span class="dm-project-meta-item-value">
-                                    @if(!empty($project->demo_url))
-                                        <span class="dm-demo-available-badge">Available</span>
+                            <div class="dm-pdp-spec-item">
+                                <dt>Live Demo</dt>
+                                <dd>
+                                    @if($hasDemo)
+                                        <a href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer" class="dm-pdp-spec-badge is-success">
+                                            Available ↗
+                                        </a>
                                     @else
-                                        <span class="dm-demo-unavailable-badge">Not Available</span>
+                                        <span class="dm-pdp-spec-badge is-muted">Not Provided</span>
                                     @endif
-                                </span>
+                                </dd>
                             </div>
+                            <div class="dm-pdp-spec-item">
+                                <dt>Source Archive</dt>
+                                <dd>
+                                    @if($hasSourceZip)
+                                        <span class="dm-pdp-spec-badge is-success">
+                                            Verified Archive{{ $formattedZipSize ? ' (' . $formattedZipSize . ')' : '' }}
+                                        </span>
+                                    @else
+                                        <span class="dm-pdp-spec-badge is-muted">Pending Archive</span>
+                                    @endif
+                                </dd>
+                            </div>
+                            <div class="dm-pdp-spec-item">
+                                <dt>Published</dt>
+                                <dd>{{ $project->created_at?->format('M d, Y') ?? '—' }}</dd>
+                            </div>
+                            <div class="dm-pdp-spec-item">
+                                <dt>Last Updated</dt>
+                                <dd>{{ $project->updated_at?->format('M d, Y') ?? '—' }}</dd>
+                            </div>
+                        </dl>
+                    </section>
 
-                            <!-- Status -->
-                            <div class="dm-project-meta-item">
-                                <div class="dm-project-meta-item-left">
-                                    <span class="dm-project-meta-icon" aria-hidden="true">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                                        </svg>
-                                    </span>
-                                    <span class="dm-project-meta-item-label">Status</span>
+                    <!-- Buyer FAQ & Licensing Accordion (Grounded in Platform Behavior) -->
+                    <section class="dm-pdp-card" aria-labelledby="pdp-faq-heading">
+                        <div class="dm-pdp-card-head">
+                            <h2 class="dm-pdp-card-title" id="pdp-faq-heading">
+                                <i class="bi bi-question-circle text-primary" aria-hidden="true"></i>
+                                <span>Frequently Asked Questions</span>
+                            </h2>
+                        </div>
+                        <div class="accordion dm-pdp-faq-accordion" id="dmPdpFaqAccordion">
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#pdpFaq1" aria-expanded="true" aria-controls="pdpFaq1">
+                                        How is the source code delivered?
+                                    </button>
+                                </h3>
+                                <div id="pdpFaq1" class="accordion-collapse collapse show" data-bs-parent="#dmPdpFaqAccordion">
+                                    <div class="accordion-body">
+                                        Source archives are stored in private cloud/local storage and are never exposed via permanent public URLs. Once checkout is enabled and an order is verified, authorized buyers receive time-limited download access.
+                                    </div>
                                 </div>
-                                <span class="dm-project-meta-item-value">
-                                    <span class="dm-project-status-badge">
-                                        <span class="dm-status-dot"></span>
-                                        <span>Approved</span>
-                                    </span>
-                                </span>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pdpFaq2" aria-expanded="false" aria-controls="pdpFaq2">
+                                        Can I preview the project before inquiring?
+                                    </button>
+                                </h3>
+                                <div id="pdpFaq2" class="accordion-collapse collapse" data-bs-parent="#dmPdpFaqAccordion">
+                                    <div class="accordion-body">
+                                        @if($hasDemo)
+                                            Yes — this project includes an interactive <a href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer">Live Demo</a> provided by the developer, along with screenshot previews above.
+                                        @else
+                                            You can inspect the project screenshots above and review the confirmed technology stack, or contact the developer directly for a walkthrough.
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pdpFaq3" aria-expanded="false" aria-controls="pdpFaq3">
+                                        How can I contact the developer with technical questions?
+                                    </button>
+                                </h3>
+                                <div id="pdpFaq3" class="accordion-collapse collapse" data-bs-parent="#dmPdpFaqAccordion">
+                                    <div class="accordion-body">
+                                        Signed-in users can click <strong>Contact Developer</strong> to send a direct message inside DevMarket Lite regarding customization, setup, or licensing.
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </section>
 
-                    <!-- 7. DEVELOPER CARD -->
-                    {{--
-                        ======================================================================
-                        DEVELOPER SECTION
-                        The Project model provides $project->developer_id, but there is NO
-                        confirmed developer relationship yet (e.g. $project->developer->name).
-                        TODO: Connect developer relationship once confirmed in the backend:
-                              - $project->developer->name
-                              - $project->developer->avatar
-                              - $project->developer->github_url / portfolio
-                        ======================================================================
-                    --}}
-                    <div class="dm-project-developer-card">
-                        <div class="dm-project-developer-inner">
-                            <div class="dm-project-developer-left">
-                                <div class="dm-project-developer-avatar" aria-hidden="true">
-                                    @if(!empty($project->developer->image) && file_exists(public_path('uploads/' . $project->developer->image)))
-                                        <img src="{{ asset('uploads/' . $project->developer->image) }}" alt="{{ $project->developer->name }}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
-                                    @else
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                            <circle cx="12" cy="7" r="4"></circle>
-                                        </svg>
-                                    @endif
+                    <!-- Verified Reviews & Ratings -->
+                    <section class="dm-pdp-card" id="reviews" aria-labelledby="pdp-reviews-heading">
+                        <div class="dm-pdp-card-head">
+                            <h2 class="dm-pdp-card-title" id="pdp-reviews-heading">
+                                <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                                <span>Verified Reviews &amp; Ratings</span>
+                            </h2>
+                            <span class="dm-pdp-card-count">{{ $totalReviews ?? 0 }} {{ \Illuminate\Support\Str::plural('review', $totalReviews ?? 0) }}</span>
+                        </div>
+
+                        @if(($totalReviews ?? 0) > 0)
+                            <div class="row g-3 align-items-center mb-4 pb-3 border-bottom">
+                                <div class="col-sm-4 text-center">
+                                    <div class="display-5 fw-black text-dark mb-0">{{ number_format($averageRating, 1) }}</div>
+                                    <div class="text-warning small mb-1">
+                                        @for($s = 1; $s <= 5; $s++)
+                                            <i class="bi {{ $s <= round($averageRating) ? 'bi-star-fill' : 'bi-star' }}" aria-hidden="true"></i>
+                                        @endfor
+                                    </div>
+                                    <div class="text-secondary small">Based on {{ $totalReviews }} verified {{ \Illuminate\Support\Str::plural('purchase', $totalReviews) }}</div>
                                 </div>
-                                <div class="dm-project-developer-info">
-                                    <span class="dm-project-developer-badge">Published by Developer</span>
-                                    <h3 class="dm-project-developer-title">{{ $project->developer->name ?? 'Verified Developer' }}</h3>
-                                    <p class="dm-project-developer-sub">Verified contributor on DevMarket Lite</p>
+                                <div class="col-sm-8">
+                                    @foreach($ratingDistribution as $star => $dist)
+                                        <div class="d-flex align-items-center gap-2 mb-1 small">
+                                            <span class="text-nowrap fw-semibold" style="width: 44px;">{{ $star }} ★</span>
+                                            <div class="progress flex-grow-1" style="height: 8px;">
+                                                <div class="progress-bar bg-warning" role="progressbar" style="width: {{ $dist['percent'] }}%;" aria-valuenow="{{ $dist['percent'] }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                            <span class="text-secondary text-end" style="width: 28px;">{{ $dist['count'] }}</span>
+                                        </div>
+                                    @endforeach
                                 </div>
                             </div>
-                            <div class="dm-project-developer-right">
-                                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#dmContactDeveloperModal">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                                    </svg>
+                        @else
+                            <div class="text-center py-4 mb-3 bg-light rounded-4">
+                                <i class="bi bi-chat-square-text fs-3 text-secondary d-block mb-2" aria-hidden="true"></i>
+                                <p class="fw-semibold text-dark mb-1">No reviews yet</p>
+                                <p class="text-secondary small mb-0">Verified buyers who purchase this project can share their feedback here.</p>
+                            </div>
+                        @endif
+
+                        @if($canReview ?? false)
+                            <form action="{{ route('reviews.store', $project->id) }}" method="POST" class="p-3 bg-light rounded-4 mb-4">
+                                @csrf
+                                <h3 class="h6 fw-bold text-dark mb-2">Write a Verified Review</h3>
+                                <div class="mb-2">
+                                    <label for="dmReviewRating" class="form-label small fw-semibold">Rating (1–5)</label>
+                                    <select name="rating" id="dmReviewRating" class="form-select form-select-sm" required style="max-width: 180px;">
+                                        <option value="5">5 — Excellent</option>
+                                        <option value="4">4 — Very Good</option>
+                                        <option value="3">3 — Good</option>
+                                        <option value="2">2 — Fair</option>
+                                        <option value="1">1 — Poor</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="dmReviewComment" class="form-label small fw-semibold">Comment (optional)</label>
+                                    <textarea name="comment" id="dmReviewComment" rows="3" class="form-control form-control-sm" maxlength="1500" placeholder="Share your experience with the codebase and documentation..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-dark btn-sm rounded-pill px-4 fw-semibold">Submit Review</button>
+                            </form>
+                        @elseif(!empty($buyerReview))
+                            <div class="p-3 border rounded-4 mb-4 bg-light">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="fw-bold small text-dark">Your Review</span>
+                                    <form action="{{ route('reviews.destroy', $buyerReview->id) }}" method="POST" class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-link btn-sm text-danger p-0 text-decoration-none">Delete</button>
+                                    </form>
+                                </div>
+                                <form action="{{ route('reviews.update', $buyerReview->id) }}" method="POST">
+                                    @csrf
+                                    @method('PUT')
+                                    <div class="mb-2">
+                                        <select name="rating" class="form-select form-select-sm" required style="max-width: 180px;">
+                                            @for($r = 5; $r >= 1; $r--)
+                                                <option value="{{ $r }}" {{ (int)$buyerReview->rating === $r ? 'selected' : '' }}>{{ $r }} Stars</option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    <div class="mb-2">
+                                        <textarea name="comment" rows="2" class="form-control form-control-sm" maxlength="1500">{{ $buyerReview->comment }}</textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">Update Review</button>
+                                </form>
+                            </div>
+                        @endif
+
+                        @if(($reviews ?? collect())->count() > 0)
+                            <div class="d-flex flex-column gap-3">
+                                @foreach($reviews as $rev)
+                                    <div class="pb-3 border-bottom">
+                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+                                            <div class="fw-bold text-dark small">
+                                                {{ $rev->buyer?->name ?? 'Verified Buyer' }}
+                                                <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle ms-1">Verified Purchase</span>
+                                            </div>
+                                            <div class="text-secondary small">{{ $rev->created_at?->format('M d, Y') }}</div>
+                                        </div>
+                                        <div class="text-warning small mb-1">
+                                            @for($s = 1; $s <= 5; $s++)
+                                                <i class="bi {{ $s <= $rev->rating ? 'bi-star-fill' : 'bi-star' }}" aria-hidden="true"></i>
+                                            @endfor
+                                        </div>
+                                        @if(!empty($rev->comment))
+                                            <p class="text-secondary small mb-0">{{ $rev->comment }}</p>
+                                        @endif
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    </section>
+
+                    <!-- Developer Profile Card -->
+                    @if($developer)
+                        <section class="dm-pdp-developer-card" aria-labelledby="pdp-dev-heading">
+                            <div class="dm-pdp-dev-left">
+                                <div class="dm-pdp-dev-avatar">
+                                    @if(!empty($developer->image) && file_exists(public_path('uploads/' . $developer->image)))
+                                        <img src="{{ asset('uploads/' . $developer->image) }}" alt="{{ $developer->name }}">
+                                    @else
+                                        <span>{{ strtoupper(substr($developer->name ?? 'D', 0, 1)) }}</span>
+                                    @endif
+                                </div>
+                                <div class="dm-pdp-dev-info">
+                                    <span class="dm-pdp-dev-eyebrow">Published by Developer</span>
+                                    <h2 class="dm-pdp-dev-name" id="pdp-dev-heading">
+                                        <a href="{{ route('developers.show', $developer->id) }}">{{ $developer->name }}</a>
+                                    </h2>
+                                    <p class="dm-pdp-dev-meta">
+                                        @if(!is_null($developerApprovedCount))
+                                            <span>{{ $developerApprovedCount }} approved {{ Str::plural('project', $developerApprovedCount) }}</span>
+                                        @else
+                                            <span>DevMarket Lite Contributor</span>
+                                        @endif
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="dm-pdp-dev-actions">
+                                <a href="{{ route('developers.show', $developer->id) }}" class="dm-pdp-btn-outline">
+                                    View Profile
+                                </a>
+                                <button type="button" class="dm-pdp-btn-soft" data-bs-toggle="modal" data-bs-target="#dmContactDeveloperModal">
+                                    <i class="bi bi-chat-dots" aria-hidden="true"></i>
                                     <span>Contact</span>
                                 </button>
                             </div>
-                        </div>
-                    </div>
+                        </section>
+                    @endif
 
                 </div>
 
-                <!-- ==============================================================
-                     RIGHT COLUMN: 8. PURCHASE CARD (STICKY DESKTOP)
-                     ============================================================== -->
-                <div class="col-lg-4 dm-project-purchase-sidebar">
-                    <div class="dm-project-purchase-card" id="dmProjectPurchaseCard">
-
-                        <!-- Top Badge Row -->
-                        <div class="dm-project-purchase-badge-row">
-                            <span class="dm-project-purchase-license-pill">Full Source License</span>
-                            <span class="dm-project-purchase-status-dot">
-                                <span></span>
+                <!-- ==========================================================
+                     RIGHT COLUMN (~35%): Sticky Purchase / Action Sidebar
+                     ========================================================== -->
+                <aside class="dm-pdp-sidebar-col" aria-label="Project Summary and Actions">
+                    <div class="dm-pdp-sidebar-card" id="dmProjectPurchaseCard">
+                        <div class="dm-pdp-sidebar-top">
+                            <span class="dm-pdp-sidebar-label">Marketplace Listing</span>
+                            <span class="dm-pdp-sidebar-status">
+                                <span class="dm-pdp-live-dot" aria-hidden="true"></span>
                                 <span>Approved</span>
                             </span>
                         </div>
 
-                        <!-- Project Title in Purchase Card -->
-                        <h2 class="dm-project-purchase-title">
-                            {{ $project->title }}
-                        </h2>
-
-                        <!-- Price Box -->
-                        <div class="dm-project-purchase-price-box">
-                            <span class="dm-project-purchase-price-label">Price</span>
-                            <div class="dm-project-purchase-amount-wrap">
-                                <span class="dm-project-purchase-currency">{{ $project->currency }}</span>
-                                <span class="dm-project-purchase-amount">{{ $project->price }}</span>
+                        <div class="dm-pdp-price-box"
+                             data-price-container="true"
+                             data-base-price="{{ $priceVal }}"
+                             data-base-old-price="0"
+                             data-base-currency="{{ $curr }}">
+                            <span class="dm-pdp-price-caption">Listing Price</span>
+                            <div class="dm-pdp-price-value">
+                                <span data-project-price="main">{{ $symbol }}{{ $formattedPrice }}</span>
+                                <span class="dm-pdp-price-curr">{{ $curr }}</span>
                             </div>
                         </div>
 
-                        <!-- Purchase CTAs -->
-                        <div class="dm-project-purchase-actions">
-                            {{--
-                                TODO: Wire up to purchase checkout route once implemented:
-                                e.g. route('checkout.project', $project->slug)
-                            --}}
-                            <button type="button" class="dm-project-purchase-btn-buy" id="dmBuyNowBtn" data-action="placeholder">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-                                    <circle cx="9" cy="21" r="1"></circle>
-                                    <circle cx="20" cy="21" r="1"></circle>
-                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                                </svg>
-                                <span>Buy Now</span>
-                            </button>
-
-                            {{--
-                                TODO: Wire up to wishlist toggle route once implemented:
-                                e.g. route('wishlist.toggle', $project->id)
-                            --}}
-                            <button type="button" class="dm-project-purchase-btn-wishlist" id="dmWishlistBtn">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                                </svg>
-                                <span>Add to Wishlist</span>
-                            </button>
-
-                            {{-- 9. LIVE DEMO (in Purchase Card if available) --}}
-                            @if(!empty($project->demo_url))
-                                <a href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer" class="dm-project-purchase-btn-demo" title="Open live interactive preview in a new tab">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                        <polyline points="15 3 21 3 21 9"></polyline>
-                                        <line x1="10" y1="14" x2="21" y2="3"></line>
-                                    </svg>
-                                    <span>View Live Demo ↗</span>
+                        <div class="dm-pdp-sidebar-actions">
+                            @if(auth('test')->check() && (int) auth('test')->id() === (int) $project->developer_id)
+                                <button type="button" class="dm-pdp-cta-primary dm-pdp-cta-disabled" disabled aria-disabled="true" title="You cannot purchase your own project">
+                                    <i class="bi bi-person-check" aria-hidden="true"></i>
+                                    <span>Your Own Project</span>
+                                </button>
+                            @else
+                                <a href="{{ route('checkout.show', $project->slug) }}" class="dm-pdp-cta-primary">
+                                    <i class="bi bi-bag-check" aria-hidden="true"></i>
+                                    <span>Buy Now →</span>
                                 </a>
+                            @endif
+
+                            @if($hasDemo)
+                                <a href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer" class="dm-pdp-cta-secondary">
+                                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                    <span>Open Live Demo</span>
+                                </a>
+                            @endif
+
+                            @if($developer)
+                                <button type="button"
+                                        class="dm-pdp-cta-ghost"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#dmContactDeveloperModal">
+                                    <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                                    <span>Contact Developer</span>
+                                </button>
                             @endif
                         </div>
 
-                        <!-- Trust Features -->
-                        <div class="dm-project-purchase-trust-box">
-                            <div class="dm-project-purchase-trust-line">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                                </svg>
-                                <span>Secure checkout</span>
-                            </div>
-                            <div class="dm-project-purchase-trust-line">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                                </svg>
-                                <span>Instant access after purchase</span>
-                            </div>
+                        <div class="dm-pdp-checkout-note">
+                            <i class="bi bi-info-circle" aria-hidden="true"></i>
+                            <span>Online cart &amp; payment checkout is not active in this local build. Use <strong>Contact Developer</strong> to inquire about this codebase.</span>
                         </div>
 
+                        <ul class="dm-pdp-sidebar-facts">
+                            <li>
+                                <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
+                                <span>Approved &amp; publicly verified listing</span>
+                            </li>
+                            @if($hasSourceZip)
+                                <li>
+                                    <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
+                                    <span>Private source code archive attached</span>
+                                </li>
+                            @endif
+                            @if($technologies->count() > 0)
+                                <li>
+                                    <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
+                                    <span>{{ $technologies->count() }} confirmed stack {{ Str::plural('technology', $technologies->count()) }}</span>
+                                </li>
+                            @endif
+                        </ul>
                     </div>
-                </div>
+                </aside>
 
             </div>
         </div>
     </section>
 
-    <!-- ==========================================================================
-         10. BOTTOM CTA
-         ========================================================================== -->
-    <section class="dm-project-cta-section" aria-label="Explore More Projects Call to Action">
-        <div class="container-xl position-relative z-2">
-            <div class="dm-project-cta-card">
-                <div class="dm-project-cta-glow-mesh" aria-hidden="true"></div>
-                <div class="dm-project-cta-grid" aria-hidden="true"></div>
-
-                <div class="dm-project-cta-content">
-                    <div class="dm-project-cta-eyebrow">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                        </svg>
-                        <span>DevMarket Marketplace</span>
+    <!-- Related Projects Section -->
+    @if(isset($relatedProjects) && $relatedProjects->count() > 0)
+        <section class="dm-pdp-related-section" aria-label="Related Projects">
+            <div class="container-xl">
+                <div class="dm-pdp-related-head">
+                    <div>
+                        <h2 class="dm-pdp-related-title">Related Projects</h2>
+                        <p class="dm-pdp-related-sub">Explore approved software projects in the same category</p>
                     </div>
-
-                    <h2 class="dm-project-cta-title">
-                        Looking for your next project?
-                    </h2>
-
-                    <p class="dm-project-cta-text">
-                        Explore more ready-to-use software projects built by developers.
-                    </p>
-
-                    <a href="{{ route('projects.index') }}" class="dm-project-cta-btn">
-                        <span>Explore More Projects →</span>
+                    <a href="{{ route('projects.index') }}" class="dm-pdp-btn-outline">
+                        View All Projects →
                     </a>
                 </div>
-            </div>
-        </div>
-    </section>
 
+                <div class="dm-marketplace-grid">
+                    @foreach($relatedProjects as $relProj)
+                        <div class="dm-marketplace-grid-item">
+                            <x-project-card :project="$relProj" variant="compact" />
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+</div>
+
+<!-- Mobile Sticky Bottom Action Bar (<= 767px) -->
+<div class="dm-pdp-mobile-bar" aria-label="Quick project action">
+    <div class="dm-pdp-mobile-price"
+         data-price-container="true"
+         data-base-price="{{ $priceVal }}"
+         data-base-old-price="0"
+         data-base-currency="{{ $curr }}">
+        <span class="dm-pdp-mobile-price-label">Price</span>
+        <strong data-project-price="main">{{ $symbol }}{{ $formattedPrice }}</strong>
+    </div>
+    <div class="dm-pdp-mobile-cta">
+        @if($hasDemo)
+            <a href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer" class="dm-pdp-mobile-btn">
+                <span>Live Demo ↗</span>
+            </a>
+        @elseif($developer)
+            <button type="button" class="dm-pdp-mobile-btn" data-bs-toggle="modal" data-bs-target="#dmContactDeveloperModal">
+                <span>Contact Developer</span>
+            </button>
+        @else
+            <a href="{{ route('projects.index') }}" class="dm-pdp-mobile-btn">
+                <span>Browse Projects</span>
+            </a>
+        @endif
+    </div>
+</div>
+
+<!-- Accessible Image Lightbox Modal -->
+<div class="dm-pdp-lightbox" id="dmPdpLightbox" role="dialog" aria-modal="true" aria-label="Project screenshot viewer" hidden>
+    <div class="dm-pdp-lightbox-backdrop" id="dmPdpLightboxBackdrop"></div>
+    <div class="dm-pdp-lightbox-dialog">
+        <button type="button" class="dm-pdp-lightbox-close" id="dmPdpLightboxClose" aria-label="Close image viewer">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+
+        @if($galleryItems->count() > 1)
+            <button type="button" class="dm-pdp-lightbox-nav dm-pdp-lightbox-prev" id="dmPdpLightboxPrev" aria-label="Previous image">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="dm-pdp-lightbox-nav dm-pdp-lightbox-next" id="dmPdpLightboxNext" aria-label="Next image">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+        @endif
+
+        <img src="" alt="" class="dm-pdp-lightbox-img" id="dmPdpLightboxImg">
+        <div class="dm-pdp-lightbox-caption" id="dmPdpLightboxCounter"></div>
+    </div>
 </div>
 
 <!-- Contact Developer Modal -->
+@if($developer)
 <div class="modal fade" id="dmContactDeveloperModal" tabindex="-1" aria-labelledby="dmContactDeveloperModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
             <div class="modal-header border-0 pb-0">
-                <h5 class="modal-title fw-bold" id="dmContactDeveloperModalLabel">Contact {{ $project->developer->name ?? 'Developer' }}</h5>
+                <h5 class="modal-title fw-bold" id="dmContactDeveloperModalLabel">Contact {{ $developer->name }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="{{ route('messages.start') }}" method="POST">
-                @csrf
-                <input type="hidden" name="developer_id" value="{{ $project->developer_id }}">
-                <input type="hidden" name="project_id" value="{{ $project->id }}">
-                <div class="modal-body py-3">
-                    <p class="text-muted fs-13 mb-3">Send a direct message regarding <strong>{{ $project->title }}</strong>. The developer will receive an instant notification.</p>
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold fs-13 text-dark">Your Message</label>
-                        <textarea name="body" class="form-control" rows="4" placeholder="Hi! I have a question about this project..." required style="border-radius: 12px; font-size: 0.9rem;"></textarea>
+            @if(auth('test')->check())
+                <form action="{{ route('messages.start') }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="developer_id" value="{{ $project->developer_id }}">
+                    <input type="hidden" name="project_id" value="{{ $project->id }}">
+                    <div class="modal-body py-3">
+                        <p class="text-muted fs-13 mb-3">Send a direct message regarding <strong>{{ $project->title }}</strong>. The developer will receive an instant notification.</p>
+                        <div class="mb-3">
+                            <label for="dmContactMessageBody" class="form-label fw-semibold fs-13 text-dark">Your Message</label>
+                            <textarea id="dmContactMessageBody" name="body" class="form-control" rows="4" placeholder="Hi! I have a question about this project..." required style="border-radius: 12px; font-size: 0.9rem;"></textarea>
+                        </div>
                     </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                            <i class="bi bi-send me-1" aria-hidden="true"></i> Send Message
+                        </button>
+                    </div>
+                </form>
+            @else
+                <div class="modal-body py-3">
+                    <p class="text-muted mb-3">Please sign in to send a direct message to <strong>{{ $developer->name }}</strong> regarding <strong>{{ $project->title }}</strong>.</p>
                 </div>
                 <div class="modal-footer border-0 pt-0">
-                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="me-1">
-                            <line x1="22" y1="2" x2="11" y2="13"></line>
-                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                        </svg>
-                        Send Message
-                    </button>
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+                    @if(\Illuminate\Support\Facades\Route::has('login'))
+                        <a href="{{ route('login') }}" class="btn btn-primary rounded-pill px-4 fw-semibold">Sign In to Message</a>
+                    @endif
                 </div>
-            </form>
+            @endif
         </div>
     </div>
 </div>
+@endif
 @endsection

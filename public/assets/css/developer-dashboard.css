@@ -1526,3 +1526,50 @@ main:has(.dm-developer-dashboard-page) {
 }
 
 
+
+/* ==========================================================================
+   Buyer Dashboard Stat Cards & Panels
+   ========================================================================== */
+.dm-dev-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.07);
+    height: 100%;
+}
+
+.dm-dev-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.dm-dev-stat-icon.icon-indigo { background: #eef2ff; color: #4f46e5; }
+.dm-dev-stat-icon.icon-purple { background: #f3e8ff; color: #7c3aed; }
+.dm-dev-stat-icon.icon-emerald { background: #ecfdf5; color: #059669; }
+.dm-dev-stat-icon.icon-amber { background: #fffbeb; color: #d97706; }
+
+.dm-dev-stat-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 2px;
+}
+
+.dm-dev-stat-value {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.15;
+}

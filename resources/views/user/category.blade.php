@@ -266,6 +266,9 @@
         <div class="container-xl position-relative z-2">
 
             <!-- Section Heading & Counter -->
+            @php
+                $categoryItems = $categories ?? ($mainCategories ?? collect());
+            @endphp
             <div class="dm-category-section-header">
                 <div>
                     <h2 class="dm-category-section-title">Explore Categories</h2>
@@ -274,9 +277,9 @@
                     </p>
                 </div>
 
-                @if($categories instanceof \Illuminate\Support\Collection || is_countable($categories))
+                @if($categoryItems instanceof \Illuminate\Support\Collection || is_countable($categoryItems))
                 <div class="dm-category-count-badge">
-                    <span id="dmVisibleCategoryCount"><strong>{{ count($categories) }}</strong></span>
+                    <span id="dmVisibleCategoryCount"><strong>{{ count($categoryItems) }}</strong></span>
                     <span>Approved Categories</span>
                 </div>
                 @endif
@@ -285,7 +288,7 @@
             <!-- Dynamic Category Grid -->
             <div class="row dm-category-grid-row" id="dmCategoryGridRow">
 
-                @forelse($categories as $category)
+                @forelse($categoryItems as $category)
                 @php
                     $categoryRoute = \Illuminate\Support\Facades\Route::has('categories.show') 
                         ? route('categories.show', $category->slug) 

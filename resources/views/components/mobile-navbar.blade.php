@@ -129,7 +129,7 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
         </a>
 
         {{-- 2. My Orders --}}
-        <a href="#" class="dm-sheet-tile" title="My Orders">
+        <a href="{{ route('orders.index') }}" class="dm-sheet-tile" title="My Orders">
             <div class="dm-sheet-tile-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
@@ -169,8 +169,8 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
             <span class="dm-sheet-tile-label">Currency</span>
         </button>
 
-        {{-- 6. Categories --}}
-        <a href="{{ route('home.index') }}#categories" class="dm-sheet-tile" title="Categories">
+        {{-- 6. Stacks --}}
+        <a href="{{ route('technologies.index') }}" class="dm-sheet-tile {{ request()->routeIs('technologies.index') ? 'active' : '' }}" title="Technologies & Stacks">
             <div class="dm-sheet-tile-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="7" height="7"></rect>
@@ -262,8 +262,8 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
             <span class="dm-sheet-tile-label">Sell Code</span>
         </a>
 
-        {{-- 6. Categories --}}
-        <a href="{{ route('home.index') }}#categories" class="dm-sheet-tile" title="Categories">
+        {{-- 6. Stacks --}}
+        <a href="{{ route('technologies.index') }}" class="dm-sheet-tile {{ request()->routeIs('technologies.index') ? 'active' : '' }}" title="Technologies & Stacks">
             <div class="dm-sheet-tile-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="7" height="7"></rect>
@@ -321,8 +321,8 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
         @if($navUser && $navUser->role === 'developer')
         {{-- DEVELOPER ROLE ITEMS --}}
         {{-- 2. My Projects (Inbox / Tray Icon matching reference) --}}
-        <a href="#"
-            class="dm-dock-item"
+        <a href="{{ route('projects.index') }}"
+            class="dm-dock-item {{ request()->routeIs('projects.*') ? 'active' : '' }}"
             title="My Projects"
             aria-label="My Projects">
             <div class="dm-dock-icon-wrap">
@@ -365,7 +365,7 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
         @elseif($navUser && $navUser->role === 'buyer')
         {{-- BUYER ROLE ITEMS --}}
         {{-- 2. My Orders (Inbox / Orders Tray Icon) --}}
-        <a href="#"
+        <a href="{{ route('orders.index') }}"
             class="dm-dock-item"
             title="My Orders"
             aria-label="My Orders">

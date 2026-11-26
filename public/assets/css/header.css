@@ -1644,9 +1644,89 @@ body:not(.auth-page):not(:has(.auth-container)):not(.dm-page-home):not(:has(.dm-
 .dm-mob-submenu-grid {
     min-height: 0;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.35rem;
-    padding: 0.2rem 0.1rem;
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    padding: 0.35rem 0.15rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (min-width: 380px) {
+    .dm-mob-submenu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.dm-mob-submenu-grid .category-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.65rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.dm-mob-submenu-grid .category-item:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(129, 140, 248, 0.35);
+    transform: none;
+}
+
+.dm-mob-submenu-grid .category-item-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dm-mob-submenu-grid .category-item-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.dm-mob-submenu-grid .category-info {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.dm-mob-submenu-grid .category-title {
+    font-size: 0.8rem;
+    font-weight: 650;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    line-height: 1.25;
+}
+
+.dm-mob-submenu-grid .category-desc {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    line-height: 1.2;
+    margin-top: 1px;
+}
+
+.dm-mob-submenu-grid .category-arrow {
+    display: none !important;
 }
 
 .dm-mob-sublink {

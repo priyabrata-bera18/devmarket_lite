@@ -87,6 +87,42 @@
                 </div>
 
                 <div class="dm-category-edit-card-body">
+                    {{-- Row 0: Hierarchy / Parent Domain Category --}}
+                    <div class="dm-category-form-group">
+                        <label for="dmEditCategoryParentSelect" class="dm-category-form-label">
+                            <span>Parent Domain Category</span>
+                            <span class="dm-optional-tag">(Leave empty for Top-Level Main Domain)</span>
+                        </label>
+                        <div class="dm-category-input-wrap">
+                            <i class="fa-solid fa-diagram-project dm-category-input-icon" aria-hidden="true"></i>
+                            <select 
+                                name="parent_id" 
+                                id="dmEditCategoryParentSelect" 
+                                class="dm-category-form-input {{ $errors->has('parent_id') ? 'is-invalid' : '' }}"
+                            >
+                                <option value="">-- None (Top-Level Main Category) --</option>
+                                @if(isset($mainCategories))
+                                    @foreach($mainCategories as $mainCat)
+                                        @if($mainCat->id !== $category->id)
+                                            <option value="{{ $mainCat->id }}" {{ (string)old('parent_id', $category->parent_id) === (string)$mainCat->id ? 'selected' : '' }}>
+                                                Subcategory under: {{ $mainCat->name }}
+                                            </option>
+                                        @endif
+                                    @endforeach
+                                @endif
+                            </select>
+                        </div>
+                        <span class="dm-category-form-hint">
+                            Assigning a parent converts this into a subcategory under the chosen domain. Categories with existing children cannot be converted to subcategories.
+                        </span>
+                        @error('parent_id')
+                        <div class="dm-category-form-error" role="alert">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span>{{ $message }}</span>
+                        </div>
+                        @enderror
+                    </div>
+
                     {{-- Row 1: Category Name --}}
                     <div class="dm-category-form-group">
                         <label for="dmEditCategoryNameInput" class="dm-category-form-label">

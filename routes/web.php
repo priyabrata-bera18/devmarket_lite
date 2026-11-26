@@ -2,6 +2,12 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminNotificationController;
+use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Admin\StorageController as AdminStorageController;
+use App\Http\Controllers\Admin\TechnologyController as AdminTechnologyController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\B2MultipartUploadController;
+use App\Http\Controllers\Buyer\DashboardController as BuyerDashboardController;
 use App\Http\Controllers\BuyerNotificationController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CurrencyController;
@@ -12,6 +18,7 @@ use App\Http\Controllers\DeveloperNotificationController;
 use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\TechnologyController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,8 +40,14 @@ Route::get('/about', function () {
 // Categories Page
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories');
 
+// Dynamic Subcategories API for Dependent Dropdowns
+Route::get('/categories/{category}/subcategories', [CategoryController::class, 'subcategories'])->name('categories.subcategories');
+
 // Single Category page
 Route::get('/categories/{slug}', [CategoryController::class, 'show'])->name('categories.show');
+
+// Public Technology Catalog (Accessible by Guests, Buyers, Developers, and Admins)
+Route::get('/technologies', [TechnologyController::class, 'index'])->name('technologies.index');
 
 // Explore Developers Directory & Public Profile
 Route::get('/developers', [DeveloperDirectoryController::class, 'index'])->name('developers.index');
@@ -84,7 +97,22 @@ Route::post('/auth/google/role', [GoogleController::class, 'storeRole'])->name('
 
 // Project routes
 
+Route::post('/webhooks/razorpay', [\App\Http\Controllers\PaymentController::class, 'webhook'])->name('webhooks.razorpay');
+
 Route::middleware('auth:test')->group(function () {
+    Route::get('/checkout/{slug}', [\App\Http\Controllers\CheckoutController::class, 'show'])->name('checkout.show');
+    Route::post('/checkout/{slug}', [\App\Http\Controllers\CheckoutController::class, 'store'])->name('checkout.store');
+    Route::post('/payments/razorpay/initiate/{orderNumber}', [\App\Http\Controllers\PaymentController::class, 'initiate'])->name('payments.razorpay.initiate');
+    Route::post('/payments/razorpay/verify', [\App\Http\Controllers\PaymentController::class, 'verify'])->name('payments.razorpay.verify');
+
+    Route::get('/orders', [\App\Http\Controllers\OrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/{orderNumber}', [\App\Http\Controllers\OrderController::class, 'show'])->name('orders.show');
+    Route::get('/orders/{orderNumber}/download/{project}', [\App\Http\Controllers\BuyerDownloadController::class, 'download'])->name('orders.download');
+
+    Route::post('/projects/{project}/reviews', [\App\Http\Controllers\ProjectReviewController::class, 'store'])->name('reviews.store');
+    Route::put('/reviews/{review}', [\App\Http\Controllers\ProjectReviewController::class, 'update'])->name('reviews.update');
+    Route::delete('/reviews/{review}', [\App\Http\Controllers\ProjectReviewController::class, 'destroy'])->name('reviews.destroy');
+
     Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');
     Route::post('/messages/start', [MessageController::class, 'start'])->name('messages.start');
     Route::get('/messages/{conversation}', [MessageController::class, 'show'])->name('messages.show');
@@ -96,6 +124,10 @@ Route::middleware('auth:test')->group(function () {
     Route::post('/buyer/notifications/read-all', [BuyerNotificationController::class, 'markAllAsRead'])->name('buyer.notifications.read-all');
     Route::delete('/buyer/notifications/{id}', [BuyerNotificationController::class, 'destroy'])->name('buyer.notifications.destroy');
     Route::get('/buyer/notifications/{id}/click', [BuyerNotificationController::class, 'click'])->name('buyer.notifications.click');
+});
+
+Route::middleware('buyer')->group(function () {
+    Route::get('/buyer/dashboard', [BuyerDashboardController::class, 'index'])->name('buyer.dashboard');
 });
 
 Route::middleware('developer')->group(function () {
@@ -112,6 +144,15 @@ Route::middleware('developer')->group(function () {
 
     // My Projects Route
     Route::get('/developer/projects', [ProjectController::class, 'myProjects'])->name('developer.projects.index');
+    Route::get('/developer/projects/{project}/analysis-status', [ProjectController::class, 'analysisStatus'])->name('developer.projects.analysis-status');
+
+    // Direct Backblaze B2 Multipart ZIP Upload Endpoints
+    Route::prefix('developer/projects/zip-upload')->name('developer.projects.zip-upload.')->group(function () {
+        Route::post('/initiate', [B2MultipartUploadController::class, 'initiate'])->name('initiate');
+        Route::post('/presign-part', [B2MultipartUploadController::class, 'presignPart'])->name('presign-part');
+        Route::post('/complete', [B2MultipartUploadController::class, 'complete'])->name('complete');
+        Route::post('/abort', [B2MultipartUploadController::class, 'abort'])->name('abort');
+    });
 
     Route::get('/developer/categories/suggest', [DeveloperCategoryController::class, 'create'])->name('developer.categories.suggest');
 
@@ -141,8 +182,36 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
     Route::post('categories/{category}/status', [CategoryController::class, 'updateStatus'])->name('categories.update-status');
     Route::resource('categories', CategoryController::class);
 
-    // Project Status Management
-    Route::post('projects/{project}/status', [ProjectController::class, 'updateStatus'])->name('projects.update-status');
+    // Technology Catalog Management (Admin Only)
+    Route::post('technologies/{id}/status', [AdminTechnologyController::class, 'updateStatus'])->name('technologies.update-status');
+    Route::resource('technologies', AdminTechnologyController::class);
+
+    // User Management (Buyers & Developers)
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::get('/users/{id}', [AdminUserController::class, 'show'])->name('users.show');
+    Route::patch('/users/{id}/status', [AdminUserController::class, 'updateStatus'])->name('users.status');
+
+    // Project Management (Admin)
+    Route::get('/projects', [AdminProjectController::class, 'index'])->name('projects.index');
+    Route::get('/projects/{project}', [AdminProjectController::class, 'show'])->name('projects.show');
+    Route::get('/projects/{project}/download-zip', [AdminProjectController::class, 'downloadZip'])->name('projects.download-zip');
+    Route::post('projects/{project}/status', [AdminProjectController::class, 'updateStatus'])->name('projects.update-status');
+    Route::delete('projects/{project}', [AdminProjectController::class, 'destroy'])->name('projects.destroy');
+
+    // Order Management (Admin)
+    Route::get('/orders', [\App\Http\Controllers\Admin\OrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/{orderNumber}', [\App\Http\Controllers\Admin\OrderController::class, 'show'])->name('orders.show');
+
+    // Review Moderation (Admin)
+    Route::get('/reviews', [\App\Http\Controllers\Admin\ReviewController::class, 'index'])->name('reviews.index');
+    Route::patch('/reviews/{review}/toggle', [\App\Http\Controllers\Admin\ReviewController::class, 'toggleVisibility'])->name('reviews.toggle');
+    Route::delete('/reviews/{review}', [\App\Http\Controllers\Admin\ReviewController::class, 'destroy'])->name('reviews.destroy');
+
+    // Cloud Storage Management (Admin)
+    Route::get('/storage', [AdminStorageController::class, 'index'])->name('storage.index');
+    Route::get('/storage/projects', [AdminStorageController::class, 'projects'])->name('storage.projects');
+    Route::get('/storage/developers', [AdminStorageController::class, 'developers'])->name('storage.developers');
+    Route::post('/storage/projects/{project}/refresh', [AdminStorageController::class, 'refreshProject'])->name('storage.refresh');
 
     // Notification Management
     Route::post('notifications/{id}/read', [AdminNotificationController::class, 'markAsRead'])->name('notifications.read');

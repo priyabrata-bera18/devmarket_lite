@@ -121,6 +121,40 @@
                         <form action="{{ route('developer.categories.suggest.store') }}" method="POST" id="categorySuggestForm" enctype="multipart/form-data" novalidate>
                             @csrf
 
+                            {{-- Field 0: Parent Category (Domain) --}}
+                            <div class="dm-form-group">
+                                <label for="parent_id" class="dm-form-label">
+                                    <span>Classification Type / Parent Domain <span class="text-muted fw-normal">(Optional)</span></span>
+                                </label>
+                                <div class="dm-input-group">
+                                    <i class="bi bi-diagram-3 dm-input-icon"></i>
+                                    <select 
+                                        name="parent_id" 
+                                        id="parent_id" 
+                                        class="dm-form-control @error('parent_id') is-invalid @enderror"
+                                    >
+                                        <option value="">-- Propose as Top-Level Main Category (Domain) --</option>
+                                        @if(isset($approvedMainCategories))
+                                            @foreach($approvedMainCategories as $mainCat)
+                                                <option value="{{ $mainCat->id }}" {{ old('parent_id') == $mainCat->id ? 'selected' : '' }}>
+                                                    Subcategory under: {{ $mainCat->name }}
+                                                </option>
+                                            @endforeach
+                                        @endif
+                                    </select>
+                                </div>
+                                <div id="parentHelp" class="dm-field-hint">
+                                    <i class="bi bi-info-circle"></i>
+                                    <span>Leave empty to propose a new top-level Main Category, or select an existing domain to propose a Subcategory.</span>
+                                </div>
+                                @error('parent_id')
+                                    <div class="dm-error-feedback" id="parentError" role="alert">
+                                        <i class="bi bi-exclamation-circle-fill"></i>
+                                        <span>{{ $message }}</span>
+                                    </div>
+                                @enderror
+                            </div>
+
                             {{-- Field 1: Category Name --}}
                             <div class="dm-form-group">
                                 <label for="category_name" class="dm-form-label">

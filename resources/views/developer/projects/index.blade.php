@@ -369,6 +369,18 @@
                                                         <i class="bi bi-box-arrow-up-right"></i> demo
                                                     </a>
                                                 @endif
+                                                @if($project->analysis)
+                                                    <span>&bull;</span>
+                                                    @if($project->analysis->status === 'completed')
+                                                        <span class="badge bg-success bg-opacity-25 text-success" title="Technology detection complete"><i class="bi bi-cpu"></i> {{ count($project->analysis->detected_technologies ?? []) }} Stack</span>
+                                                    @elseif($project->analysis->status === 'processing')
+                                                        <span class="badge bg-info bg-opacity-25 text-info" title="Analyzing ZIP"><i class="bi bi-gear"></i> Scanning</span>
+                                                    @elseif($project->analysis->status === 'failed')
+                                                        <span class="badge bg-danger bg-opacity-25 text-danger" title="Analysis failed"><i class="bi bi-x-circle"></i> Scan Failed</span>
+                                                    @else
+                                                        <span class="badge bg-warning bg-opacity-25 text-warning" title="Analysis pending"><i class="bi bi-clock"></i> Analysis Pending</span>
+                                                    @endif
+                                                @endif
                                             </div>
                                         </div>
                                     </div>
@@ -407,10 +419,15 @@
                                             <span>Pending Review</span>
                                         </span>
                                     @elseif($project->status === 'rejected')
-                                        <span class="dm-status-badge status-rejected">
+                                        <span class="dm-status-badge status-rejected" @if(!empty($project->rejection_reason)) title="Feedback: {{ $project->rejection_reason }}" data-bs-toggle="tooltip" @endif>
                                             <span class="status-dot"></span>
                                             <span>Rejected</span>
                                         </span>
+                                        @if(!empty($project->rejection_reason))
+                                            <div class="small text-danger mt-1 text-truncate" style="max-width: 170px; font-size: 0.73rem;" title="{{ $project->rejection_reason }}">
+                                                <i class="bi bi-info-circle me-1"></i>{{ $project->rejection_reason }}
+                                            </div>
+                                        @endif
                                     @else
                                         <span class="dm-status-badge status-inactive">
                                             <span class="status-dot"></span>

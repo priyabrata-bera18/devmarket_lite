@@ -223,92 +223,13 @@
                     </div>
                 </div>
 
-                <div class="row g-4">
+                <div class="dm-marketplace-grid">
                     @forelse($projects as $project)
-                        @php
-                            $thumbPath = $project->thumbnail ?? null;
-                            $thumbUrl = null;
-                            if (!empty($thumbPath)) {
-                                $thumbUrl = str_starts_with($thumbPath, 'http') ? $thumbPath : (file_exists(public_path('uploads/projects/' . $thumbPath)) ? asset('uploads/projects/' . $thumbPath) : asset($thumbPath));
-                            }
-                        @endphp
-                        <div class="col-xl-4 col-lg-4 col-md-6 col-12">
-                            <div class="dm-project-card">
-
-                                {{-- Card Thumbnail Area --}}
-                                <div class="dm-project-thumbnail-wrap">
-                                    <div class="dm-project-thumbnail">
-                                        @if(!empty($thumbUrl))
-                                            <img src="{{ $thumbUrl }}" alt="{{ $project->title }}" class="dm-project-img"
-                                                loading="lazy">
-                                        @else
-                                            <div class="dm-project-img-placeholder">
-                                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                    stroke-width="1.8">
-                                                    <polyline points="16 18 22 12 16 6"></polyline>
-                                                    <polyline points="8 6 2 12 8 18"></polyline>
-                                                </svg>
-                                                <span>{{ $project->category->name ?? 'Software Project' }}</span>
-                                            </div>
-                                        @endif
-
-                                        @if($project->category)
-                                            <span class="dm-project-category-badge">
-                                                {{ $project->category->name }}
-                                            </span>
-                                        @endif
-                                    </div>
-                                </div>
-
-                                {{-- Card Content --}}
-                                <div class="dm-project-card-body">
-                                    <h3 class="dm-project-card-title">
-                                        <a href="{{ route('project.show', $project->slug) }}">{{ $project->title }}</a>
-                                    </h3>
-
-                                    <p class="dm-project-card-desc">
-                                        {{ \Illuminate\Support\Str::limit(strip_tags($project->description ?? 'Production-ready software project built by ' . $developer->name), 100) }}
-                                    </p>
-
-                                    <div class="dm-project-card-footer">
-                                        <div class="dm-project-price-wrap">
-                                            <span class="dm-price-label">Price</span>
-                                            <span class="dm-price-amount" data-currency="{{ $project->currency }}"
-                                                data-amount="{{ $project->price }}">
-                                                {{ $project->currency }} {{ number_format($project->price, 2) }}
-                                            </span>
-                                        </div>
-
-                                        <div class="d-flex align-items-center gap-2">
-                                            <a href="{{ route('project.show', $project->slug) }}" class="dm-btn-view-details">
-                                                <span>View</span>
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2.3">
-                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                                </svg>
-                                            </a>
-
-                                            @if($canContact)
-                                                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3"
-                                                    data-bs-toggle="modal" data-bs-target="#dmContactProjectModal{{ $project->id }}"
-                                                    title="Message regarding this project">
-                                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-                                                        stroke="currentColor" stroke-width="2.3">
-                                                        <line x1="22" y1="2" x2="11" y2="13"></line>
-                                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                                                    </svg>
-                                                </button>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
+                        <div class="dm-marketplace-grid-item">
+                            <x-project-card :project="$project" />
                         </div>
-
                     @empty
-                        <div class="col-12">
+                        <div style="grid-column: 1 / -1;">
                             <div class="dm-dev-empty-state">
                                 <div class="dm-dev-empty-icon-wrap" aria-hidden="true">
                                     <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"

@@ -2526,7 +2526,6 @@ main:has(.dm-hero) {
    ========================================================================== */
 .dm-project-grid {
     position: relative;
-    min-height: 520px;
 }
 
 .dm-project-col {

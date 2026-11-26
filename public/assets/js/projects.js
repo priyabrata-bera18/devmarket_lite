@@ -8,6 +8,7 @@
 
     let currentSearch = '';
     let currentCategory = 'all';
+    let currentTechnology = 'all';
     let currentSort = 'newest';
 
     function initProjectsPage() {
@@ -113,6 +114,7 @@
         const searchInput = document.getElementById('dmProjectsSearchInput');
         const clearBtn = document.getElementById('dmProjectsSearchClear');
         const catSelect = document.getElementById('dmProjectsCategorySelect');
+        const techSelect = document.getElementById('dmProjectsTechnologySelect');
         const emptyStateClearBtn = document.getElementById('dmEmptyStateClearSearch');
 
         if (searchInput) {
@@ -137,7 +139,15 @@
 
         if (catSelect) {
             catSelect.addEventListener('change', (e) => {
-                currentCategory = e.target.value;
+                currentCategory = e.target.value.toLowerCase();
+                applyFilterAndRender();
+            });
+        }
+
+        if (techSelect) {
+            currentTechnology = techSelect.value.toLowerCase();
+            techSelect.addEventListener('change', (e) => {
+                currentTechnology = e.target.value.toLowerCase();
                 applyFilterAndRender();
             });
         }
@@ -147,8 +157,10 @@
                 if (searchInput) searchInput.value = '';
                 if (clearBtn) clearBtn.style.display = 'none';
                 if (catSelect) catSelect.value = 'all';
+                if (techSelect) techSelect.value = 'all';
                 currentSearch = '';
                 currentCategory = 'all';
+                currentTechnology = 'all';
                 applyFilterAndRender();
             });
         }
@@ -203,11 +215,13 @@
             const title = (card.getAttribute('data-project-title') || '').toLowerCase();
             const desc = (card.getAttribute('data-project-desc') || '').toLowerCase();
             const cat = (card.getAttribute('data-project-category') || '').toLowerCase();
+            const techs = (card.getAttribute('data-project-technologies') || '').toLowerCase();
 
-            const matchesText = !currentSearch || title.includes(currentSearch) || desc.includes(currentSearch);
+            const matchesText = !currentSearch || title.includes(currentSearch) || desc.includes(currentSearch) || techs.includes(currentSearch);
             const matchesCat = currentCategory === 'all' || cat === currentCategory;
+            const matchesTech = currentTechnology === 'all' || techs.includes(currentTechnology);
 
-            if (matchesText && matchesCat) {
+            if (matchesText && matchesCat && matchesTech) {
                 card.style.display = '';
                 card.style.opacity = '1';
                 matchCount++;

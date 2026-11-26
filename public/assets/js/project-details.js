@@ -1,189 +1,133 @@
 /**
- * DevMarket Lite - Project Details Interactive Script
+ * DevMarket Lite — Product Details Gallery & Lightbox Script
  * File: public/assets/js/project-details.js
  */
-
 (function () {
     'use strict';
 
     function initProjectDetails() {
-        const page = document.querySelector('.dm-project-details-page');
-        if (!page) return;
+        const galleryRoot = document.getElementById('dmPdpGallery');
+        if (!galleryRoot) return;
 
-        initGSAPAnimations();
-        initPurchaseAnchorScroll();
-        initInteractiveButtons();
-    }
+        const mainImg = document.getElementById('mainProjectPreviewImage');
+        const counterEl = document.getElementById('dmPdpCounter');
+        const thumbButtons = Array.from(galleryRoot.querySelectorAll('.dm-pdp-thumb-btn'));
+        const prevBtn = document.getElementById('dmPdpPrevBtn');
+        const nextBtn = document.getElementById('dmPdpNextBtn');
 
-    /**
-     * GSAP Animations (Respects prefers-reduced-motion)
-     */
-    function initGSAPAnimations() {
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReduced || typeof gsap === 'undefined') return;
+        const lightbox = document.getElementById('dmPdpLightbox');
+        const lightboxImg = document.getElementById('dmPdpLightboxImg');
+        const lightboxCounter = document.getElementById('dmPdpLightboxCounter');
+        const lightboxTrigger = document.getElementById('dmPdpLightboxTrigger');
+        const lightboxClose = document.getElementById('dmPdpLightboxClose');
+        const lightboxBackdrop = document.getElementById('dmPdpLightboxBackdrop');
+        const lightboxPrev = document.getElementById('dmPdpLightboxPrev');
+        const lightboxNext = document.getElementById('dmPdpLightboxNext');
 
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        const items = thumbButtons.length > 0
+            ? thumbButtons.map((btn) => ({
+                src: btn.getAttribute('data-gallery-src'),
+                alt: btn.getAttribute('data-gallery-alt') || 'Project Preview',
+            }))
+            : (mainImg ? [{ src: mainImg.src, alt: mainImg.alt }] : []);
 
-        // 1. Breadcrumb reveal
-        if (document.querySelector('.dm-project-details-breadcrumb-wrap')) {
-            tl.from('.dm-project-details-breadcrumb-wrap', {
-                opacity: 0,
-                y: -10,
-                duration: 0.4
+        let currentIndex = Math.max(0, thumbButtons.findIndex((b) => b.classList.contains('is-active')));
+
+        function updateActiveImage(index) {
+            if (!items.length || !mainImg) return;
+            currentIndex = (index + items.length) % items.length;
+            const active = items[currentIndex];
+
+            mainImg.style.opacity = '0.35';
+            setTimeout(() => {
+                mainImg.src = active.src;
+                mainImg.alt = active.alt;
+                mainImg.style.opacity = '1';
+            }, 110);
+
+            if (counterEl) {
+                counterEl.textContent = (currentIndex + 1) + ' / ' + items.length;
+            }
+
+            thumbButtons.forEach((btn, idx) => {
+                const isSelected = idx === currentIndex;
+                btn.classList.toggle('is-active', isSelected);
+                btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
             });
-        }
 
-        // 2. Hero Preview window reveal
-        if (document.querySelector('.dm-project-preview-window')) {
-            tl.from('.dm-project-preview-window', {
-                opacity: 0,
-                scale: 0.96,
-                y: 20,
-                duration: 0.65
-            }, '-=0.2');
-        }
-
-        // 3. Hero content fade-up
-        if (document.querySelector('.dm-project-details-hero-content')) {
-            tl.from('.dm-project-details-eyebrow-wrap', { opacity: 0, y: 15, duration: 0.4 }, '-=0.45')
-              .from('.dm-project-details-title', { opacity: 0, y: 20, duration: 0.5 }, '-=0.3')
-              .from('.dm-project-details-short-desc', { opacity: 0, y: 15, duration: 0.4 }, '-=0.3')
-              .from('.dm-project-details-hero-price-wrap', { opacity: 0, scale: 0.95, duration: 0.4 }, '-=0.25')
-              .from('.dm-project-details-hero-actions', { opacity: 0, y: 15, duration: 0.4 }, '-=0.2')
-              .from('.dm-project-details-hero-trust', { opacity: 0, y: 10, duration: 0.35 }, '-=0.2');
-        }
-
-        // 4. Stagger reveal on main content sections & Purchase Card via ScrollTrigger if available
-        if (typeof ScrollTrigger !== 'undefined') {
-            gsap.registerPlugin(ScrollTrigger);
-
-            // Information pills stagger
-            const infoPills = document.querySelectorAll('.dm-project-info-pill');
-            if (infoPills.length > 0) {
-                gsap.from(infoPills, {
-                    scrollTrigger: {
-                        trigger: '.dm-project-info-grid',
-                        start: 'top 88%'
-                    },
-                    opacity: 0,
-                    y: 20,
-                    stagger: 0.08,
-                    duration: 0.5,
-                    ease: 'power2.out'
-                });
-            }
-
-            // Purchase Card entrance
-            const purchaseCard = document.querySelector('.dm-project-purchase-card');
-            if (purchaseCard) {
-                gsap.from(purchaseCard, {
-                    scrollTrigger: {
-                        trigger: purchaseCard,
-                        start: 'top 90%'
-                    },
-                    opacity: 0,
-                    y: 25,
-                    duration: 0.6,
-                    ease: 'power3.out'
-                });
-            }
-
-            // Description, Details, Developer cards entrance
-            const contentCards = document.querySelectorAll('.dm-project-details-card, .dm-project-developer-card');
-            if (contentCards.length > 0) {
-                contentCards.forEach((card) => {
-                    gsap.from(card, {
-                        scrollTrigger: {
-                            trigger: card,
-                            start: 'top 88%'
-                        },
-                        opacity: 0,
-                        y: 25,
-                        duration: 0.55,
-                        ease: 'power3.out'
-                    });
-                });
-            }
-
-            // Bottom CTA Card entrance
-            const ctaCard = document.querySelector('.dm-project-cta-card');
-            if (ctaCard) {
-                gsap.from(ctaCard, {
-                    scrollTrigger: {
-                        trigger: ctaCard,
-                        start: 'top 85%'
-                    },
-                    opacity: 0,
-                    scale: 0.97,
-                    y: 30,
-                    duration: 0.7,
-                    ease: 'power3.out'
-                });
-            }
-        }
-    }
-
-    /**
-     * Smooth scroll to Purchase Card when clicking Hero "Buy This Project" CTA
-     */
-    function initPurchaseAnchorScroll() {
-        const heroBuyBtn = document.getElementById('dmHeroBuyBtn');
-        const purchaseCard = document.getElementById('dmProjectPurchaseCard');
-
-        if (heroBuyBtn && purchaseCard) {
-            heroBuyBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-                purchaseCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-                // Subtle attention animation on the purchase card
-                purchaseCard.classList.add('dm-purchase-pulse');
-                setTimeout(() => {
-                    purchaseCard.classList.remove('dm-purchase-pulse');
-                }, 1200);
-            });
-        }
-    }
-
-    /**
-     * Interactive button listeners (Wishlist, Buy Now) with user-friendly notices
-     */
-    function initInteractiveButtons() {
-        const wishlistBtn = document.getElementById('dmWishlistBtn');
-        if (wishlistBtn) {
-            wishlistBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-                const icon = wishlistBtn.querySelector('svg');
-                if (icon) {
-                    icon.style.transform = 'scale(1.25)';
-                    setTimeout(() => { icon.style.transform = 'scale(1)'; }, 250);
+            if (lightbox && !lightbox.hidden && lightboxImg) {
+                lightboxImg.src = active.src;
+                lightboxImg.alt = active.alt;
+                if (lightboxCounter) {
+                    lightboxCounter.textContent = (currentIndex + 1) + ' / ' + items.length;
                 }
+            }
+        }
 
-                if (typeof window.showToast === 'function') {
-                    window.showToast({
-                        title: 'Wishlist',
-                        message: 'Wishlist functionality is coming soon!',
-                        type: 'info'
-                    });
-                }
+        thumbButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => updateActiveImage(idx));
+        });
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                updateActiveImage(currentIndex - 1);
             });
         }
 
-        const buyNowBtn = document.getElementById('dmBuyNowBtn');
-        if (buyNowBtn) {
-            buyNowBtn.addEventListener('click', function (e) {
-                // If there's no actual form action yet, provide friendly feedback
-                if (buyNowBtn.getAttribute('data-action') === 'placeholder') {
-                    e.preventDefault();
-                    if (typeof window.showToast === 'function') {
-                        window.showToast({
-                            title: 'Checkout',
-                            message: 'Checkout gateway integration is in progress.',
-                            type: 'info'
-                        });
-                    }
-                }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                updateActiveImage(currentIndex + 1);
             });
         }
+
+        function openLightbox() {
+            if (!lightbox || !lightboxImg || !items.length) return;
+            const active = items[currentIndex];
+            lightboxImg.src = active.src;
+            lightboxImg.alt = active.alt;
+            if (lightboxCounter) {
+                lightboxCounter.textContent = items.length > 1 ? ((currentIndex + 1) + ' / ' + items.length) : '';
+            }
+            lightbox.hidden = false;
+            document.body.style.overflow = 'hidden';
+            if (lightboxClose) lightboxClose.focus();
+        }
+
+        function closeLightbox() {
+            if (!lightbox) return;
+            lightbox.hidden = true;
+            document.body.style.overflow = '';
+            if (lightboxTrigger) lightboxTrigger.focus();
+        }
+
+        if (lightboxTrigger) {
+            lightboxTrigger.addEventListener('click', openLightbox);
+        }
+        if (lightboxClose) {
+            lightboxClose.addEventListener('click', closeLightbox);
+        }
+        if (lightboxBackdrop) {
+            lightboxBackdrop.addEventListener('click', closeLightbox);
+        }
+        if (lightboxPrev) {
+            lightboxPrev.addEventListener('click', () => updateActiveImage(currentIndex - 1));
+        }
+        if (lightboxNext) {
+            lightboxNext.addEventListener('click', () => updateActiveImage(currentIndex + 1));
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox || lightbox.hidden) return;
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowLeft' && items.length > 1) {
+                updateActiveImage(currentIndex - 1);
+            } else if (e.key === 'ArrowRight' && items.length > 1) {
+                updateActiveImage(currentIndex + 1);
+            }
+        });
     }
 
     if (document.readyState === 'loading') {

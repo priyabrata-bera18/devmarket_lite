@@ -30,6 +30,11 @@ class Registration extends Authenticatable
         'password',
     ];
 
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'status' => 'boolean',
+    ];
+
     /**
      * All projects submitted by this user (if role is developer).
      */
@@ -44,5 +49,26 @@ class Registration extends Authenticatable
     public function approvedProjects()
     {
         return $this->hasMany(Project::class, 'developer_id')->where('status', 'approved');
+    }
+
+    /**
+     * Orders placed by this user as a buyer.
+     */
+    public function orders()
+    {
+        return $this->hasMany(Order::class, 'buyer_id');
+    }
+
+    /**
+     * Download audit logs for this buyer.
+     */
+    public function projectDownloads()
+    {
+        return $this->hasMany(ProjectDownload::class, 'buyer_id');
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(ProjectReview::class, 'buyer_id');
     }
 }

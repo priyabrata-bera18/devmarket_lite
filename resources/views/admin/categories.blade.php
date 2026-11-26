@@ -194,6 +194,13 @@
                     <option value="inactive">Inactive</option>
                 </select>
 
+                {{-- Hierarchy Type Filter --}}
+                <select id="dmCategoryTypeFilter" class="dm-category-filter-select" aria-label="Filter by taxonomy level">
+                    <option value="all">All Levels</option>
+                    <option value="main">Main Categories Only</option>
+                    <option value="subcategory">Subcategories Only</option>
+                </select>
+
                 {{-- Sort Filter --}}
                 <select id="dmCategorySortSelect" class="dm-category-filter-select" aria-label="Sort categories">
                     <option value="default">Default Sort</option>
@@ -218,7 +225,8 @@
                 <thead>
                     <tr>
                         <th scope="col" style="min-width: 260px;">Category</th>
-                        <th scope="col" style="min-width: 280px;">Description</th>
+                        <th scope="col" style="min-width: 140px;">Hierarchy Type</th>
+                        <th scope="col" style="min-width: 240px;">Description</th>
                         <th scope="col" style="min-width: 140px;">Status</th>
                         <th scope="col" style="min-width: 140px;">Created</th>
                         <th scope="col" class="text-end" style="width: 80px;">Actions</th>
@@ -246,6 +254,7 @@
                         data-slug="{{ $category->slug }}"
                         data-desc="{{ $category->description ?? '' }}"
                         data-status="{{ $status }}"
+                        data-type="{{ $category->parent_id ? 'subcategory' : 'main' }}"
                         data-timestamp="{{ $createdTimestamp }}">
                         {{-- 1. Category Column: Image, Name, Slug --}}
                         <td data-col="category">
@@ -268,6 +277,19 @@
                                     <span class="dm-category-slug">{{ $category->slug }}</span>
                                 </div>
                             </div>
+                        </td>
+
+                        {{-- 1.5 Hierarchy Column --}}
+                        <td data-col="type">
+                            @if($category->parent_id && $category->parent)
+                                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1 rounded-pill" title="Child of {{ $category->parent->name }}">
+                                    <i class="fa-solid fa-turn-up fa-rotate-90 me-1"></i> Sub of {{ $category->parent->name }}
+                                </span>
+                            @else
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 rounded-pill">
+                                    <i class="fa-solid fa-crown me-1"></i> Main Domain
+                                </span>
+                            @endif
                         </td>
 
                         {{-- 2. Description Column --}}
@@ -611,6 +633,40 @@
                         <span>Please correct the errors indicated below.</span>
                     </div>
                     @endif
+
+                    {{-- Row 0: Hierarchy / Parent Category --}}
+                    <div class="dm-category-form-group">
+                        <label for="dmCategoryParentSelect" class="dm-category-form-label">
+                            <span>Parent Category (Domain)</span>
+                            <span class="dm-optional-tag">(Leave empty for Main Domain)</span>
+                        </label>
+                        <div class="dm-category-input-wrap">
+                            <i class="fa-solid fa-diagram-project dm-category-input-icon" aria-hidden="true"></i>
+                            <select 
+                                name="parent_id" 
+                                id="dmCategoryParentSelect" 
+                                class="dm-category-form-input {{ $errors->has('parent_id') ? 'is-invalid' : '' }}"
+                            >
+                                <option value="">-- None (Top-Level Main Category) --</option>
+                                @if(isset($mainCategories))
+                                    @foreach($mainCategories as $mainCat)
+                                        <option value="{{ $mainCat->id }}" {{ old('parent_id') == $mainCat->id ? 'selected' : '' }}>
+                                            Subcategory under: {{ $mainCat->name }}
+                                        </option>
+                                    @endforeach
+                                @endif
+                            </select>
+                        </div>
+                        <span class="dm-category-form-hint">
+                            Select a parent to establish a subcategory hierarchy. Keep empty to create a primary domain category.
+                        </span>
+                        @error('parent_id')
+                        <div class="dm-category-form-error" role="alert">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span>{{ $message }}</span>
+                        </div>
+                        @enderror
+                    </div>
 
                     {{-- Row 1: Category Name --}}
                     <div class="dm-category-form-group">

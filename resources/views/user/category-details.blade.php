@@ -138,8 +138,8 @@
 
                     <!-- Category Metadata Strip -->
                     @php
-                        $projectsCollection = $category->projects ?? ($projects ?? collect());
-                        $projectCount = is_countable($projectsCollection) ? count($projectsCollection) : null;
+                        $projectsCollection = $projects ?? ($category->projects ?? collect());
+                        $projectCount = method_exists($projectsCollection, 'total') ? $projectsCollection->total() : (is_countable($projectsCollection) ? count($projectsCollection) : null);
                     @endphp
                     <div class="dm-category-hero-stats dm-category-details-meta">
                         <div class="dm-cat-stat-chip">
@@ -384,154 +384,18 @@
             <!-- ======================================================================
                  PROJECT GRID (3 Columns Desktop, 2 Tablet, 1 Mobile)
                  ====================================================================== -->
-            <div class="row g-4 dm-category-project-grid" id="dmProjectGridRow">
-
+            <div class="dm-marketplace-grid dm-category-project-grid" id="dmProjectGridRow">
                 @forelse($projectsCollection as $project)
-                <div class="col-xl-4 col-md-6 col-12 dm-category-project-card-col"
-                     data-project-title="{{ strtolower($project->title ?? $project->name ?? '') }}"
+                <div class="dm-marketplace-grid-item dm-category-project-card-col"
+                     data-project-title="{{ strtolower($project->title ?? '') }}"
                      data-project-desc="{{ strtolower($project->description ?? '') }}"
                      data-project-price="{{ floatval($project->price ?? 0) }}"
                      data-project-date="{{ isset($project->created_at) ? $project->created_at->timestamp : 0 }}">
-
-                    <div class="dm-category-project-card">
-                        
-                        <!-- Project Card Thumbnail / Visual Area -->
-                        <div class="dm-category-project-image">
-                            @if(!empty($project->thumbnail))
-                                @php
-                                    $thumbPath = $project->thumbnail;
-                                    $thumbUrl = str_starts_with($thumbPath, 'http') ? $thumbPath : (file_exists(public_path('uploads/projects/' . $thumbPath)) ? asset('uploads/projects/' . $thumbPath) : asset($thumbPath));
-                                @endphp
-                                <img src="{{ $thumbUrl }}" alt="{{ $project->title ?? 'Project' }}" class="dm-project-thumbnail-img" loading="lazy">
-                            @else
-                                <!-- Premium Fallback Developer Workspace Graphic -->
-                                <div class="dm-project-placeholder-visual">
-                                    <div class="dm-project-placeholder-mesh" aria-hidden="true"></div>
-                                    <div class="dm-project-placeholder-content">
-                                        <div class="dm-project-placeholder-symbol">&lt;/&gt;</div>
-                                        <span class="dm-project-placeholder-cat">{{ $category->name ?? 'DevMarket Project' }}</span>
-                                    </div>
-                                </div>
-                            @endif
-
-                            <!-- Dynamic Badges (Only displayed when real data exists) -->
-                            <div class="dm-project-badges-wrap">
-                                @if(!empty($project->is_featured) || (isset($project->featured) && $project->featured))
-                                    <span class="dm-project-badge badge-featured">Featured</span>
-                                @endif
-                                @if(!empty($project->is_verified) || (isset($project->verified) && $project->verified))
-                                    <span class="dm-project-badge badge-verified">Verified</span>
-                                @endif
-                                @if(!empty($project->is_new) || (isset($project->created_at) && $project->created_at->diffInDays() < 14))
-                                    <span class="dm-project-badge badge-new">New</span>
-                                @endif
-                            </div>
-
-                            @if(!empty($project->demo_url))
-                            <a href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer" class="dm-project-live-demo-btn" title="View Live Demo">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                    <polyline points="15 3 21 3 21 9"></polyline>
-                                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                                </svg>
-                                <span>Demo</span>
-                            </a>
-                            @endif
-                        </div>
-
-                        <!-- Project Card Content -->
-                        <div class="dm-category-project-content">
-                            
-                            <!-- Project Title -->
-                            <h3 class="dm-category-project-title">
-                                {{ $project->title ?? $project->name ?? 'Untitled Project' }}
-                            </h3>
-
-                            <!-- Short Project Description -->
-                            @if(!empty($project->description))
-                            <p class="dm-category-project-desc">
-                                {{ Str::limit($project->description, 110) }}
-                            </p>
-                            @else
-                            <p class="dm-category-project-desc">
-                                Clean, scalable source code built with modern development standards.
-                            </p>
-                            @endif
-
-                            <!-- Technology Badges (Only rendered dynamically if available) -->
-                            @if(!empty($project->technologies))
-                            <div class="dm-category-project-tech">
-                                @if(is_iterable($project->technologies))
-                                    @foreach($project->technologies as $tech)
-                                        <span class="dm-project-tech-pill">{{ is_object($tech) ? ($tech->name ?? '') : $tech }}</span>
-                                    @endforeach
-                                @elseif(is_string($project->technologies))
-                                    @foreach(explode(',', $project->technologies) as $tech)
-                                        @if(trim($tech))
-                                            <span class="dm-project-tech-pill">{{ trim($tech) }}</span>
-                                        @endif
-                                    @endforeach
-                                @endif
-                            </div>
-                            @endif
-
-                            <!-- Rating & Sales Row (Gracefully hidden if unavailable) -->
-                            @if(!empty($project->rating) || !empty($project->sales_count))
-                            <div class="dm-category-project-meta">
-                                @if(!empty($project->rating))
-                                <div class="dm-project-rating">
-                                    <span class="dm-rating-star">★</span>
-                                    <strong>{{ number_format((float)$project->rating, 1) }}</strong>
-                                </div>
-                                @endif
-
-                                @if(!empty($project->rating) && !empty($project->sales_count))
-                                <span class="dm-meta-bullet" aria-hidden="true">•</span>
-                                @endif
-
-                                @if(!empty($project->sales_count))
-                                <div class="dm-project-sales">
-                                    <span>{{ $project->sales_count }} Sales</span>
-                                </div>
-                                @endif
-                            </div>
-                            @endif
-
-                            <!-- Card Footer: Price & CTA Action -->
-                            <div class="dm-category-project-footer">
-                                <div class="dm-category-project-price">
-                                    @if(isset($project->price))
-                                        <span class="dm-price-label">Price</span>
-                                        <span class="dm-price-value">₹{{ number_format((float)$project->price, 0) }}</span>
-                                    @else
-                                        <span class="dm-price-value">View Pricing</span>
-                                    @endif
-                                </div>
-
-                                @php
-                                    $projectRoute = '#';
-                                    if (\Illuminate\Support\Facades\Route::has('projects.show')) {
-                                        $projectRoute = route('projects.show', $project->slug ?? $project->id);
-                                    } elseif (\Illuminate\Support\Facades\Route::has('project.show')) {
-                                        $projectRoute = route('project.show', $project->slug ?? $project->id);
-                                    }
-                                @endphp
-                                <a href="{{ $projectRoute }}" class="dm-category-project-cta" title="View Project Details">
-                                    <span>View Project</span>
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                                        <polyline points="12 5 19 12 12 19"></polyline>
-                                    </svg>
-                                </a>
-                            </div>
-
-                        </div>
-                    </div>
-
+                    <x-project-card :project="$project" />
                 </div>
                 @empty
                 <!-- Empty State: Category Has Zero Projects -->
-                <div class="col-12">
+                <div style="grid-column: 1 / -1;">
                     <div class="dm-category-empty-state">
                         <div class="dm-empty-state-icon-wrap" aria-hidden="true">
                             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

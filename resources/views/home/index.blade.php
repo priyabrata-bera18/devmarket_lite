@@ -471,100 +471,6 @@
 
 </section>
 
-<!-- ==========================================================================
-     DevMarket Lite - Featured Projects Section
-     Architecture: High-Conversion Product Marketplace Showcase
-     ========================================================================== -->
-@php
-    // Structured data ready for dynamic database/model replacement (@foreach($featuredProjects as $project))
-    $featuredProjects = [
-        [
-            'id' => 1,
-            'title' => 'AI SaaS Starter',
-            'badge' => 'Featured',
-            'badge_type' => 'featured',
-            'technologies' => ['Laravel', 'PHP', 'MySQL'],
-            'description' => 'Production-ready SaaS starter for building AI-powered web applications.',
-            'base_price' => 2499,
-            'base_old_price' => 4999,
-            'base_currency' => 'INR',
-            'price' => '2,499',
-            'old_price' => '4,999',
-            'rating' => '4.9',
-            'sales' => 24,
-            'spots_left' => 5,
-            'progress_percent' => 20,
-            'preview_theme' => 'ai-saas',
-            'app_name' => 'NeuralCore AI for Web',
-            'image' => 'ai-saas.jpg',
-            'mockup' => [
-                'type' => 'ai_saas',
-                'url' => 'saas.devmarket.live/dashboard',
-                'stat_1_label' => 'AI Tokens',
-                'stat_1_val' => '1.42M',
-                'stat_2_label' => 'Monthly ARR',
-                'stat_2_val' => '₹48,200',
-            ]
-        ],
-        [
-            'id' => 2,
-            'title' => 'Modern E-Commerce',
-            'badge' => 'Verified',
-            'badge_type' => 'verified',
-            'technologies' => ['Laravel', 'Bootstrap', 'MySQL'],
-            'description' => 'Complete e-commerce foundation with products, cart and order management.',
-            'base_price' => 3499,
-            'base_old_price' => 6999,
-            'base_currency' => 'INR',
-            'price' => '3,499',
-            'old_price' => '6,999',
-            'rating' => '4.8',
-            'sales' => 18,
-            'spots_left' => 3,
-            'progress_percent' => 45,
-            'preview_theme' => 'ecommerce',
-            'app_name' => 'LuxeStore Core Shop',
-            'image' => 'ecommerce.jpg',
-            'mockup' => [
-                'type' => 'ecommerce',
-                'url' => 'store.devmarket.live/admin',
-                'stat_1_label' => 'Total Orders',
-                'stat_1_val' => '842',
-                'stat_2_label' => 'Revenue',
-                'stat_2_val' => '₹1,24,500',
-            ]
-        ],
-        [
-            'id' => 3,
-            'title' => 'Developer Portfolio Pro',
-            'badge' => 'Featured',
-            'badge_type' => 'featured',
-            'technologies' => ['React', 'Node.js', 'MongoDB'],
-            'description' => 'Modern developer portfolio platform with projects, blogs and admin management.',
-            'base_price' => 1999,
-            'base_old_price' => 3999,
-            'base_currency' => 'INR',
-            'price' => '1,999',
-            'old_price' => '3,999',
-            'rating' => '4.9',
-            'sales' => 31,
-            'spots_left' => 7,
-            'progress_percent' => 30,
-            'preview_theme' => 'portfolio',
-            'app_name' => 'DevFolio Studio App',
-            'image' => 'portfolio.jpg',
-            'mockup' => [
-                'type' => 'portfolio',
-                'url' => 'portfolio.devmarket.live/me',
-                'stat_1_label' => 'Page Views',
-                'stat_1_val' => '48.6K',
-                'stat_2_label' => 'Inquiries',
-                'stat_2_val' => '94',
-            ]
-        ]
-    ];
-@endphp
-
 <section class="dm-featured-projects" id="featured-projects" aria-labelledby="featured-projects-heading">
     <!-- Ambient Section Lighting & Soft Glows -->
     <div class="dm-featured-glow-orb dm-featured-glow-left" aria-hidden="true"></div>
@@ -598,180 +504,40 @@
             </p>
         </div>
 
-        <!-- Filter / Category Bar (Matching Reference Image 1 Minimalist Pill System) -->
+        <!-- Filter / Category Bar (Dynamic Active Technologies) -->
         <div class="dm-project-filter-wrap" role="toolbar" aria-label="Project Technology Filters">
             <div class="dm-project-filter" role="tablist">
                 <button type="button" class="dm-project-filter-btn active" data-filter="all" role="tab" aria-selected="true">
-                    All <span class="dm-filter-count">3</span>
+                    All <span class="dm-filter-count">{{ isset($featuredProjects) ? $featuredProjects->count() : 0 }}</span>
                 </button>
-                <button type="button" class="dm-project-filter-btn" data-filter="Laravel" role="tab" aria-selected="false">
-                    Laravel
-                </button>
-                <button type="button" class="dm-project-filter-btn" data-filter="PHP" role="tab" aria-selected="false">
-                    PHP
-                </button>
-                <button type="button" class="dm-project-filter-btn" data-filter="React" role="tab" aria-selected="false">
-                    React
-                </button>
-                <button type="button" class="dm-project-filter-btn" data-filter="Node.js" role="tab" aria-selected="false">
-                    Node.js
-                </button>
-                <button type="button" class="dm-project-filter-btn" data-filter="Python" role="tab" aria-selected="false">
-                    Python
-                </button>
+                @if(isset($activeTechnologies))
+                    @foreach($activeTechnologies->take(6) as $tech)
+                        <button type="button" class="dm-project-filter-btn" data-filter="{{ $tech->name }}" role="tab" aria-selected="false">
+                            {{ $tech->name }}
+                        </button>
+                    @endforeach
+                @endif
             </div>
         </div>
 
         <!-- Projects Responsive Grid -->
-        <div class="row dm-project-grid g-4" id="dmProjectGrid">
-            @foreach($featuredProjects as $project)
-                <div class="col-12 col-md-6 col-lg-4 dm-project-col" data-tech="{{ implode(',', $project['technologies']) }}">
-                    <article class="dm-project-card" data-project-id="{{ $project['id'] }}">
-                        <a href="{{ route('home.index') }}#project-{{ $project['id'] }}" class="dm-card-anchor" aria-label="View {{ $project['title'] }} Project Details"></a>
-
-                        <!-- Top Dynamic Island / Apple Notch Tab (Matching Reference Image 1) -->
-                        <div class="dm-card-notch-wrap">
-                            <div class="dm-card-notch">
-                                <span class="dm-notch-app-icon dm-icon-{{ $project['preview_theme'] }}">
-                                    <span class="dm-squircle-gloss" aria-hidden="true"></span>
-                                    @if($project['preview_theme'] === 'ai-saas')
-                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                                        </svg>
-                                    @elseif($project['preview_theme'] === 'ecommerce')
-                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
-                                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                                            <line x1="3" y1="6" x2="21" y2="6"></line>
-                                            <path d="M16 10a4 4 0 0 1-8 0"></path>
-                                        </svg>
-                                    @else
-                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
-                                            <polyline points="16 18 22 12 16 6"></polyline>
-                                            <polyline points="8 6 2 12 8 18"></polyline>
-                                        </svg>
-                                    @endif
-                                </span>
-                                <span class="dm-notch-title">{{ $project['app_name'] }}</span>
-                                <span class="dm-notch-badge dm-notch-badge-{{ $project['badge_type'] }}">
-                                    @if($project['badge_type'] === 'verified')
-                                        ✓ Verified
-                                    @else
-                                        ★ Featured
-                                    @endif
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Card Inner Body -->
-                        <div class="dm-card-body">
-                            <!-- Project Live Preview Visual Showcase (40-45% Visual Attention) -->
-                            @if(isset($project['image']))
-                                <div class="dm-project-thumbnail-wrap">
-                                    <div class="dm-project-thumbnail">
-                                        <img src="{{ asset('assets/images/projects/' . $project['image']) }}" 
-                                             alt="{{ $project['title'] }} Preview" 
-                                             class="dm-project-thumb-img" 
-                                             loading="lazy">
-                                        <div class="dm-thumb-overlay">
-                                            <span class="dm-thumb-tag">
-                                                <span class="dm-thumb-pulse" aria-hidden="true"></span>Live Preview
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-
-                            <!-- Technology Badges -->
-                            <div class="dm-tech-stack-row" aria-label="Built with technologies">
-                                @foreach($project['technologies'] as $tech)
-                                    @php
-                                        $techSlug = strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $tech));
-                                    @endphp
-                                    <span class="dm-tech-tag dm-tech-{{ $techSlug }}">
-                                        <span class="dm-tech-tag-dot" aria-hidden="true"></span>
-                                        {{ $tech }}
-                                    </span>
-                                @endforeach
-                            </div>
-
-                            <!-- Price Display with Dynamic Discount Badge & Multi-Currency Support -->
-                            @php
-                                $basePrice = (float) ($project['base_price'] ?? str_replace(',', '', $project['price'] ?? '0'));
-                                $baseOldPrice = (float) ($project['base_old_price'] ?? str_replace(',', '', $project['old_price'] ?? '0'));
-                                $baseCurrency = $project['base_currency'] ?? 'INR';
-                                $discountPercent = ($baseOldPrice > $basePrice && $baseOldPrice > 0)
-                                    ? round((($baseOldPrice - $basePrice) / $baseOldPrice) * 100)
-                                    : 0;
-                            @endphp
-                            <div class="dm-price-row" 
-                                 data-price-container="true" 
-                                 data-base-price="{{ $basePrice }}" 
-                                 data-base-old-price="{{ $baseOldPrice }}" 
-                                 data-base-currency="{{ $baseCurrency }}">
-                                <span class="dm-main-price" data-project-price="main">&#8377;{{ $project['price'] }}</span>
-                                @if($discountPercent > 0)
-                                    <span class="dm-old-price" data-project-price="old">&#8377;{{ $project['old_price'] }}</span>
-                                    <span class="dm-discount-badge" data-project-price="discount">{{ $discountPercent }}% OFF</span>
-                                @endif
-                            </div>
-
-                            <!-- Project Title & Description -->
-                            <div class="dm-project-info">
-                                <h3 class="dm-project-title">{{ $project['title'] }}</h3>
-                                <p class="dm-project-description">{{ $project['description'] }}</p>
-                            </div>
-
-                            <!-- Rating + Sales Metadata Row -->
-                            <div class="dm-card-meta-row" aria-label="Project ratings and sales">
-                                <div class="dm-card-rating">
-                                    <span class="dm-rating-stars" aria-hidden="true">★★★★★</span>
-                                    <span class="dm-rating-val">{{ $project['rating'] ?? '4.9' }}</span>
-                                </div>
-                                <span class="dm-meta-bullet" aria-hidden="true">•</span>
-                                <div class="dm-card-sales">
-                                    <span>{{ $project['sales'] ?? '24' }} Sales</span>
-                                </div>
-                            </div>
-
-                            <!-- Value Feature Highlights (Compact 3 points) -->
-                            <ul class="dm-feature-checklist" aria-label="Project Features">
-                                <li class="dm-checklist-item">
-                                    <svg class="dm-check-circle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="9.5" stroke="#cbd5e1" stroke-width="1.6"/>
-                                        <path d="M8.5 12.5l2.5 2.5 5-5" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                    <span>One-time payment</span>
-                                </li>
-                                <li class="dm-checklist-item">
-                                    <svg class="dm-check-circle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="9.5" stroke="#cbd5e1" stroke-width="1.6"/>
-                                        <path d="M8.5 12.5l2.5 2.5 5-5" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                    <span>Lifetime updates included</span>
-                                </li>
-                                <li class="dm-checklist-item">
-                                    <svg class="dm-check-circle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="9.5" stroke="#cbd5e1" stroke-width="1.6"/>
-                                        <path d="M8.5 12.5l2.5 2.5 5-5" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                    <span>Full source code &amp; documentation</span>
-                                </li>
-                            </ul>
-
-                            <!-- Bottom Solid Black / Gradient Pill CTA Button -->
-                            <div class="dm-card-cta-wrap">
-                                <span class="dm-card-cta-btn">
-                                    <svg class="dm-cta-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
-                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                                    </svg>
-                                    <span class="dm-cta-text">View Project</span>
-                                    <span class="dm-cta-arrow" aria-hidden="true">→</span>
-                                </span>
-                            </div>
-                        </div>
-                    </article>
+        <div class="dm-marketplace-grid dm-project-grid" id="dmProjectGrid">
+            @if(isset($featuredProjects) && $featuredProjects->count() > 0)
+                @foreach($featuredProjects as $project)
+                    <div class="dm-marketplace-grid-item dm-project-col" data-tech="{{ $project->technologies->pluck('name')->implode(',') }}">
+                        <x-project-card :project="$project" variant="featured" />
+                    </div>
+                @endforeach
+            @else
+                <div style="grid-column: 1 / -1;">
+                    <div class="text-center py-5 px-4 bg-white rounded-4 border border-light shadow-sm">
+                        <div class="mb-3 fs-1 text-muted"><i class="bi bi-code-slash"></i></div>
+                        <h4 class="fw-bold text-dark">No Software Projects Published Yet</h4>
+                        <p class="text-secondary small mb-3">Our catalog is updating with verified codebases. Check back soon or explore our technology stack.</p>
+                        <a href="{{ route('projects.index') }}" class="btn btn-primary rounded-pill px-4 py-2">Browse All Projects</a>
+                    </div>
                 </div>
-            @endforeach
+            @endif
         </div>
 
         <!-- Filter Empty State (Hidden by Default) -->
@@ -890,16 +656,16 @@
                         <!-- Key Metric & Metadata Cards -->
                         <div class="dm-tech-info-meta">
                             <div class="dm-tech-meta-card">
-                                <span class="dm-tech-meta-label">Available Projects</span>
-                                <strong class="dm-tech-meta-val" id="dmTechInfoProjects">24+ Projects</strong>
+                                <span class="dm-tech-meta-label">Approved Projects</span>
+                                <strong class="dm-tech-meta-val" id="dmTechInfoProjects">{{ $totalApprovedProjects ?? 0 }} Projects</strong>
                             </div>
                             <div class="dm-tech-meta-card">
-                                <span class="dm-tech-meta-label">Developer Rating</span>
-                                <strong class="dm-tech-meta-val" id="dmTechInfoRating">4.9 / 5.0 ★</strong>
+                                <span class="dm-tech-meta-label">Active Developers</span>
+                                <strong class="dm-tech-meta-val" id="dmTechInfoRating">{{ $totalActiveDevelopers ?? 0 }} Verified</strong>
                             </div>
                             <div class="dm-tech-meta-card">
                                 <span class="dm-tech-meta-label">Primary Stack</span>
-                                <strong class="dm-tech-meta-val" id="dmTechInfoType">Backend Framework</strong>
+                                <strong class="dm-tech-meta-val" id="dmTechInfoType">PHP Framework</strong>
                             </div>
                         </div>
 

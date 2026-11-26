@@ -31,8 +31,9 @@
 
         initGSAPAnimations();
         initLivePreview();
-        initThumbnailUpload();
+        initGalleryUpload();
         initFormInteractions();
+        initDynamicChecklist();
     }
 
     /**
@@ -263,24 +264,24 @@
     }
 
     /**
-     * 3. Thumbnail Drag & Drop and Instant Live Preview
+     * 3. Multiple Project Gallery Upload (Up to 5 images, max 5MB, Drag & Drop, Primary Image Selector)
      */
-    function initThumbnailUpload() {
-        const dropzone = document.getElementById('projectThumbnailDropzone');
-        const fileInput = document.getElementById('projectThumbnailInput');
-        const previewImage = document.getElementById('previewImage');
-        const previewPlaceholder = document.getElementById('previewPlaceholder');
-
-        // File meta elements inside dropzone
-        const fileMetaWrap = document.getElementById('uploadFileMeta');
-        const fileNameEl = document.getElementById('uploadFileName');
-        const fileSizeEl = document.getElementById('uploadFileSize');
-        const removeBtn = document.getElementById('uploadRemoveBtn');
-        const formatAlert = document.getElementById('uploadFormatAlert');
+    function initGalleryUpload() {
+        const dropzone = document.getElementById('projectGalleryDropzone');
+        const fileInput = document.getElementById('projectGalleryInput');
+        const previewGrid = document.getElementById('galleryPreviewGrid');
+        const primaryInput = document.getElementById('primaryImageIndexInput');
+        const countBadge = document.getElementById('galleryCountBadge');
+        const formatAlert = document.getElementById('galleryFormatAlert');
+        const formatAlertText = document.getElementById('galleryFormatAlertText');
+        const livePreviewImage = document.getElementById('previewImage');
+        const livePreviewPlaceholder = document.getElementById('previewPlaceholder');
 
         if (!dropzone || !fileInput) return;
 
-        // Visual format validation
+        let selectedFiles = []; // Array of File objects
+        let primaryIndex = 0;
+
         function isImageValid(file) {
             if (!file) return false;
             const ext = file.name.split('.').pop().toLowerCase();
@@ -295,71 +296,198 @@
             return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
         }
 
-        function handleFile(file) {
-            if (!file) return;
+        function showError(msg) {
+            if (formatAlert && formatAlertText) {
+                formatAlertText.textContent = msg;
+                formatAlert.style.display = 'flex';
+            }
+        }
 
-            // Check format
-            if (!isImageValid(file)) {
-                if (formatAlert) {
-                    formatAlert.style.display = 'flex';
-                    formatAlert.querySelector('span').textContent = 'Please choose a valid image format: JPG, JPEG, PNG, or WEBP.';
+        function hideError() {
+            if (formatAlert) formatAlert.style.display = 'none';
+        }
+
+        function syncInputFiles() {
+            const dt = new DataTransfer();
+            selectedFiles.forEach(file => dt.items.add(file));
+            fileInput.files = dt.files;
+            if (primaryInput) {
+                primaryInput.value = primaryIndex;
+            }
+            if (countBadge) {
+                countBadge.textContent = `${selectedFiles.length}/5 Images`;
+                countBadge.classList.toggle('full', selectedFiles.length >= 5);
+            }
+
+            // Disable further selection when reaching max capacity (5 images)
+            if (selectedFiles.length >= 5) {
+                dropzone.classList.add('dm-dropzone-disabled');
+                fileInput.disabled = true;
+            } else {
+                dropzone.classList.remove('dm-dropzone-disabled');
+                fileInput.disabled = false;
+            }
+
+            if (window.updateChecklistState) {
+                window.updateChecklistState();
+            }
+        }
+
+        function renderPreviews() {
+            if (!previewGrid) return;
+            previewGrid.innerHTML = '';
+
+            if (selectedFiles.length === 0) {
+                previewGrid.style.display = 'none';
+                if (livePreviewImage) {
+                    livePreviewImage.src = '';
+                    livePreviewImage.style.display = 'none';
                 }
-                resetThumbnail();
+                if (livePreviewPlaceholder) {
+                    livePreviewPlaceholder.style.display = 'flex';
+                }
+                syncInputFiles();
                 return;
             }
 
-            // Hide alert if valid
-            if (formatAlert) {
-                formatAlert.style.display = 'none';
-            }
+            previewGrid.style.display = 'grid';
 
-            // Show active file bar
-            if (fileMetaWrap && fileNameEl && fileSizeEl) {
-                fileNameEl.textContent = file.name;
-                fileSizeEl.textContent = formatBytes(file.size);
-                fileMetaWrap.style.display = 'flex';
-            }
+            selectedFiles.forEach((file, index) => {
+                const isCurrentPrimary = (index === primaryIndex);
+                const card = document.createElement('div');
+                card.className = `dm-gallery-item-card ${isCurrentPrimary ? 'is-primary' : ''}`;
 
-            // Read & Preview Image
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                if (previewImage) {
-                    previewImage.src = e.target.result;
-                    previewImage.style.display = 'block';
-                    previewImage.style.opacity = '1';
-                }
-                if (previewPlaceholder) {
-                    previewPlaceholder.style.display = 'none';
-                }
-            };
-            reader.readAsDataURL(file);
+                const img = document.createElement('img');
+                img.className = 'dm-gallery-item-img';
+                img.alt = file.name;
+
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    img.src = e.target.result;
+                    if (index === primaryIndex) {
+                        if (livePreviewImage) {
+                            livePreviewImage.src = e.target.result;
+                            livePreviewImage.style.display = 'block';
+                            livePreviewImage.style.opacity = '1';
+                        }
+                        if (livePreviewPlaceholder) {
+                            livePreviewPlaceholder.style.display = 'none';
+                        }
+                    }
+                };
+                reader.readAsDataURL(file);
+
+                const overlay = document.createElement('div');
+                overlay.className = 'dm-gallery-item-overlay';
+
+                // Order indicator tag (#1, #2, etc.)
+                const orderTag = document.createElement('span');
+                orderTag.className = 'dm-gallery-order-tag';
+                orderTag.textContent = `#${index + 1}`;
+
+                // Action Bar (Set as Primary & Remove)
+                const actionBar = document.createElement('div');
+                actionBar.className = 'dm-gallery-item-actions';
+
+                const primaryBtn = document.createElement('button');
+                primaryBtn.type = 'button';
+                primaryBtn.className = `dm-gallery-btn-primary-toggle ${isCurrentPrimary ? 'active' : ''}`;
+                primaryBtn.innerHTML = isCurrentPrimary 
+                    ? '<i class="bi bi-star-fill text-warning me-1"></i>PRIMARY' 
+                    : '<i class="bi bi-star me-1"></i>Set as Primary';
+                primaryBtn.title = isCurrentPrimary ? 'Current Primary Cover' : 'Set as Primary Cover';
+                primaryBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    setPrimary(index);
+                });
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'dm-gallery-item-remove-btn';
+                removeBtn.innerHTML = '<i class="bi bi-trash3"></i>';
+                removeBtn.title = 'Remove this screenshot';
+                removeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    removeFile(index);
+                });
+
+                actionBar.appendChild(primaryBtn);
+                actionBar.appendChild(removeBtn);
+
+                // Meta Bar (Filename + File Size)
+                const meta = document.createElement('div');
+                meta.className = 'dm-gallery-item-meta';
+                meta.innerHTML = `
+                    <span class="dm-gallery-item-name" title="${file.name}">${file.name}</span>
+                    <span class="dm-gallery-item-size">${formatBytes(file.size)}</span>
+                `;
+
+                card.appendChild(img);
+                card.appendChild(overlay);
+                card.appendChild(orderTag);
+                card.appendChild(actionBar);
+                card.appendChild(meta);
+
+                previewGrid.appendChild(card);
+            });
+
+            syncInputFiles();
         }
 
-        function resetThumbnail() {
-            if (fileInput) fileInput.value = '';
-            if (fileMetaWrap) fileMetaWrap.style.display = 'none';
-            if (previewImage) {
-                previewImage.src = '';
-                previewImage.style.display = 'none';
+        function setPrimary(index) {
+            primaryIndex = index;
+            renderPreviews();
+        }
+
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            if (primaryIndex >= selectedFiles.length) {
+                primaryIndex = Math.max(0, selectedFiles.length - 1);
             }
-            if (previewPlaceholder) {
-                previewPlaceholder.style.display = 'flex';
+            renderPreviews();
+        }
+
+        function handleFiles(files) {
+            hideError();
+            if (!files || files.length === 0) return;
+
+            const newFiles = Array.from(files);
+
+            for (let f of newFiles) {
+                if (!isImageValid(f)) {
+                    showError(`"${f.name}" is not a valid format. Please choose JPG, JPEG, PNG, or WEBP.`);
+                    return;
+                }
+                if (f.size > 5 * 1024 * 1024) {
+                    showError(`"${f.name}" exceeds the 5 MB limit.`);
+                    return;
+                }
             }
+
+            if (selectedFiles.length + newFiles.length > 5) {
+                showError(`You can upload a maximum of 5 images. You currently have ${selectedFiles.length}.`);
+                return;
+            }
+
+            selectedFiles = selectedFiles.concat(newFiles);
+            renderPreviews();
         }
 
         // File Input Change
         fileInput.addEventListener('change', function () {
-            if (this.files && this.files[0]) {
-                handleFile(this.files[0]);
-            }
+            handleFiles(this.files);
         });
 
-        // Drag & Drop Events
+        // Drag & Drop
         ['dragenter', 'dragover'].forEach(eventName => {
             dropzone.addEventListener(eventName, function (e) {
                 e.preventDefault();
                 e.stopPropagation();
-                dropzone.classList.add('dragover');
+                if (!dropzone.classList.contains('dm-dropzone-disabled')) {
+                    dropzone.classList.add('dragover');
+                }
             }, false);
         });
 
@@ -372,23 +500,103 @@
         });
 
         dropzone.addEventListener('drop', function (e) {
+            if (dropzone.classList.contains('dm-dropzone-disabled')) {
+                showError('Maximum 5 images reached. Remove an image to upload a replacement.');
+                return;
+            }
             const dt = e.dataTransfer;
             const files = dt.files;
             if (files && files.length > 0) {
-                fileInput.files = files;
-                handleFile(files[0]);
+                handleFiles(files);
             }
         });
+    }
 
-        // Remove Button
-        if (removeBtn) {
-            removeBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-                e.stopPropagation();
-                resetThumbnail();
-                if (formatAlert) formatAlert.style.display = 'none';
-            });
+    /**
+     * 4. Dynamic Creator Checklist
+     */
+    function initDynamicChecklist() {
+        const titleInput = document.getElementById('projectTitleInput');
+        const categorySelect = document.getElementById('projectCategorySelect');
+        const descInput = document.getElementById('projectDescriptionInput');
+        const galleryInput = document.getElementById('projectGalleryInput');
+        const thumbInput = document.getElementById('projectThumbnailInput');
+        const zipInput = document.getElementById('projectZipInput');
+        const demoInput = document.getElementById('projectDemoUrlInput');
+
+        const checkTitle = document.getElementById('checkItemTitle');
+        const checkCat = document.getElementById('checkItemCategory');
+        const checkDesc = document.getElementById('checkItemDesc');
+        const checkThumb = document.getElementById('checkItemThumb');
+        const checkCode = document.getElementById('checkItemCode');
+        const progressEl = document.getElementById('checklistProgress');
+
+        function updateChecklist() {
+            let completed = 0;
+
+            // 1. Title
+            const hasTitle = titleInput && titleInput.value.trim().length >= 5;
+            if (checkTitle) {
+                checkTitle.classList.toggle('checked', hasTitle);
+                checkTitle.querySelector('i').className = hasTitle ? 'bi bi-check-circle-fill' : 'bi bi-circle';
+            }
+            if (hasTitle) completed++;
+
+            // 2. Category
+            const hasCat = categorySelect && categorySelect.value !== '';
+            if (checkCat) {
+                checkCat.classList.toggle('checked', hasCat);
+                checkCat.querySelector('i').className = hasCat ? 'bi bi-check-circle-fill' : 'bi bi-circle';
+            }
+            if (hasCat) completed++;
+
+            // 3. Description
+            const hasDesc = descInput && descInput.value.trim().length >= 30;
+            if (checkDesc) {
+                checkDesc.classList.toggle('checked', hasDesc);
+                checkDesc.querySelector('i').className = hasDesc ? 'bi bi-check-circle-fill' : 'bi bi-circle';
+            }
+            if (hasDesc) completed++;
+
+            // 4. Thumbnail / Gallery
+            const hasGalleryFiles = galleryInput && galleryInput.files && galleryInput.files.length > 0;
+            const hasLegacyThumb = thumbInput && thumbInput.files && thumbInput.files.length > 0;
+            const hasLivePreview = document.getElementById('previewImage') && document.getElementById('previewImage').style.display === 'block';
+            const hasThumb = hasGalleryFiles || hasLegacyThumb || hasLivePreview;
+
+            if (checkThumb) {
+                checkThumb.classList.toggle('checked', hasThumb);
+                checkThumb.querySelector('i').className = hasThumb ? 'bi bi-check-circle-fill' : 'bi bi-circle';
+            }
+            if (hasThumb) completed++;
+
+            // 5. Code ZIP or Demo URL
+            const hasCode = (zipInput && zipInput.files && zipInput.files.length > 0) ||
+                            (demoInput && demoInput.value.trim().length > 0);
+            if (checkCode) {
+                checkCode.classList.toggle('checked', hasCode);
+                checkCode.querySelector('i').className = hasCode ? 'bi bi-check-circle-fill' : 'bi bi-circle';
+            }
+            if (hasCode) completed++;
+
+            if (progressEl) {
+                progressEl.textContent = `${completed}/5 Completed`;
+                progressEl.style.color = completed === 5 ? '#059669' : '#6366f1';
+                progressEl.style.background = completed === 5 ? '#ecfdf5' : '#eef2ff';
+            }
         }
+
+        window.updateChecklistState = updateChecklist;
+
+        if (titleInput) titleInput.addEventListener('input', updateChecklist);
+        if (categorySelect) categorySelect.addEventListener('change', updateChecklist);
+        if (descInput) descInput.addEventListener('input', updateChecklist);
+        if (galleryInput) galleryInput.addEventListener('change', updateChecklist);
+        if (thumbInput) thumbInput.addEventListener('change', updateChecklist);
+        if (zipInput) zipInput.addEventListener('change', updateChecklist);
+        if (demoInput) demoInput.addEventListener('input', updateChecklist);
+
+        updateChecklist();
     }
 
     /**
@@ -418,3 +626,43 @@
         initProjectCreate();
     }
 })();
+
+// Technology Chip Selection & Filtering in Project Form
+function updateTechSelection(checkbox) {
+    const label = checkbox.closest('.dm-tech-chip-label');
+    if (label) {
+        if (checkbox.checked) {
+            label.classList.add('selected');
+        } else {
+            label.classList.remove('selected');
+        }
+    }
+    updateTechCounter();
+}
+
+function updateTechCounter() {
+    const counter = document.getElementById('dmSelectedTechCounter');
+    if (!counter) return;
+    const checked = document.querySelectorAll('.dm-tech-checkbox:checked').length;
+    counter.textContent = `${checked} selected`;
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const filterInput = document.getElementById('dmTechFilterInput');
+    if (filterInput) {
+        filterInput.addEventListener('input', function () {
+            const query = this.value.toLowerCase().trim();
+            const chips = document.querySelectorAll('.dm-tech-chip-label');
+            chips.forEach(chip => {
+                const name = chip.getAttribute('data-name') || '';
+                const cat = chip.getAttribute('data-category') || '';
+                if (!query || name.includes(query) || cat.includes(query)) {
+                    chip.style.display = 'inline-block';
+                } else {
+                    chip.style.display = 'none';
+                }
+            });
+        });
+    }
+    updateTechCounter();
+});

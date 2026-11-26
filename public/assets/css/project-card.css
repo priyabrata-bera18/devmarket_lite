@@ -1,0 +1,544 @@
+/* ==========================================================================
+   DevMarket Lite — Unified Premium Product Card & Responsive Grid
+   Matches Primary Reference (Image 1) Visual Architecture
+   ========================================================================== */
+
+.dm-marketplace-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    align-items: stretch;
+}
+
+@media (min-width: 1440px) {
+    .dm-marketplace-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991px) {
+    .dm-marketplace-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    .dm-marketplace-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+}
+
+.dm-marketplace-grid-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   Main Product Card Container
+   ========================================================================== */
+.dm-pcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-radius: 28px;
+    padding: 0 20px 22px 20px;
+    box-shadow:
+        0 14px 34px -8px rgba(15, 23, 42, 0.08),
+        0 2px 8px -2px rgba(15, 23, 42, 0.04);
+    transition:
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.25s ease;
+    overflow: hidden;
+}
+
+.dm-pcard:hover {
+    transform: translateY(-4px);
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow:
+        0 22px 44px -10px rgba(15, 23, 42, 0.13),
+        0 6px 18px -4px rgba(79, 70, 229, 0.08);
+}
+
+.dm-pcard--compact {
+    padding: 0 18px 20px 18px;
+    border-radius: 24px;
+}
+
+/* ==========================================================================
+   Top Dynamic Island / Notch Header (Exact Image 1 Style)
+   ========================================================================== */
+.dm-pcard-notch-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-top: 0;
+    margin-bottom: 16px;
+    z-index: 6;
+}
+
+.dm-pcard-notch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100% - 28px);
+    padding: 8px 14px 8px 10px;
+    background: #09090b;
+    color: #ffffff;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.22);
+}
+
+.dm-pcard-notch::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -14px;
+    width: 15px;
+    height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='14' viewBox='0 0 15 14'%3E%3Cpath d='M0,0 C7.5,0 14,6.2 14,14 L15,14 L15,0 Z' fill='%2309090b'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 15px 14px;
+    pointer-events: none;
+}
+
+.dm-pcard-notch::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -14px;
+    width: 15px;
+    height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='14' viewBox='0 0 15 14'%3E%3Cpath d='M15,0 C7.5,0 1,6.2 1,14 L0,14 L0,0 Z' fill='%2309090b'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 15px 14px;
+    pointer-events: none;
+}
+
+.dm-pcard-notch-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+    color: #ffffff;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.dm-pcard-notch-title {
+    font-family: var(--dm-font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+}
+
+.dm-pcard-notch-title:hover {
+    color: #ffffff;
+}
+
+.dm-pcard-notch-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-family: var(--dm-font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+/* ==========================================================================
+   Project Thumbnail (Strict 16:9 Landscape Wrapper + Top-Right Live Preview)
+   ========================================================================== */
+.dm-pcard-thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9.4;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow:
+        0 4px 12px -2px rgba(15, 23, 42, 0.06),
+        0 1px 3px rgba(0, 0, 0, 0.04);
+    margin-bottom: 14px;
+}
+
+.dm-pcard-thumb-anchor {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+}
+
+.dm-pcard-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dm-pcard:hover .dm-pcard-thumb-img {
+    transform: scale(1.025);
+}
+
+.dm-pcard-live-overlay {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #f8fafc;
+    font-family: var(--dm-font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dm-pcard-live-overlay:hover {
+    background: rgba(15, 23, 42, 0.96);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.dm-pcard-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: dmPcardPulse 2s infinite;
+}
+
+@keyframes dmPcardPulse {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Graceful Fallback Preview */
+.dm-pcard-fallback {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #31104b 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.dm-pcard-fallback-mesh {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.dm-pcard-fallback-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.dm-pcard-fallback-symbol {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 4px;
+    letter-spacing: -0.05em;
+}
+
+.dm-pcard-fallback-cat {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #a5b4fc;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Card Body
+   ========================================================================== */
+.dm-pcard-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+
+/* Technology Badges (Exact Image 1 Pill Style with Colored Dot) */
+.dm-pcard-tech-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    min-height: 26px;
+}
+
+.dm-pcard-tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    font-family: var(--dm-font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #475467;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    text-decoration: none;
+    line-height: 1.25;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dm-pcard-tech-badge:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+.dm-pcard-tech-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #6366f1;
+    flex-shrink: 0;
+}
+
+.dm-pcard-tech-badge.dm-tech-laravel .dm-pcard-tech-dot { background: #f43f5e; }
+.dm-pcard-tech-badge.dm-tech-php .dm-pcard-tech-dot { background: #6366f1; }
+.dm-pcard-tech-badge.dm-tech-mysql .dm-pcard-tech-dot { background: #0284c7; }
+.dm-pcard-tech-badge.dm-tech-react .dm-pcard-tech-dot { background: #06b6d4; }
+.dm-pcard-tech-badge.dm-tech-nodejs .dm-pcard-tech-dot { background: #16a34a; }
+.dm-pcard-tech-badge.dm-tech-python .dm-pcard-tech-dot { background: #3b82f6; }
+
+.dm-pcard-tech-more {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+/* Pricing Section */
+.dm-pcard-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.dm-pcard-price {
+    font-family: var(--dm-font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: #09090b;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+/* Title & Description */
+.dm-pcard-info {
+    margin-bottom: 10px;
+}
+
+.dm-pcard-title {
+    font-family: var(--dm-font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin: 0 0 4px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.dm-pcard-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.dm-pcard:hover .dm-pcard-title a {
+    color: #4f46e5;
+}
+
+.dm-pcard-desc {
+    font-family: var(--dm-font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.83rem;
+    color: #64748b;
+    line-height: 1.45;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.45rem;
+}
+
+/* Real Metadata Row (Developer & Category Context) */
+.dm-pcard-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 0 10px 0;
+    margin-bottom: 10px;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+    font-family: var(--dm-font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.dm-pcard-dev {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #334155;
+    font-weight: 600;
+    text-decoration: none;
+    min-width: 0;
+    transition: color 0.2s ease;
+}
+
+.dm-pcard-dev:hover {
+    color: #4f46e5;
+}
+
+.dm-pcard-dev span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dm-pcard-subcat {
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Real Attribute Checklist (Matches Image 1 Green-Checkmark Rhythm) */
+.dm-pcard-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dm-pcard-check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--dm-font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #334155;
+    line-height: 1.35;
+}
+
+.dm-pcard-check-icon {
+    flex-shrink: 0;
+}
+
+/* Bottom Full-Width Dark Pill CTA (Exact Image 1 Style) */
+.dm-pcard-cta-wrap {
+    margin-top: auto;
+    width: 100%;
+}
+
+.dm-pcard-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 20px;
+    background: #09090b;
+    color: #ffffff;
+    border-radius: 9999px;
+    font-family: var(--dm-font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    transition:
+        background 0.25s ease,
+        transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.25s ease;
+}
+
+.dm-pcard-cta-btn:hover {
+    background: linear-gradient(135deg, #18181b 0%, #312e81 65%, #1e1b4b 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 20px -4px rgba(79, 70, 229, 0.35),
+        0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.dm-pcard-cta-arrow {
+    font-size: 1.05rem;
+    line-height: 1;
+    transition: transform 0.22s ease;
+}
+
+.dm-pcard-cta-btn:hover .dm-pcard-cta-arrow {
+    transform: translateX(3px);
+}

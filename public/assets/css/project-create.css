@@ -37,10 +37,24 @@ main:has(.dm-project-create-page) {
     position: relative;
     width: 100%;
     min-height: 100vh;
-    padding-bottom: 5rem;
+    padding-bottom: 6rem;
     color: #0f172a;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: #f8fafc;
+}
+
+/* Master Container Width for Balanced SaaS Proportions */
+.dm-project-create-container {
+    width: 100%;
+    max-width: 1360px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.dm-project-layout-row {
+    row-gap: 2rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -481,11 +495,11 @@ main:has(.dm-project-create-page) {
 }
 
 /* --------------------------------------------------------------------------
-   6. Thumbnail Upload Dropzone (Section 3)
+   6. Thumbnail & ZIP Upload Dropzones (Section 3)
    -------------------------------------------------------------------------- */
 .dm-project-upload-dropzone {
     position: relative;
-    background: #f8fafc;
+    background: #ffffff;
     border: 2px dashed #cbd5e1;
     border-radius: 14px;
     padding: 2.25rem 1.5rem;
@@ -495,11 +509,46 @@ main:has(.dm-project-create-page) {
     overflow: hidden;
 }
 
-.dm-project-upload-dropzone:hover,
-.dm-project-upload-dropzone.dragover {
-    background: #f5f3ff;
-    border-color: #8b5cf6;
-    transform: translateY(-1px);
+.dm-upload-dropzone-thumb {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+.dm-upload-dropzone-thumb:hover,
+.dm-upload-dropzone-thumb.dragover {
+    background: #fbfcfe;
+    border-color: #6366f1;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.08);
+}
+
+.dm-upload-dropzone-zip {
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    padding: 1.5rem;
+    min-height: 120px;
+}
+
+.dm-upload-dropzone-zip:hover,
+.dm-upload-dropzone-zip.dragover {
+    background: #f1f5f9;
+    border-color: #4f46e5;
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.08);
+}
+
+.dm-zip-icon-circle {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+}
+
+.dm-upload-dropzone-zip:hover .dm-zip-icon-circle {
+    background: #eef2ff !important;
+    color: #4f46e5 !important;
+}
+
+.dm-zip-badge {
+    background: #e2e8f0 !important;
+    color: #334155 !important;
+    border: 1px solid #cbd5e1 !important;
 }
 
 .dm-project-upload-input {
@@ -1104,24 +1153,60 @@ main:has(.dm-project-create-page) {
     background: #f59e0b;
 }
 
-/* Sidebar Helpful Guide Card Below Preview */
-.dm-project-guide-card {
+/* --------------------------------------------------------------------------
+   8b. Right Sidebar Guidance Cards
+   -------------------------------------------------------------------------- */
+.dm-sidebar-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 1.25rem;
+    border-radius: 16px;
+    padding: 1.35rem;
     margin-top: 1.25rem;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.02);
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.dm-sidebar-card:hover {
+    box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.07);
+}
+
+.dm-sidebar-preview-card {
+    margin-top: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.dm-sidebar-preview-card:hover {
+    box-shadow: none;
+}
+
+.dm-sidebar-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+}
+
+.dm-sidebar-card-title,
 .dm-project-guide-title {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
-    font-size: 0.85rem;
+    gap: 0.5rem;
+    font-size: 0.9rem;
     font-weight: 700;
     color: #0f172a;
-    margin: 0 0 0.75rem;
+    margin: 0;
+}
+
+.dm-checklist-counter {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #6366f1;
+    background: #eef2ff;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
 }
 
 .dm-project-guide-list {
@@ -1130,23 +1215,119 @@ main:has(.dm-project-create-page) {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.6rem;
 }
 
 .dm-project-guide-item {
     display: flex;
     align-items: flex-start;
-    gap: 0.5rem;
-    font-size: 0.78rem;
+    gap: 0.6rem;
+    font-size: 0.8rem;
     color: #475569;
-    line-height: 1.45;
+    line-height: 1.4;
+    transition: color 0.18s ease;
 }
 
 .dm-project-guide-item i {
-    color: #10b981;
+    color: #94a3b8;
     font-size: 0.85rem;
-    margin-top: 1px;
+    margin-top: 2px;
     flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.dm-project-guide-item.checked {
+    color: #0f172a;
+    font-weight: 500;
+}
+
+.dm-project-guide-item.checked i {
+    color: #10b981;
+    transform: scale(1.1);
+}
+
+/* Upload Specification Specs Grid */
+.dm-guideline-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 0.85rem;
+}
+
+.dm-spec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.dm-spec-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.dm-spec-name {
+    color: #64748b;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+}
+
+.dm-spec-val {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+/* Moderation Steps */
+.dm-sidebar-card-text {
+    font-size: 0.8rem;
+    color: #475569;
+    line-height: 1.5;
+    margin: 0.75rem 0 1rem;
+}
+
+.dm-publishing-steps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    gap: 0.5rem;
+}
+
+.dm-pub-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-align: center;
+    flex: 1;
+}
+
+.dm-pub-step .dm-step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+}
+
+.dm-pub-step.active {
+    color: #4f46e5;
+}
+
+.dm-pub-step.active .dm-step-num {
+    background: #6366f1;
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
 }
 
 /* --------------------------------------------------------------------------
@@ -1194,7 +1375,690 @@ main:has(.dm-project-create-page) {
 }
 
 /* --------------------------------------------------------------------------
-   10. Reduced Motion
+   10. Gallery Upload & Management Styles (DevMarket Lite SaaS Design System)
+   -------------------------------------------------------------------------- */
+.dm-gallery-capacity-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #4f46e5;
+    background: #eef2ff;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 9999px;
+    letter-spacing: 0.02em;
+    transition: all 0.2s ease;
+}
+
+.dm-gallery-capacity-pill.full {
+    color: #dc2626;
+    background: #fef2f2;
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.dm-badge-capacity {
+    background: rgba(99, 102, 241, 0.1) !important;
+    color: #4f46e5 !important;
+    border-color: rgba(99, 102, 241, 0.25) !important;
+}
+
+.dm-dropzone-disabled {
+    opacity: 0.55;
+    pointer-events: none;
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    cursor: not-allowed !important;
+}
+
+/* Gallery Previews Grid (Create Page & Edit Page Uploads) */
+.dm-gallery-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.dm-gallery-item-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #0f172a;
+    border: 2px solid #e2e8f0;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.dm-gallery-item-card:hover {
+    border-color: #818cf8;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(99, 102, 241, 0.18);
+}
+
+.dm-gallery-item-card.is-primary {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28), 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.dm-gallery-item-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.dm-gallery-item-card:hover .dm-gallery-item-img {
+    transform: scale(1.03);
+}
+
+.dm-gallery-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.7) 0%, rgba(15, 23, 42, 0.1) 40%, rgba(15, 23, 42, 0.85) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Order Tag */
+.dm-gallery-order-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(6px);
+    color: #e2e8f0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    z-index: 2;
+    letter-spacing: 0.04em;
+}
+
+/* Item Action Bar */
+.dm-gallery-item-actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    z-index: 2;
+}
+
+.dm-gallery-btn-primary-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(6px);
+    color: #f8fafc;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dm-gallery-btn-primary-toggle:hover {
+    background: #f59e0b;
+    color: #0f172a;
+    border-color: #f59e0b;
+}
+
+.dm-gallery-btn-primary-toggle.active {
+    background: #f59e0b;
+    color: #0f172a;
+    border-color: #f59e0b;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.4);
+}
+
+.dm-gallery-item-remove-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: rgba(239, 68, 68, 0.9);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    border: none;
+    font-size: 0.72rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.dm-gallery-item-remove-btn:hover {
+    background: #dc2626;
+    transform: scale(1.08);
+}
+
+/* Item Metadata: Filename + Filesize */
+.dm-gallery-item-meta {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.dm-gallery-item-name {
+    color: #f8fafc;
+    font-size: 0.7rem;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.dm-gallery-item-size {
+    color: #cbd5e1;
+    font-size: 0.65rem;
+    font-weight: 500;
+    flex-shrink: 0;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   Existing Gallery Cards on Edit Project Page
+   ========================================================================== */
+.dm-existing-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.15rem;
+}
+
+.dm-existing-gallery-card {
+    position: relative;
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all 0.22s ease;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.dm-existing-gallery-card:hover {
+    border-color: #818cf8;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.12);
+}
+
+.dm-existing-gallery-card.is-primary {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.dm-existing-gallery-card.is-marked-removal {
+    opacity: 0.38;
+    filter: grayscale(100%);
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+.dm-existing-gallery-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #0f172a;
+    overflow: hidden;
+}
+
+.dm-existing-gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.dm-existing-gallery-thumb-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.6) 0%, transparent 40%, rgba(15, 23, 42, 0.4) 100%);
+    pointer-events: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 8px;
+}
+
+.dm-gallery-badge-primary {
+    background: #f59e0b;
+    color: #0f172a;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.03em;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.dm-existing-gallery-controls {
+    padding: 0.75rem 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background: #f8fafc;
+    border-top: 1px solid #f1f5f9;
+}
+
+.dm-primary-radio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    margin: 0;
+    user-select: none;
+}
+
+.dm-primary-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dm-primary-radio-custom {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.dm-primary-radio:checked + .dm-primary-radio-custom {
+    border-color: #f59e0b;
+    background: #f59e0b;
+    box-shadow: inset 0 0 0 3px #fff;
+}
+
+.dm-remove-check-btn {
+    margin: 0;
+    cursor: pointer;
+}
+
+.dm-remove-btn-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #ef4444;
+    background: #fef2f2;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.dm-remove-check-btn:hover .dm-remove-btn-inner {
+    background: #ef4444;
+    color: #fff;
+}
+
+.dm-existing-gallery-card.is-marked-removal .dm-remove-btn-inner {
+    background: #64748b;
+    color: #fff;
+    border-color: #64748b;
+}
+
+/* --------------------------------------------------------------------------
+   11. B2 Multipart Cloud ZIP Uploader Styles
+   -------------------------------------------------------------------------- */
+.dm-b2-upload-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    margin-top: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.dm-b2-upload-card.is-completed {
+    border-color: #10b981;
+    background: #f0fdf4;
+}
+
+.dm-b2-upload-card.is-error {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+.dm-b2-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.dm-b2-file-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.dm-b2-file-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: rgba(99, 102, 241, 0.1);
+    color: #4f46e5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.dm-b2-upload-card.is-completed .dm-b2-file-icon {
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+}
+
+.dm-b2-upload-card.is-error .dm-b2-file-icon {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}
+
+.dm-b2-file-details {
+    min-width: 0;
+}
+
+.dm-b2-filename {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 320px;
+    display: block;
+}
+
+.dm-b2-filesize {
+    font-size: 0.78rem;
+    color: #64748b;
+    display: block;
+    margin-top: 0.1rem;
+}
+
+.dm-b2-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 9999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.dm-b2-status-pill.pill-uploading {
+    background: #eef2ff;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+}
+
+.dm-b2-status-pill.pill-completing {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.dm-b2-status-pill.pill-completed {
+    background: #d1fae5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.dm-b2-status-pill.pill-error {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.dm-b2-progress-wrap {
+    margin: 0.85rem 0 0.5rem 0;
+}
+
+.dm-b2-progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 9999px;
+    overflow: hidden;
+    position: relative;
+}
+
+.dm-b2-progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+    border-radius: 9999px;
+    transition: width 0.2s ease;
+}
+
+.dm-b2-upload-card.is-completed .dm-b2-progress-bar-fill {
+    background: #10b981;
+}
+
+.dm-b2-upload-card.is-error .dm-b2-progress-bar-fill {
+    background: #ef4444;
+}
+
+.dm-b2-progress-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.4rem;
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.dm-b2-stats-text {
+    font-weight: 500;
+}
+
+.dm-b2-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.dm-b2-action-btn {
+    border: none;
+    background: transparent;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.dm-b2-action-cancel {
+    color: #ef4444;
+    background: #fef2f2;
+}
+
+.dm-b2-action-cancel:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.dm-b2-action-remove {
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.dm-b2-action-remove:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.dm-b2-action-retry {
+    color: #4338ca;
+    background: #eef2ff;
+}
+
+.dm-b2-action-retry:hover {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.dm-upload-dropzone-zip.is-uploading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   12. Technology Selection & Detection Badges Styles (High Contrast)
+   -------------------------------------------------------------------------- */
+.dm-tech-selection-container {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1rem;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.dm-tech-selection-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dm-tech-selection-container::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.dm-tech-selection-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.dm-tech-selection-container::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.dm-tech-check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.75rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    user-select: none;
+    min-height: 42px;
+}
+
+.dm-tech-check-item:hover {
+    border-color: #6366f1;
+    background: #f5f7ff;
+}
+
+.dm-tech-check-item.is-selected {
+    border-color: #6366f1;
+    background: #eef2ff;
+    box-shadow: 0 0 0 1px #6366f1;
+}
+
+.dm-tech-check-input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #4f46e5;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.dm-tech-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+    cursor: pointer;
+    width: 100%;
+}
+
+.dm-tech-check-label i {
+    font-size: 1rem;
+    color: #4f46e5;
+    flex-shrink: 0;
+}
+
+.dm-tech-detected-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #3730a3;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 8px;
+}
+
+.dm-tech-detected-badge .btn-add-stack {
+    background: transparent;
+    border: none;
+    color: #4f46e5;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0 0.25rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.dm-tech-detected-badge .btn-add-stack:hover {
+    color: #312e81;
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   13. Reduced Motion
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
     *,
