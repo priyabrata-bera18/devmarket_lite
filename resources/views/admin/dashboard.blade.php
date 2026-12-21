@@ -52,15 +52,14 @@
         </div>
 
         <div class="stat-number">
-            {{ number_format($totalUsers ?? 1248) }}
+            {{ number_format($overview['total_users'] ?? ($totalUsers ?? 0)) }}
         </div>
 
-        <div class="stat-trend trend-positive">
-            <i class="fa-solid fa-arrow-trend-up"></i>
-            <span>+12.8%</span>
-            <span class="trend-text">
-                from last month
-            </span>
+        @php $t = $overview['trends']['users'] ?? ['direction' => 'neutral', 'percentage' => 0, 'text' => 'from previous period']; @endphp
+        <div class="stat-trend {{ $t['direction'] === 'up' ? 'trend-positive' : ($t['direction'] === 'down' ? 'trend-negative' : 'trend-neutral') }}">
+            <i class="fa-solid {{ $t['direction'] === 'up' ? 'fa-arrow-trend-up' : ($t['direction'] === 'down' ? 'fa-arrow-trend-down' : 'fa-minus') }}"></i>
+            <span>{{ $t['percentage'] > 0 ? '+' : '' }}{{ number_format($t['percentage'], 1) }}%</span>
+            <span class="trend-text">{{ $t['text'] }}</span>
         </div>
     </div>
 
@@ -79,15 +78,14 @@
         </div>
 
         <div class="stat-number">
-            {{ number_format($totalDevelopers ?? 428) }}
+            {{ number_format($overview['total_developers'] ?? ($totalDevelopers ?? 0)) }}
         </div>
 
-        <div class="stat-trend trend-positive">
-            <i class="fa-solid fa-arrow-trend-up"></i>
-            <span>+8.4%</span>
-            <span class="trend-text">
-                from last month
-            </span>
+        @php $t = $overview['trends']['developers'] ?? ['direction' => 'neutral', 'percentage' => 0, 'text' => 'from previous period']; @endphp
+        <div class="stat-trend {{ $t['direction'] === 'up' ? 'trend-positive' : ($t['direction'] === 'down' ? 'trend-negative' : 'trend-neutral') }}">
+            <i class="fa-solid {{ $t['direction'] === 'up' ? 'fa-arrow-trend-up' : ($t['direction'] === 'down' ? 'fa-arrow-trend-down' : 'fa-minus') }}"></i>
+            <span>{{ $t['percentage'] > 0 ? '+' : '' }}{{ number_format($t['percentage'], 1) }}%</span>
+            <span class="trend-text">{{ $t['text'] }}</span>
         </div>
     </div>
 
@@ -106,15 +104,14 @@
         </div>
 
         <div class="stat-number">
-            {{ number_format($totalBuyers ?? 820) }}
+            {{ number_format($overview['total_buyers'] ?? ($totalBuyers ?? 0)) }}
         </div>
 
-        <div class="stat-trend trend-positive">
-            <i class="fa-solid fa-arrow-trend-up"></i>
-            <span>+15.2%</span>
-            <span class="trend-text">
-                from last month
-            </span>
+        @php $t = $overview['trends']['buyers'] ?? ['direction' => 'neutral', 'percentage' => 0, 'text' => 'from previous period']; @endphp
+        <div class="stat-trend {{ $t['direction'] === 'up' ? 'trend-positive' : ($t['direction'] === 'down' ? 'trend-negative' : 'trend-neutral') }}">
+            <i class="fa-solid {{ $t['direction'] === 'up' ? 'fa-arrow-trend-up' : ($t['direction'] === 'down' ? 'fa-arrow-trend-down' : 'fa-minus') }}"></i>
+            <span>{{ $t['percentage'] > 0 ? '+' : '' }}{{ number_format($t['percentage'], 1) }}%</span>
+            <span class="trend-text">{{ $t['text'] }}</span>
         </div>
     </div>
 
@@ -133,15 +130,14 @@
         </div>
 
         <div class="stat-number">
-            {{ number_format($totalProjects ?? 356) }}
+            {{ number_format($overview['total_projects'] ?? ($totalProjects ?? 0)) }}
         </div>
 
-        <div class="stat-trend trend-positive">
-            <i class="fa-solid fa-arrow-trend-up"></i>
-            <span>+6.1%</span>
-            <span class="trend-text">
-                from last month
-            </span>
+        @php $t = $overview['trends']['projects'] ?? ['direction' => 'neutral', 'percentage' => 0, 'text' => 'from previous period']; @endphp
+        <div class="stat-trend {{ $t['direction'] === 'up' ? 'trend-positive' : ($t['direction'] === 'down' ? 'trend-negative' : 'trend-neutral') }}">
+            <i class="fa-solid {{ $t['direction'] === 'up' ? 'fa-arrow-trend-up' : ($t['direction'] === 'down' ? 'fa-arrow-trend-down' : 'fa-minus') }}"></i>
+            <span>{{ $t['percentage'] > 0 ? '+' : '' }}{{ number_format($t['percentage'], 1) }}%</span>
+            <span class="trend-text">{{ $t['text'] }}</span>
         </div>
     </div>
 
@@ -160,15 +156,14 @@
         </div>
 
         <div class="stat-number">
-            {{ number_format($totalOrders ?? 1024) }}
+            {{ number_format($overview['total_orders'] ?? ($totalOrders ?? 0)) }}
         </div>
 
-        <div class="stat-trend trend-positive">
-            <i class="fa-solid fa-arrow-trend-up"></i>
-            <span>+18.7%</span>
-            <span class="trend-text">
-                from last month
-            </span>
+        @php $t = $overview['trends']['orders'] ?? ['direction' => 'neutral', 'percentage' => 0, 'text' => 'from previous period']; @endphp
+        <div class="stat-trend {{ $t['direction'] === 'up' ? 'trend-positive' : ($t['direction'] === 'down' ? 'trend-negative' : 'trend-neutral') }}">
+            <i class="fa-solid {{ $t['direction'] === 'up' ? 'fa-arrow-trend-up' : ($t['direction'] === 'down' ? 'fa-arrow-trend-down' : 'fa-minus') }}"></i>
+            <span>{{ $t['percentage'] > 0 ? '+' : '' }}{{ number_format($t['percentage'], 1) }}%</span>
+            <span class="trend-text">{{ $t['text'] }}</span>
         </div>
     </div>
 
@@ -179,23 +174,22 @@
         </div>
         <div class="stat-card-top">
             <span class="stat-label">
-                Revenue
+                Revenue <small style="font-weight:500;opacity:0.75;">(Test Mode)</small>
             </span>
             <div class="stat-icon-box stat-icon-emerald">
-                <i class="fa-solid fa-indian-rupee-sign"></i>
+                <i class="fa-solid fa-indian-rupee-sign" id="statRevenueIcon"></i>
             </div>
         </div>
 
-        <div class="stat-number">
-            {{ $totalRevenue ?? '₹2.48L' }}
+        <div class="stat-number" id="statRevenueAmount">
+            {{ $totalRevenue ?? '₹0.00' }}
         </div>
 
-        <div class="stat-trend trend-positive">
-            <i class="fa-solid fa-arrow-trend-up"></i>
-            <span>+24.3%</span>
-            <span class="trend-text">
-                from last month
-            </span>
+        @php $t = $overview['trends']['revenue'] ?? ['direction' => 'neutral', 'percentage' => 0, 'text' => 'from previous period']; @endphp
+        <div id="statRevenueTrend" class="stat-trend {{ $t['direction'] === 'up' ? 'trend-positive' : ($t['direction'] === 'down' ? 'trend-negative' : 'trend-neutral') }}">
+            <i class="fa-solid {{ $t['direction'] === 'up' ? 'fa-arrow-trend-up' : ($t['direction'] === 'down' ? 'fa-arrow-trend-down' : 'fa-minus') }}"></i>
+            <span>{{ $t['percentage'] > 0 ? '+' : '' }}{{ number_format($t['percentage'], 1) }}%</span>
+            <span class="trend-text">{{ $t['text'] }}</span>
         </div>
     </div>
 </div>
@@ -227,32 +221,29 @@
             </div>
 
 
-            <div class="chart-filter-pills">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <div class="chart-filter-pills" aria-label="Currency selector">
+                    <button type="button"
+                        class="chart-filter-btn currency-filter-btn {{ ($currency ?? 'INR') === 'INR' ? 'active' : '' }}"
+                        data-currency="INR">
+                        INR
+                    </button>
+                    <button type="button"
+                        class="chart-filter-btn currency-filter-btn {{ ($currency ?? 'INR') === 'USD' ? 'active' : '' }}"
+                        data-currency="USD">
+                        USD
+                    </button>
+                </div>
 
-                <button type="button"
-                    class="chart-filter-btn"
-                    data-range="7D">
-                    7D
-                </button>
-
-                <button type="button"
-                    class="chart-filter-btn active"
-                    data-range="30D">
-                    30D
-                </button>
-
-                <button type="button"
-                    class="chart-filter-btn"
-                    data-range="90D">
-                    90D
-                </button>
-
-                <button type="button"
-                    class="chart-filter-btn"
-                    data-range="1Y">
-                    1Y
-                </button>
-
+                <div class="chart-filter-pills" aria-label="Time range selector">
+                    @foreach(['7D', '30D', '90D', '1Y'] as $rangeOption)
+                        <button type="button"
+                            class="chart-filter-btn range-filter-btn {{ ($period ?? '30D') === $rangeOption ? 'active' : '' }}"
+                            data-range="{{ $rangeOption }}">
+                            {{ $rangeOption }}
+                        </button>
+                    @endforeach
+                </div>
             </div>
 
         </div>
@@ -315,8 +306,16 @@
 
                     </div>
 
+                    @php
+                        $pTotal = max(1, (int) ($totalProjects ?? 0));
+                        $appPct = ($totalProjects ?? 0) > 0 ? round((($approvedProjects ?? 0) / $pTotal) * 100) : 0;
+                        $penPct = ($totalProjects ?? 0) > 0 ? round((($pendingProjects ?? 0) / $pTotal) * 100) : 0;
+                        $rejPct = ($totalProjects ?? 0) > 0 ? round((($rejectedProjects ?? 0) / $pTotal) * 100) : 0;
+                        $dftPct = max(0, 100 - ($appPct + $penPct + $rejPct));
+                        if (($totalProjects ?? 0) === 0) { $dftPct = 0; }
+                    @endphp
                     <span class="status-legend-val">
-                        68%
+                        {{ $appPct }}%
                     </span>
 
                 </div>
@@ -335,7 +334,7 @@
                     </div>
 
                     <span class="status-legend-val">
-                        18%
+                        {{ $penPct }}%
                     </span>
 
                 </div>
@@ -354,7 +353,7 @@
                     </div>
 
                     <span class="status-legend-val">
-                        9%
+                        {{ $rejPct }}%
                     </span>
 
                 </div>
@@ -373,7 +372,7 @@
                     </div>
 
                     <span class="status-legend-val">
-                        5%
+                        {{ $dftPct }}%
                     </span>
 
                 </div>
@@ -413,7 +412,7 @@
             </div>
 
 
-            <a href="#"
+            <a href="{{ route('admin.users.index') }}"
                 class="panel-card-link">
 
                 View All
@@ -449,197 +448,12 @@
 
 
                 <tbody>
-
                     <tr>
-
-                        <td class="font-mono text-primary font-semibold">
-                            #ORD-1024
+                        <td colspan="5" class="text-center text-muted py-4">
+                            <i class="fa-solid fa-receipt fs-4 d-block mb-2"></i>
+                            No orders yet. Checkout and order history module is pending.
                         </td>
-
-                        <td>
-
-                            <div class="table-user-cell">
-
-                                <div class="avatar-circle-sm avatar-indigo">
-                                    RK
-                                </div>
-
-                                <span class="table-user-name">
-                                    Rahul Kumar
-                                </span>
-
-                            </div>
-
-                        </td>
-
-                        <td class="table-project-cell">
-
-                            <i class="fa-brands fa-laravel text-danger me-1"></i>
-
-                            Laravel CRM Pro
-
-                        </td>
-
-                        <td class="table-amount-cell">
-                            ₹2,499
-                        </td>
-
-                        <td>
-
-                            <span class="status-badge badge-completed">
-
-                                <span class="badge-dot"></span>
-
-                                Completed
-
-                            </span>
-
-                        </td>
-
-                        <td class="table-date-cell">
-                            Today, 2:40 PM
-                        </td>
-
-                        <td class="text-end">
-
-                            <button class="btn btn-action-icon"
-                                title="View Details">
-
-                                <i class="fa-solid fa-eye"></i>
-
-                            </button>
-
-                        </td>
-
                     </tr>
-
-
-                    <tr>
-
-                        <td class="font-mono text-primary font-semibold">
-                            #ORD-1023
-                        </td>
-
-                        <td>
-
-                            <div class="table-user-cell">
-
-                                <div class="avatar-circle-sm avatar-emerald">
-                                    AS
-                                </div>
-
-                                <span class="table-user-name">
-                                    Ananya Sen
-                                </span>
-
-                            </div>
-
-                        </td>
-
-                        <td class="table-project-cell">
-
-                            <i class="fa-brands fa-react text-info me-1"></i>
-
-                            Next.js SaaS Starter
-
-                        </td>
-
-                        <td class="table-amount-cell">
-                            ₹3,999
-                        </td>
-
-                        <td>
-
-                            <span class="status-badge badge-completed">
-
-                                <span class="badge-dot"></span>
-
-                                Completed
-
-                            </span>
-
-                        </td>
-
-                        <td class="table-date-cell">
-                            Today, 1:15 PM
-                        </td>
-
-                        <td class="text-end">
-
-                            <button class="btn btn-action-icon">
-
-                                <i class="fa-solid fa-eye"></i>
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
-                    <tr>
-
-                        <td class="font-mono text-primary font-semibold">
-                            #ORD-1022
-                        </td>
-
-                        <td>
-
-                            <div class="table-user-cell">
-
-                                <div class="avatar-circle-sm avatar-amber">
-                                    VP
-                                </div>
-
-                                <span class="table-user-name">
-                                    Vikram Patel
-                                </span>
-
-                            </div>
-
-                        </td>
-
-                        <td class="table-project-cell">
-
-                            <i class="fa-brands fa-vuejs text-success me-1"></i>
-
-                            Vue 3 Admin Kit
-
-                        </td>
-
-                        <td class="table-amount-cell">
-                            ₹1,850
-                        </td>
-
-                        <td>
-
-                            <span class="status-badge badge-pending">
-
-                                <span class="badge-dot"></span>
-
-                                Pending
-
-                            </span>
-
-                        </td>
-
-                        <td class="table-date-cell">
-                            Yesterday
-                        </td>
-
-                        <td class="text-end">
-
-                            <button class="btn btn-action-icon">
-
-                                <i class="fa-solid fa-eye"></i>
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
                 </tbody>
 
             </table>
@@ -668,7 +482,7 @@
             </div>
 
 
-            <a href="#"
+            <a href="{{ route('admin.users.index') }}"
                 class="panel-card-link">
 
                 View All
@@ -701,140 +515,51 @@
 
 
                 <tbody>
-
-
-                    <tr>
-
-                        <td>
-
-                            <div class="table-user-cell">
-
-                                <div class="avatar-circle-sm avatar-blue">
-                                    DK
-                                </div>
-
-                                <div>
-
-                                    <div class="table-user-name">
-                                        Deepak Roy
+                    @forelse($recentUsers ?? [] as $u)
+                        @php
+                            $uInitials = strtoupper(substr($u->name ?? 'U', 0, 2));
+                            $uRole = strtolower($u->role ?? 'buyer');
+                        @endphp
+                        <tr>
+                            <td>
+                                <div class="table-user-cell">
+                                    <div class="avatar-circle-sm {{ $uRole === 'developer' ? 'avatar-blue' : 'avatar-purple' }}">
+                                        {{ $uInitials }}
                                     </div>
-
-                                    <div class="table-user-email">
-                                        deepak@devmarket.com
+                                    <div>
+                                        <div class="table-user-name">{{ $u->name }}</div>
+                                        <div class="table-user-email">{{ $u->email }}</div>
                                     </div>
-
                                 </div>
-
-                            </div>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="role-pill pill-developer">
-
-                                <i class="fa-solid fa-terminal me-1"></i>
-
-                                Developer
-
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="status-badge badge-completed">
-
-                                <span class="badge-dot"></span>
-
-                                Active
-
-                            </span>
-
-                        </td>
-
-
-                        <td class="text-end">
-
-                            <button class="btn btn-action-icon">
-
-                                <i class="fa-solid fa-ellipsis-vertical"></i>
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
-                    <tr>
-
-                        <td>
-
-                            <div class="table-user-cell">
-
-                                <div class="avatar-circle-sm avatar-emerald">
-                                    PS
-                                </div>
-
-                                <div>
-
-                                    <div class="table-user-name">
-                                        Pooja Sharma
-                                    </div>
-
-                                    <div class="table-user-email">
-                                        pooja.sharma@gmail.com
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="role-pill pill-buyer">
-
-                                <i class="fa-solid fa-bag-shopping me-1"></i>
-
-                                Buyer
-
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="status-badge badge-completed">
-
-                                <span class="badge-dot"></span>
-
-                                Active
-
-                            </span>
-
-                        </td>
-
-
-                        <td class="text-end">
-
-                            <button class="btn btn-action-icon">
-
-                                <i class="fa-solid fa-ellipsis-vertical"></i>
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
+                            </td>
+                            <td>
+                                @if($uRole === 'developer')
+                                    <span class="role-pill pill-developer">
+                                        <i class="fa-solid fa-terminal me-1"></i> Developer
+                                    </span>
+                                @else
+                                    <span class="role-pill pill-buyer">
+                                        <i class="fa-solid fa-bag-shopping me-1"></i> Buyer
+                                    </span>
+                                @endif
+                            </td>
+                            <td>
+                                <span class="status-badge {{ ($u->status ?? 'active') === 'active' ? 'badge-completed' : 'badge-pending' }}">
+                                    <span class="badge-dot"></span>
+                                    {{ ucfirst($u->status ?? 'Active') }}
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <a href="{{ route('admin.users.show', $u->id) }}" class="btn btn-sm btn-light" title="View User">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">No registered users found.</td>
+                        </tr>
+                    @endforelse
                 </tbody>
 
             </table>
@@ -877,95 +602,33 @@
         <div class="panel-card-body">
 
             <div class="activity-timeline">
-
-
-                <div class="activity-item">
-
-                    <div class="activity-icon-node node-indigo">
-
-                        <i class="fa-solid fa-code"></i>
-
-                    </div>
-
-
-                    <div class="activity-content">
-
-                        <div class="activity-text">
-
-                            Developer uploaded new project
-                            <strong>
-                                "Laravel CRM Dashboard"
-                            </strong>
-
+                @forelse($recentProjects ?? [] as $proj)
+                    <div class="activity-item">
+                        <div class="activity-icon-node {{ $proj->status === 'approved' ? 'node-blue' : ($proj->status === 'rejected' ? 'node-amber' : 'node-indigo') }}">
+                            <i class="fa-solid {{ $proj->status === 'approved' ? 'fa-check-double' : 'fa-code' }}"></i>
                         </div>
-
-                        <div class="activity-meta">
-                            12 minutes ago
+                        <div class="activity-content">
+                            <div class="activity-text">
+                                {{ $proj->developer->name ?? 'Developer' }}
+                                @if($proj->status === 'approved')
+                                    published project
+                                @elseif($proj->status === 'rejected')
+                                    submitted rejected project
+                                @else
+                                    uploaded project
+                                @endif
+                                <strong>"{{ $proj->title }}"</strong>
+                            </div>
+                            <div class="activity-meta">
+                                {{ $proj->created_at ? $proj->created_at->diffForHumans() : 'Recently' }}
+                            </div>
                         </div>
-
                     </div>
-
-                </div>
-
-
-                <div class="activity-item">
-
-                    <div class="activity-icon-node node-emerald">
-
-                        <i class="fa-solid fa-cart-shopping"></i>
-
+                @empty
+                    <div class="text-center text-muted py-4 small">
+                        No recent platform activity recorded yet.
                     </div>
-
-
-                    <div class="activity-content">
-
-                        <div class="activity-text">
-
-                            Buyer purchased
-                            <strong>
-                                "Portfolio Builder"
-                            </strong>
-
-                        </div>
-
-                        <div class="activity-meta">
-                            45 minutes ago
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="activity-item">
-
-                    <div class="activity-icon-node node-blue">
-
-                        <i class="fa-solid fa-check-double"></i>
-
-                    </div>
-
-
-                    <div class="activity-content">
-
-                        <div class="activity-text">
-
-                            Admin approved project
-                            <strong>
-                                "E-Commerce Platform"
-                            </strong>
-
-                        </div>
-
-                        <div class="activity-meta">
-                            2 hours ago
-                        </div>
-
-                    </div>
-
-                </div>
-
-
+                @endforelse
             </div>
 
         </div>
@@ -1137,7 +800,7 @@
             <div class="quick-actions-grid">
 
 
-                <a href="#"
+                <a href="{{ route('admin.categories.index') }}"
                     class="quick-action-btn action-primary">
 
                     <div class="quick-action-icon">
@@ -1161,7 +824,7 @@
                 </a>
 
 
-                <a href="#"
+                <a href="{{ route('admin.technologies.index') }}"
                     class="quick-action-btn action-indigo">
                     <div class="quick-action-icon">
                         <i class="fa-solid fa-microchip"></i>
@@ -1178,7 +841,7 @@
                 </a>
 
 
-                <a href="#"
+                <a href="{{ route('admin.projects.index') }}"
                     class="quick-action-btn action-amber">
                     <div class="quick-action-icon">
                         <i class="fa-solid fa-list-check"></i>
@@ -1194,7 +857,7 @@
                 </a>
 
 
-                <a href="#"
+                <a href="{{ route('admin.users.index') }}"
                     class="quick-action-btn action-cyan">
                     <div class="quick-action-icon">
                         <i class="fa-solid fa-users-gear"></i>
@@ -1224,10 +887,182 @@
 @push('scripts')
 {{-- Chart.js CDN for Admin dashboard charts --}}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+@php
+    $initialRevenueChart = $revenueChart ?? ['labels' => [], 'revenue' => [], 'orders' => [], 'currency' => 'INR'];
+    $initialProjectStatus = $projectStatus ?? ['total' => 0, 'distribution' => []];
+@endphp
 <script>
-    // Initialize admin.js charts once Chart.js CDN is loaded
-    if (typeof initCharts === 'function') {
-        initCharts();
+document.addEventListener('DOMContentLoaded', function () {
+    const analyticsUrl = @json(route('admin.dashboard.analytics'));
+    let currentPeriod = @json($period ?? '30D');
+    let currentCurrency = @json($currency ?? 'INR');
+    const initialRevenueData = @json($initialRevenueChart);
+    const projectStatusData = @json($initialProjectStatus);
+
+    let revenueChartInstance = null;
+    let statusChartInstance = null;
+
+    function formatCurrencyValue(amount, currency) {
+        const symbol = currency === 'USD' ? '$' : '₹';
+        return symbol + Number(amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
+
+    function renderRevenueChart(chartData) {
+        const canvas = document.getElementById('revenueChart');
+        if (!canvas || typeof Chart === 'undefined') return;
+
+        const labels = chartData.labels || [];
+        const revenues = chartData.revenue || [];
+        const orders = chartData.orders || [];
+        const currency = chartData.currency || currentCurrency;
+        const symbol = currency === 'USD' ? '$' : '₹';
+
+        if (revenueChartInstance) {
+            revenueChartInstance.destroy();
+        }
+
+        const ctx = canvas.getContext('2d');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 280);
+        gradient.addColorStop(0, 'rgba(99, 102, 241, 0.25)');
+        gradient.addColorStop(1, 'rgba(99, 102, 241, 0.0)');
+
+        revenueChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Paid Revenue (' + currency + ')',
+                    data: revenues,
+                    borderColor: '#6366f1',
+                    backgroundColor: gradient,
+                    borderWidth: 2.5,
+                    tension: 0.35,
+                    fill: true,
+                    pointRadius: 3,
+                    pointHoverRadius: 5,
+                    pointBackgroundColor: '#6366f1'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                const val = context.parsed.y || 0;
+                                const ord = orders[context.dataIndex] || 0;
+                                return symbol + val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' (' + ord + ' paid orders)';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } },
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function (value) {
+                                return symbol + Number(value).toLocaleString('en-IN');
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderProjectStatusChart(statusData) {
+        const canvas = document.getElementById('projectStatusChart');
+        if (!canvas || typeof Chart === 'undefined') return;
+
+        const dist = statusData.distribution || {};
+        const approved = dist.approved ? dist.approved.count : 0;
+        const pending = dist.pending ? dist.pending.count : 0;
+        const rejected = dist.rejected ? dist.rejected.count : 0;
+        const draft = dist.draft ? dist.draft.count : 0;
+
+        const hasData = (approved + pending + rejected + draft) > 0;
+
+        if (statusChartInstance) {
+            statusChartInstance.destroy();
+        }
+
+        statusChartInstance = new Chart(canvas.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: hasData ? ['Approved', 'Pending', 'Rejected', 'Draft'] : ['No Projects'],
+                datasets: [{
+                    data: hasData ? [approved, pending, rejected, draft] : [1],
+                    backgroundColor: hasData
+                        ? ['#10b981', '#f59e0b', '#ef4444', '#94a3b8']
+                        : ['#e2e8f0'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '72%',
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
+
+    function updateRevenueStatCard(overview) {
+        const amountEl = document.getElementById('statRevenueAmount');
+        const trendEl = document.getElementById('statRevenueTrend');
+        if (amountEl && overview) {
+            amountEl.textContent = formatCurrencyValue(overview.total_revenue, overview.currency);
+        }
+        if (trendEl && overview && overview.trends && overview.trends.revenue) {
+            const revTrend = overview.trends.revenue;
+            trendEl.className = 'stat-trend ' + (revTrend.direction === 'up' ? 'trend-positive' : (revTrend.direction === 'down' ? 'trend-negative' : 'trend-neutral'));
+            const iconClass = revTrend.direction === 'up' ? 'fa-arrow-trend-up' : (revTrend.direction === 'down' ? 'fa-arrow-trend-down' : 'fa-minus');
+            const sign = revTrend.percentage > 0 ? '+' : '';
+            trendEl.innerHTML = '<i class="fa-solid ' + iconClass + '"></i><span>' + sign + Number(revTrend.percentage).toFixed(1) + '%</span><span class="trend-text">' + revTrend.text + '</span>';
+        }
+    }
+
+    async function fetchAndUpdateAnalytics() {
+        try {
+            const url = analyticsUrl + '?period=' + encodeURIComponent(currentPeriod) + '&currency=' + encodeURIComponent(currentCurrency);
+            const res = await fetch(url, { headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' } });
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data.success) {
+                renderRevenueChart(data.revenue_chart);
+                updateRevenueStatCard(data.overview);
+            }
+        } catch (err) {
+            console.error('Failed to load dashboard analytics', err);
+        }
+    }
+
+    document.querySelectorAll('.range-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.range-filter-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            currentPeriod = this.getAttribute('data-range') || '30D';
+            fetchAndUpdateAnalytics();
+        });
+    });
+
+    document.querySelectorAll('.currency-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.currency-filter-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            currentCurrency = this.getAttribute('data-currency') || 'INR';
+            fetchAndUpdateAnalytics();
+        });
+    });
+
+    renderRevenueChart(initialRevenueData);
+    renderProjectStatusChart(projectStatusData);
+});
 </script>
 @endpush

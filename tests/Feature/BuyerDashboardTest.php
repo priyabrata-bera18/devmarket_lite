@@ -91,7 +91,7 @@ class BuyerDashboardTest extends TestCase
         $response->assertSee($this->buyer->name);
         $response->assertSee($this->buyer->email);
         $response->assertSee('USD');
-        $response->assertSee('No Orders Yet');
+        $response->assertSee("You haven't purchased any projects yet.", false);
         $response->assertSee(route('buyer.dashboard'));
     }
 

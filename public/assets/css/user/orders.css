@@ -1,0 +1,117 @@
+/* Extracted from resources\views\user\orders\index.blade.php - zero visual regression */
+    body.dm-page-orders > main {
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .dm-orders-page {
+        background: #f8fafc;
+        min-height: 75vh;
+        padding: 32px 0 64px 0;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .dm-orders-filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+    .dm-orders-filter-pill {
+        padding: 7px 16px;
+        border-radius: 9999px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        color: #475569;
+        transition: all 0.18s ease;
+    }
+    .dm-orders-filter-pill:hover {
+        border-color: #cbd5e1;
+        color: #0f172a;
+    }
+    .dm-orders-filter-pill.active {
+        background: #09090b;
+        border-color: #09090b;
+        color: #ffffff;
+    }
+    .dm-order-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 20px 22px;
+        box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.06);
+        overflow: hidden;
+    }
+    .dm-order-project-wrap {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+        flex: 1 1 280px;
+    }
+    .dm-order-project-info {
+        min-width: 0;
+        flex: 1 1 0%;
+    }
+    .dm-order-thumb {
+        width: 88px;
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #0f172a;
+        flex-shrink: 0;
+    }
+    .dm-order-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+    }
+    .dm-order-actions-wrap {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    @media (max-width: 575px) {
+        .dm-orders-page {
+            padding: 20px 0 88px 0;
+        }
+        .dm-orders-page .container-xl {
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+        .dm-order-card {
+            padding: 16px;
+            border-radius: 16px;
+        }
+        .dm-order-project-wrap {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            width: 100%;
+        }
+        .dm-order-thumb {
+            width: 100%;
+            max-width: 100%;
+        }
+        .dm-order-actions-wrap {
+            width: 100%;
+            justify-content: space-between;
+            padding-top: 10px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .dm-order-actions-wrap .text-end {
+            text-align: left !important;
+            width: 100%;
+            margin-right: 0 !important;
+            margin-bottom: 4px;
+        }
+    }

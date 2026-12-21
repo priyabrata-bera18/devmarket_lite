@@ -58,6 +58,10 @@
   <link rel="stylesheet"
     href="{{ asset('assets/css/confirm-modal.css') }}">
 
+  {{-- Global Signature Animated Loader CSS --}}
+  <link rel="stylesheet"
+    href="{{ asset('assets/css/global-loader.css') }}">
+
 
   {{-- Page Specific CSS --}}
   @stack('styles')
@@ -69,6 +73,9 @@
 
   {{-- Global Toast --}}
   @include('components.toast')
+
+  {{-- Global Signature Animated Loader --}}
+  @include('components.global-loader')
 
   {{-- Common Confirmation & Alert Modal --}}
   @include('components.confirm-modal')
@@ -114,6 +121,9 @@
 
   {{-- Admin Notifications Management JS --}}
   <script src="{{ asset('assets/js/adminJS/admin-notifications.js') }}"></script>
+
+  {{-- Global Signature Animated Loader JS --}}
+  <script src="{{ asset('assets/js/global-loader.js') }}"></script>
 
   {{-- Page Specific JS --}}
   @stack('scripts')

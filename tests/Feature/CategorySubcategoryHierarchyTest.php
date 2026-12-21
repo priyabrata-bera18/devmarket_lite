@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
+
 use App\Models\Admin;
 use App\Models\Category;
 use App\Models\Project;
@@ -42,7 +44,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_can_create_a_main_category_with_null_parent_id()
     {
         $admin = $this->createAdmin();
@@ -62,7 +64,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         $this->assertFalse($category->isSubcategory());
     }
 
-    /** @test */
+    #[Test]
     public function it_can_create_a_subcategory_under_an_approved_main_category()
     {
         $admin = $this->createAdmin();
@@ -90,7 +92,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         $this->assertEquals('Main Cloud Systems', $subcategory->parent->name);
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_creating_a_sub_subcategory_enforcing_one_level_depth()
     {
         $admin = $this->createAdmin();
@@ -120,7 +122,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         $this->assertDatabaseMissing('categories', ['name' => 'Nested Sub Sub']);
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_self_parenting_on_update()
     {
         $admin = $this->createAdmin();
@@ -142,7 +144,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         $this->assertNull($cat->fresh()->parent_id);
     }
 
-    /** @test */
+    #[Test]
     public function it_prevents_converting_a_parent_category_with_children_into_a_subcategory()
     {
         $admin = $this->createAdmin();
@@ -179,7 +181,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         $this->assertNull($main1->fresh()->parent_id);
     }
 
-    /** @test */
+    #[Test]
     public function it_prevents_admin_from_deleting_a_category_that_has_active_child_subcategories()
     {
         $admin = $this->createAdmin();
@@ -204,7 +206,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         $this->assertDatabaseHas('categories', ['id' => $parent->id]);
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_subcategories_via_api_endpoint()
     {
         $main = Category::create([
@@ -253,7 +255,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         $this->assertNotContains('API Child Inactive', $names);
     }
 
-    /** @test */
+    #[Test]
     public function developer_can_suggest_a_subcategory_under_an_approved_main_category()
     {
         $dev = $this->createDeveloper();
@@ -280,7 +282,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         $this->assertEquals($main->id, $suggested->parent_id);
     }
 
-    /** @test */
+    #[Test]
     public function developer_project_creation_validates_category_belongs_to_selected_main_category()
     {
         $dev = $this->createDeveloper();
@@ -327,7 +329,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         $this->assertDatabaseMissing('projects', ['title' => 'Mismatched Category Project']);
     }
 
-    /** @test */
+    #[Test]
     public function marketplace_filtering_by_main_category_includes_projects_in_its_child_subcategories()
     {
         $dev = $this->createDeveloper();
@@ -369,7 +371,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         $responseSub->assertSee('Special Child Project');
     }
 
-    /** @test */
+    #[Test]
     public function developer_can_view_project_create_page_with_main_categories()
     {
         $dev = $this->createDeveloper();
@@ -388,7 +390,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         $response->assertSee('Web App Domain');
     }
 
-    /** @test */
+    #[Test]
     public function developer_can_view_project_edit_page_with_main_categories()
     {
         $dev = $this->createDeveloper();
@@ -426,7 +428,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         $response->assertSee('iOS Application');
     }
 
-    /** @test */
+    #[Test]
     public function public_category_catalog_page_renders_cleanly_without_undefined_variable_errors()
     {
         $main = Category::create([
@@ -451,7 +453,7 @@ class CategorySubcategoryHierarchyTest extends TestCase
         $response->assertSee('Public Domain Test');
     }
 
-    /** @test */
+    #[Test]
     public function developer_projects_index_page_renders_cleanly_with_categories_filter()
     {
         $dev = $this->createDeveloper();

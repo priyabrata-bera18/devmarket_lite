@@ -162,19 +162,7 @@
                     </a>
                 </li>
                 <li class="nav-menu-item">
-                    <a href="javascript:void(0)" class="nav-menu-link {{ request()->routeIs('admin.payments*') ? 'active' : '' }}" data-tooltip="Payments">
-                        <span class="nav-item-indicator"></span>
-                        <span class="nav-menu-icon">
-                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
-                                <line x1="1" y1="10" x2="23" y2="10"></line>
-                            </svg>
-                        </span>
-                        <span class="nav-menu-text">Payments</span>
-                    </a>
-                </li>
-                <li class="nav-menu-item">
-                    <a href="javascript:void(0)" class="nav-menu-link {{ request()->routeIs('admin.downloads*') ? 'active' : '' }}" data-tooltip="Downloads">
+                    <a href="{{ route('admin.downloads.index') }}" class="nav-menu-link {{ request()->routeIs('admin.downloads*') ? 'active' : '' }}" data-tooltip="Downloads">
                         <span class="nav-item-indicator"></span>
                         <span class="nav-menu-icon">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -186,13 +174,38 @@
                         <span class="nav-menu-text">Downloads</span>
                     </a>
                 </li>
+                <li class="nav-menu-item">
+                    <a href="{{ route('admin.payments.index') }}" class="nav-menu-link {{ request()->routeIs('admin.payments*') ? 'active' : '' }}" data-tooltip="Payments">
+                        <span class="nav-item-indicator"></span>
+                        <span class="nav-menu-icon">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                <line x1="1" y1="10" x2="23" y2="10"></line>
+                            </svg>
+                        </span>
+                        <span class="nav-menu-text">Payments</span>
+                    </a>
+                </li>
+                <li class="nav-menu-item">
+                    <a href="{{ route('admin.withdrawals.index') }}" class="nav-menu-link {{ request()->routeIs('admin.withdrawals*') ? 'active' : '' }}" data-tooltip="Withdrawals">
+                        <span class="nav-item-indicator"></span>
+                        <span class="nav-menu-icon">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                <circle cx="12" cy="12" r="2"></circle>
+                                <path d="M6 12h.01M18 12h.01"></path>
+                            </svg>
+                        </span>
+                        <span class="nav-menu-text">Withdrawals</span>
+                    </a>
+                </li>
             </ul>
 
             {{-- 5. ENGAGEMENT --}}
             <div class="nav-section-label">ENGAGEMENT</div>
             <ul class="nav-menu-list">
                 <li class="nav-menu-item">
-                    <a href="javascript:void(0)" class="nav-menu-link {{ request()->routeIs('admin.reviews*') ? 'active' : '' }}" data-tooltip="Reviews">
+                    <a href="{{ route('admin.reviews.index') }}" class="nav-menu-link {{ request()->routeIs('admin.reviews*') ? 'active' : '' }}" data-tooltip="Reviews">
                         <span class="nav-item-indicator"></span>
                         <span class="nav-menu-icon">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -203,7 +216,7 @@
                     </a>
                 </li>
                 <li class="nav-menu-item">
-                    <a href="javascript:void(0)" class="nav-menu-link {{ request()->routeIs('admin.messages*') ? 'active' : '' }}" data-tooltip="Messages">
+                    <a href="{{ route('admin.messages.index') }}" class="nav-menu-link {{ request()->routeIs('admin.messages*') ? 'active' : '' }}" data-tooltip="Messages">
                         <span class="nav-item-indicator"></span>
                         <span class="nav-menu-icon">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -230,7 +243,7 @@
                     </a>
                 </li>
                 <li class="nav-menu-item">
-                    <a href="javascript:void(0)" class="nav-menu-link {{ request()->routeIs('admin.reports*') ? 'active' : '' }}" data-tooltip="Reports">
+                    <a href="{{ route('admin.reports.index') }}" class="nav-menu-link {{ request()->routeIs('admin.reports*') ? 'active' : '' }}" data-tooltip="Reports">
                         <span class="nav-item-indicator"></span>
                         <span class="nav-menu-icon">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -243,7 +256,7 @@
                     </a>
                 </li>
                 <li class="nav-menu-item">
-                    <a href="javascript:void(0)" class="nav-menu-link {{ request()->routeIs('admin.notifications*') ? 'active' : '' }}" data-tooltip="Notifications">
+                    <a href="{{ route('admin.notifications.index') }}" class="nav-menu-link {{ request()->routeIs('admin.notifications*') ? 'active' : '' }}" data-tooltip="Notifications">
                         <span class="nav-item-indicator"></span>
                         <span class="nav-menu-icon">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -255,7 +268,7 @@
                     </a>
                 </li>
                 <li class="nav-menu-item">
-                    <a href="javascript:void(0)" class="nav-menu-link {{ request()->routeIs('admin.settings*') ? 'active' : '' }}" data-tooltip="Settings">
+                    <a href="{{ route('admin.settings.index') }}" class="nav-menu-link {{ request()->routeIs('admin.settings*') ? 'active' : '' }}" data-tooltip="Settings">
                         <span class="nav-item-indicator"></span>
                         <span class="nav-menu-icon">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

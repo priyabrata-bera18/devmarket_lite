@@ -105,14 +105,15 @@ body:not(.auth-page):not(:has(.auth-container)):not(.dm-page-home):not(:has(.dm-
     border-top-right-radius: 9999px !important;
     border-bottom-left-radius: 9999px !important;
     border-bottom-right-radius: 9999px !important;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background-color: rgba(33, 35, 45, 0.92);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    box-shadow: 
-      0 20px 48px -4px rgba(0, 0, 0, 0.65),
-      0 8px 20px -2px rgba(0, 0, 0, 0.35),
-      0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: linear-gradient(135deg, rgba(28, 30, 42, 0.52) 0%, rgba(20, 22, 34, 0.42) 50%, rgba(36, 38, 54, 0.50) 100%) !important;
+    backdrop-filter: blur(26px) saturate(190%) brightness(1.06);
+    -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.06);
+    box-shadow:
+      0 20px 48px -4px rgba(0, 0, 0, 0.45),
+      0 8px 20px -2px rgba(0, 0, 0, 0.25),
+      inset 0 1px 1px rgba(255, 255, 255, 0.38),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.12);
   }
 }
 
@@ -456,45 +457,199 @@ body:not(.auth-page):not(:has(.auth-container)):not(.dm-page-home):not(:has(.dm-
    Ghost CTA: Clean Sleek Ghost ("Sign In")
    ========================================================================== */
 
-/* Primary CTA: Crisp Solid White Pill Button with Black Text (Matches " Download") */
+/* Primary CTA: Frosted-Glass Pill Button with Liquid Violet Hover */
 .btn-nav-primary {
+    --btn-hover-color: #6a3dff;
+    --glass-bg: radial-gradient(ellipse at 50% 70%, rgba(40, 38, 48, 0.85) 0%, rgba(25, 24, 32, 0.9) 60%, rgba(60, 56, 70, 0.8) 100%);
+    --rim-color: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0.85) 100%);
+    --gloss-opacity: 0.35;
+    --transition-speed: 450ms;
+    --mx: 50%;
+
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 10px;
     padding: 0.42rem 1.15rem;
-    background: #ffffff !important;
-    color: #000000 !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    color: #ffffff !important;
     border: none;
-    border-radius: var(--dm-radius-pill);
+    border-radius: 9999px;
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.01em;
     text-decoration: none;
-    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.16);
-    transition: all 0.24s var(--dm-spring-smooth);
+    box-shadow:
+        inset 0 -8px 16px rgba(255, 255, 255, 0.12),
+        inset 0 6px 14px rgba(0, 0, 0, 0.45),
+        0 8px 30px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+    transition:
+        transform 250ms ease,
+        box-shadow var(--transition-speed) cubic-bezier(.22, 1, .36, 1);
     white-space: nowrap;
     position: relative;
     overflow: hidden;
+    isolation: isolate;
+    will-change: transform, opacity;
+}
+
+@supports not (backdrop-filter: blur(14px)) {
+    .btn-nav-primary {
+        background: rgba(30, 28, 38, 0.92) !important;
+    }
+}
+
+/* 2px Pearly-White Glossy Rim */
+.btn-nav-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: var(--rim-color);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 4;
+    transition: background 350ms ease;
+}
+
+/* Top Curved Glossy Lens Highlight */
+.btn-nav-primary::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 4%;
+    width: 92%;
+    height: 48%;
+    border-radius: 9999px 9999px 50% 50% / 100% 100% 26% 26%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.24) 68%,
+        rgba(255, 255, 255, 0.06) 100%
+    );
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75);
+    pointer-events: none;
+    z-index: 3;
+    animation: dmGlassGlossDrift 4s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes dmGlassGlossDrift {
+    0% { transform: translateX(-18%) scaleX(0.9); }
+    100% { transform: translateX(18%) scaleX(1.1); }
+}
+
+/* Faint Diagonal Shimmer Band */
+.btn-nav-primary .dm-glass-shimmer {
+    position: absolute;
+    top: -20%;
+    left: -60%;
+    width: 45%;
+    height: 140%;
+    background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%);
+    filter: blur(6px);
+    transform: skewX(-20deg);
+    pointer-events: none;
+    z-index: 2;
+    animation: dmGlassShimmer 5.6s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+@keyframes dmGlassShimmer {
+    0%, 65% { transform: translateX(0) skewX(-20deg); opacity: 0; }
+    78% { opacity: 1; }
+    100% { transform: translateX(380%) skewX(-20deg); opacity: 0; }
+}
+
+/* Liquid Violet Hover Fill Layer */
+.btn-nav-primary .dm-glass-liquid {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at var(--mx) 100%, var(--btn-hover-color) 0%, #5b3df5 45%, #7c5cff 100%);
+    opacity: 0;
+    transform: translateY(40%);
+    transition:
+        opacity 550ms ease-out,
+        transform 550ms ease-out;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform, opacity;
+}
+
+.btn-nav-primary > span:not(.dm-glass-shimmer):not(.dm-glass-liquid),
+.btn-nav-primary > svg {
+    position: relative;
+    z-index: 5;
 }
 
 .btn-nav-primary:hover {
-    background: #f4f4f5 !important;
-    color: #000000 !important;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 18px rgba(255, 255, 255, 0.28);
+    color: #ffffff !important;
+    transform: scale(1.03);
+    box-shadow:
+        0 0 28px rgba(106, 61, 255, 0.55),
+        0 10px 34px rgba(106, 61, 255, 0.35),
+        inset 0 -8px 16px rgba(255, 255, 255, 0.18);
+}
+
+.btn-nav-primary:hover::before {
+    background: linear-gradient(135deg, rgba(200, 185, 255, 0.9) 0%, rgba(200, 185, 255, 0.45) 50%, rgba(200, 185, 255, 0.9) 100%);
+}
+
+.btn-nav-primary:hover .dm-glass-liquid {
+    opacity: 1;
+    transform: translateY(0%);
+    transition:
+        opacity var(--transition-speed) cubic-bezier(.22, 1, .36, 1),
+        transform var(--transition-speed) cubic-bezier(.22, 1, .36, 1);
 }
 
 .btn-nav-primary:active {
-    transform: translateY(0) scale(0.97);
+    transform: scale(0.97);
+    transition: transform 120ms ease;
+}
+
+.btn-nav-primary:focus-visible {
+    outline: 2px solid #c8b9ff;
+    outline-offset: 3px;
 }
 
 .btn-nav-primary .cta-arrow {
-    color: #000000 !important;
-    transition: transform 0.25s var(--dm-spring-bounce);
+    color: #ffffff !important;
+    transition: transform 250ms ease;
 }
 
 .btn-nav-primary:hover .cta-arrow {
-    transform: translateX(3px);
+    transform: translateX(4px);
+}
+
+@media (hover: none) {
+    .btn-nav-primary:hover {
+        transform: none;
+    }
+    .btn-nav-primary:active .dm-glass-liquid {
+        opacity: 1;
+        transform: translateY(0%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-nav-primary::after,
+    .btn-nav-primary .dm-glass-shimmer {
+        animation: none !important;
+    }
+    .btn-nav-primary .dm-glass-liquid {
+        transform: none !important;
+        transition: opacity 0.2s ease !important;
+    }
+    .btn-nav-primary:hover {
+        transform: none;
+    }
 }
 
 /* Secondary Frosted Dark Pill Button ("Browse Projects") */
@@ -986,6 +1141,10 @@ body:not(.auth-page):not(:has(.auth-container)):not(.dm-page-home):not(:has(.dm-
 .categories-dropdown {
     min-width: 550px;
     padding: 0.85rem;
+    background-color: rgba(33, 35, 45, 0.96) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
 .categories-dropdown-grid {

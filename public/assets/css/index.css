@@ -2528,6 +2528,167 @@ main:has(.dm-hero) {
     position: relative;
 }
 
+/* ==========================================================================
+   FEATURED PROJECTS HORIZONTAL CAROUSEL (DESKTOP >= 992px, MAX 3 CARDS)
+   ========================================================================== */
+.dm-project-carousel-wrap {
+    position: relative;
+}
+
+.dm-carousel-nav,
+.dm-carousel-progress-wrap {
+    display: none;
+}
+
+@media (min-width: 992px) {
+    .dm-project-carousel-wrap {
+        position: relative;
+        padding: 0 6px;
+    }
+
+    /* Subtle fade edges when scrollable */
+    .dm-project-carousel-wrap::before,
+    .dm-project-carousel-wrap::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 34px;
+        width: 48px;
+        pointer-events: none;
+        z-index: 12;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+    }
+
+    .dm-project-carousel-wrap::before {
+        left: 0;
+        background: linear-gradient(90deg, rgba(244, 246, 255, 0.9) 0%, rgba(244, 246, 255, 0) 100%);
+    }
+
+    .dm-project-carousel-wrap::after {
+        right: 0;
+        background: linear-gradient(270deg, rgba(244, 246, 255, 0.9) 0%, rgba(244, 246, 255, 0) 100%);
+    }
+
+    .dm-project-carousel-wrap.can-scroll-left::before,
+    .dm-project-carousel-wrap.can-scroll-right::after {
+        opacity: 1;
+    }
+
+    .dm-project-carousel {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 24px !important;
+        overflow-x: auto;
+        overflow-y: visible;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        padding: 10px 4px 20px 4px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .dm-project-carousel::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Show max 3 cards per viewport on desktop */
+    .dm-project-carousel > .dm-project-col {
+        flex: 0 0 calc((100% - 48px) / 3) !important;
+        max-width: calc((100% - 48px) / 3) !important;
+        min-width: 0;
+        scroll-snap-align: start;
+    }
+
+    /* Floating Glass Navigation Buttons */
+    .dm-carousel-nav {
+        position: absolute;
+        top: calc(50% - 22px);
+        transform: translateY(-50%);
+        z-index: 20;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: #1e293b;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow:
+            0 10px 28px -6px rgba(15, 23, 42, 0.16),
+            0 0 0 1px rgba(99, 102, 241, 0.08);
+        transition:
+            transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+            background-color 0.2s ease,
+            color 0.2s ease,
+            box-shadow 0.25s ease,
+            opacity 0.25s ease;
+    }
+
+    .dm-carousel-prev {
+        left: -20px;
+    }
+
+    .dm-carousel-next {
+        right: -20px;
+    }
+
+    .dm-carousel-nav:hover:not(:disabled) {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        color: #ffffff;
+        border-color: transparent;
+        transform: translateY(-50%) scale(1.08);
+        box-shadow:
+            0 14px 30px -6px rgba(79, 70, 229, 0.42),
+            0 0 0 4px rgba(99, 102, 241, 0.12);
+    }
+
+    .dm-carousel-nav:active:not(:disabled) {
+        transform: translateY(-50%) scale(0.96);
+    }
+
+    .dm-carousel-nav:disabled {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .dm-project-carousel-wrap.is-not-scrollable .dm-carousel-nav,
+    .dm-project-carousel-wrap.is-not-scrollable .dm-carousel-progress-wrap {
+        display: none;
+    }
+
+    /* Sleek Progress Bar Indicator */
+    .dm-carousel-progress-wrap {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 6px;
+        margin-bottom: 10px;
+    }
+
+    .dm-carousel-progress-track {
+        width: 140px;
+        height: 5px;
+        background: rgba(99, 102, 241, 0.14);
+        border-radius: 999px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .dm-carousel-progress-bar {
+        height: 100%;
+        width: 35%;
+        background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 100%);
+        border-radius: 999px;
+        transition: transform 0.2s ease, width 0.25s ease;
+        box-shadow: 0 0 10px rgba(79, 70, 229, 0.35);
+    }
+}
+
 .dm-project-col {
     transition:
         transform 0.35s ease,
@@ -3927,7 +4088,9 @@ main:has(.dm-hero) {
    ========================================================================== */
 .dm-tech-marquee-section {
     position: relative;
-    margin: 40px auto 44px auto;
+    width: 100vw;
+    max-width: 100vw;
+    margin: 40px 0 44px calc(50% - 50vw);
     overflow: hidden;
 }
 
@@ -3935,8 +4098,8 @@ main:has(.dm-hero) {
     position: relative;
     width: 100%;
     overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
     padding: 8px 0;
 }
 
@@ -3970,6 +4133,10 @@ main:has(.dm-hero) {
 
 .dm-marquee-item:hover {
     color: #4f46e5;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+    cursor: pointer;
 }
 
 .dm-marquee-sep {
@@ -6672,17 +6839,102 @@ main:has(.dm-hero) {
     display: grid;
     grid-template-columns: 310px 1fr 310px;
     gap: 28px;
-    align-items: center;
+    align-items: start;
     max-width: 1140px;
     margin: 0 auto 40px;
-    perspective: 1000px;
+    padding-top: 26px;
+    perspective: 1200px;
+}
+
+/* Hanging String SVG */
+.dm-hanging-string-svg {
+    position: absolute;
+    top: 0;
+    left: -2%;
+    width: 104%;
+    height: 60px;
+    pointer-events: none;
+    z-index: 2;
+    overflow: visible;
+}
+
+/* Hanging Slot Wrapper (Dot + Thread + Pivot + Clip + Card) */
+.dm-hang-slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    outline: none;
+    z-index: 3;
+}
+
+.dm-hang-slot.dm-hang-center {
+    z-index: 5;
+}
+
+.dm-hang-slot:focus-visible .dm-flip-front {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.45), 0 20px 50px rgba(80, 90, 160, 0.18);
+}
+
+.dm-hang-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #64748b;
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    z-index: 4;
+    flex-shrink: 0;
+}
+
+.dm-hang-thread {
+    width: 1.5px;
+    background: linear-gradient(180deg, rgba(100, 110, 150, 0.45), rgba(100, 110, 150, 0.28));
+    display: block;
+    flex-shrink: 0;
+}
+
+.dm-hang-pivot {
+    position: relative;
+    width: 100%;
+    transform-origin: 50% 0;
+    will-change: transform;
+}
+
+.dm-hang-clip {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(145deg, #f8fafc 0%, #cbd5e1 48%, #94a3b8 100%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 3px 8px rgba(15, 23, 42, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    z-index: 12;
+    pointer-events: none;
+}
+
+.dm-hang-clip::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(71, 85, 105, 0.45);
 }
 
 /* Floating Micro Code Snippet Chip */
 .dm-testimonial-code-chip {
     position: absolute;
-    top: -26px;
-    left: 24%;
+    top: -28px;
+    left: 20%;
     background: #090d16;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 10px;
@@ -6693,7 +6945,7 @@ main:has(.dm-hero) {
     z-index: 6;
     pointer-events: none;
     user-select: none;
-    transition: transform 0.4s ease;
+    will-change: transform;
 }
 
 .dm-code-chip-header {
@@ -6725,23 +6977,183 @@ main:has(.dm-hero) {
 .c-comment { color: #64748b; font-style: italic; margin-left: 6px; }
 
 /* --------------------------------------------------------------------------
-   Testimonial Cards Base
+   Testimonial 3D Flip Cards (Front & Animated Gradient Back)
    -------------------------------------------------------------------------- */
-.dm-testimonial-card {
+.dm-testimonial-card.dm-flip-card {
     position: relative;
-    background: #ffffff;
-    border-radius: 22px;
-    border: 1px solid rgba(226, 232, 240, 0.85);
-    box-shadow:
-        0 8px 26px -6px rgba(15, 23, 42, 0.06),
-        0 1px 3px rgba(15, 23, 42, 0.02);
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    perspective: 1200px;
+    display: block;
+    width: 100%;
+    cursor: pointer;
+}
+
+.dm-flip-inner {
+    position: relative;
+    width: 100%;
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(.2, .8, .2, 1);
+    will-change: transform;
+}
+
+.dm-flip-card.is-flipped .dm-flip-inner {
+    transform: rotateY(180deg);
+}
+
+.dm-flip-face {
+    grid-area: 1 / 1;
+    width: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 20px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transition:
-        transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.3s ease;
+}
+
+.dm-flip-front {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 20px 50px rgba(80, 90, 160, 0.15);
+    padding: 28px 24px 24px;
+    transition: box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.dm-card-featured .dm-flip-front {
+    border-radius: 24px;
+    padding: 36px 34px 32px;
+    border: 2px solid rgba(99, 102, 241, 0.22);
+    box-shadow:
+        0 20px 50px rgba(80, 90, 160, 0.18),
+        0 4px 18px -2px rgba(15, 23, 42, 0.04);
+}
+
+.dm-hang-slot.is-hovered .dm-flip-front {
+    box-shadow: 0 28px 64px rgba(80, 90, 160, 0.24);
+    border-color: rgba(99, 102, 241, 0.42);
+}
+
+@keyframes dmBackGradShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.dm-flip-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.88) 0%, rgba(139, 92, 246, 0.88) 52%, rgba(236, 72, 153, 0.85) 100%);
+    background-size: 200% 200%;
+    animation: dmBackGradShift 8s ease infinite;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow:
+        0 24px 56px rgba(80, 90, 160, 0.28),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+    padding: 26px 24px 22px;
+    color: #ffffff;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.dm-card-featured .dm-flip-back {
+    border-radius: 24px;
+    padding: 34px 32px 28px;
+}
+
+.dm-back-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dm-back-avatar {
+    background: rgba(255, 255, 255, 0.24) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #ffffff !important;
+    width: 40px;
+    height: 40px;
+    font-size: 0.85rem;
+}
+
+.dm-back-author {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.dm-back-author strong {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+.dm-back-author span {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.dm-back-quote {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.92);
+    text-align: left;
+}
+
+.dm-card-featured .dm-back-quote {
+    font-size: 1.02rem;
+    line-height: 1.62;
+}
+
+.dm-back-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.dm-back-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.dm-back-pill {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.dm-back-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.dm-back-action-btn:hover {
+    background: rgba(255, 255, 255, 0.38);
+    color: #ffffff;
+    transform: scale(1.08);
 }
 
 .dm-card-accent-bar {
@@ -6930,36 +7342,7 @@ main:has(.dm-hero) {
    Side Testimonials (Left & Right Flanking Cards)
    -------------------------------------------------------------------------- */
 .dm-card-side {
-    padding: 28px 24px 24px;
-    opacity: 0.92;
-    transform: scale(0.96);
-    background: #ffffff;
-}
-
-.dm-card-left {
-    transform-origin: right center;
-}
-
-.dm-card-right {
-    transform-origin: left center;
-}
-
-.dm-card-side:hover {
-    opacity: 1;
-    transform: scale(0.98) translateY(-4px);
-    border-color: rgba(99, 102, 241, 0.35);
-    box-shadow:
-        0 14px 34px -8px rgba(15, 23, 42, 0.1),
-        0 2px 8px -2px rgba(15, 23, 42, 0.04);
-}
-
-.dm-card-side:hover .dm-card-quote-icon {
-    transform: scale(1.1);
-    color: #4f46e5;
-}
-
-.dm-card-side:hover .dm-avatar-circle {
-    transform: scale(1.06);
+    opacity: 0.96;
 }
 
 /* --------------------------------------------------------------------------
@@ -6968,48 +7351,39 @@ main:has(.dm-hero) {
 .dm-testimonial-featured-wrap {
     position: relative;
     z-index: 5;
-    min-height: 380px;
-}
-
-.dm-card-featured {
-    padding: 36px 36px 32px;
-    border-radius: 26px;
-    border: 2px solid rgba(99, 102, 241, 0.22);
-    box-shadow:
-        0 20px 48px -12px rgba(79, 70, 229, 0.12),
-        0 4px 18px -2px rgba(15, 23, 42, 0.04);
-    background: #ffffff;
-    transform: translateY(0);
+    min-height: 360px;
 }
 
 .dm-featured-top-glow {
     position: absolute;
     top: 0;
-    left: 20%;
-    right: 20%;
-    height: 3px;
-    background: linear-gradient(90deg, #38bdf8 0%, #6366f1 50%, #c084fc 100%);
-    border-radius: 9999px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
 }
 
-.dm-card-featured:hover {
-    transform: translateY(-6px);
-    border-color: rgba(99, 102, 241, 0.45);
-    box-shadow:
-        0 26px 56px -12px rgba(79, 70, 229, 0.18),
-        0 8px 24px -4px rgba(15, 23, 42, 0.06);
-}
-
-.dm-card-featured:hover .dm-card-quote-icon.main-quote {
-    transform: scale(1.12);
-}
-
-.dm-card-featured:hover .dm-avatar-circle {
-    transform: scale(1.08);
-}
-
-.dm-card-featured:hover .dm-tech-pill {
-    transform: translateY(-1px);
+@media (prefers-reduced-motion: reduce) {
+    .dm-hang-pivot {
+        transform: none !important;
+    }
+    .dm-flip-inner {
+        transition: opacity 0.25s ease, transform 0.25s ease !important;
+        transform: none !important;
+    }
+    .dm-flip-back {
+        animation: none !important;
+        opacity: 0;
+        pointer-events: none;
+    }
+    .dm-flip-card.is-flipped .dm-flip-front {
+        opacity: 0;
+    }
+    .dm-flip-card.is-flipped .dm-flip-back {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none !important;
+    }
 }
 
 /* --------------------------------------------------------------------------
@@ -7126,19 +7500,16 @@ main:has(.dm-hero) {
 
 @media (max-width: 992px) {
     .dm-testimonial-stage {
-        grid-template-columns: 1fr;
-        max-width: 640px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 760px;
         gap: 24px;
     }
 
-    .dm-card-side {
-        transform: none !important;
-        opacity: 1;
-        padding: 24px 22px;
-    }
-
-    .dm-card-side:hover {
-        transform: translateY(-4px) !important;
+    .dm-hang-slot.dm-hang-center {
+        grid-column: 1 / -1;
+        max-width: 480px;
+        margin: 0 auto;
+        width: 100%;
     }
 
     .dm-testimonial-code-chip {
@@ -7177,7 +7548,7 @@ main:has(.dm-hero) {
         scroll-snap-type: x mandatory !important;
         scroll-behavior: smooth !important;
         -webkit-overflow-scrolling: touch !important;
-        padding: 10px calc(50vw - 150px) 24px calc(50vw - 150px) !important;
+        padding: 28px calc(50vw - 150px) 24px calc(50vw - 150px) !important;
         gap: 16px !important;
         margin: 0 0 24px 0 !important;
         width: 100% !important;
@@ -7185,18 +7556,25 @@ main:has(.dm-hero) {
         scrollbar-width: none !important; /* Firefox */
     }
 
+    .dm-hanging-string-svg {
+        top: 6px;
+        left: 0;
+        width: 1120px;
+        min-width: 100%;
+    }
+
     .dm-testimonial-stage::-webkit-scrollbar {
         display: none !important; /* Chrome, Safari, Edge */
     }
 
-    /* Each Card Centered & Snapped on Mobile */
-    .dm-testimonial-stage > * {
+    /* Each Hanging Slot Centered & Snapped on Mobile */
+    .dm-testimonial-stage > .dm-hang-slot {
         flex: 0 0 300px !important;
         width: 300px !important;
         max-width: 85vw !important;
         scroll-snap-align: center !important;
         scroll-snap-stop: always !important;
-        margin: 0 auto !important;
+        margin: 0 !important;
         box-sizing: border-box !important;
     }
 
@@ -7206,20 +7584,10 @@ main:has(.dm-hero) {
         flex-direction: column !important;
     }
 
-    .dm-card-side {
-        width: 100% !important;
-        box-sizing: border-box !important;
+    .dm-flip-front,
+    .dm-flip-back {
         padding: 24px 20px 22px !important;
         border-radius: 20px !important;
-        background: #ffffff !important;
-    }
-
-    .dm-card-featured {
-        width: 100% !important;
-        box-sizing: border-box !important;
-        padding: 24px 20px 22px !important;
-        border-radius: 20px !important;
-        background: #ffffff !important;
     }
 
     .quote-featured {

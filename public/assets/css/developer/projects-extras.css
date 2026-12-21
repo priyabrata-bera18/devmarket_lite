@@ -1,0 +1,26 @@
+/* Extracted from resources\views\developer\projects\index.blade.php - zero visual regression */
+                    #projectsTableView {
+                        max-height: 460px;
+                        overflow-y: auto;
+                    }
+                    #projectsTableView thead th {
+                        position: sticky;
+                        top: 0;
+                        background: #ffffff;
+                        z-index: 2;
+                    }
+                    .dm-proj-card-title,
+                    .dm-proj-card-title a {
+                        text-decoration: none !important;
+                        color: inherit;
+                    }
+                    .dm-proj-card-title a:hover {
+                        color: #2563eb;
+                    }
+                    .dm-proj-card-title {
+                        display: -webkit-box;
+                        -webkit-line-clamp: 1;
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+                    }
+                

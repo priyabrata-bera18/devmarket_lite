@@ -71,7 +71,9 @@
     $primaryImage = $galleryItems->get($primaryGalleryIndex);
 
     $technologies = $project->technologies ?? collect();
-    $hasDemo = !empty($project->demo_url);
+    $hasDemo = !empty($project->demo_url)
+        && filter_var($project->demo_url, FILTER_VALIDATE_URL) !== false
+        && in_array(strtolower((string) parse_url($project->demo_url, PHP_URL_SCHEME)), ['http', 'https'], true);
     $hasSourceZip = !empty($project->source_zip);
     $zipSizeBytes = (int) ($project->source_zip_size_bytes ?? 0);
     $formattedZipSize = null;
@@ -569,7 +571,7 @@
                             @if($hasDemo)
                                 <a href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer" class="dm-pdp-cta-secondary">
                                     <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-                                    <span>Open Live Demo</span>
+                                    <span>{{ $project->previewTypeLabel() }}</span>
                                 </a>
                             @endif
 
@@ -580,6 +582,26 @@
                                         data-bs-target="#dmContactDeveloperModal">
                                     <i class="bi bi-chat-dots" aria-hidden="true"></i>
                                     <span>Contact Developer</span>
+                                </button>
+                            @endif
+
+                            @php
+                                $authUser = auth('test')->user();
+                                $isBuyer = $authUser && $authUser->role === 'buyer';
+                                $isWishlisted = $isBuyer ? \App\Models\Wishlist::where('buyer_id', $authUser->id)->where('project_id', $project->id)->exists() : false;
+                            @endphp
+                            @if(!$authUser || $isBuyer)
+                                <button type="button"
+                                        class="dm-pdp-cta-ghost dm-wishlist-toggle-btn {{ $isWishlisted ? 'is-wishlisted' : '' }}"
+                                        data-project-id="{{ $project->id }}"
+                                        data-wishlisted="{{ $isWishlisted ? '1' : '0' }}"
+                                        data-guest="{{ $authUser ? '0' : '1' }}"
+                                        data-store-url="{{ route('buyer.wishlist.store', $project->id) }}"
+                                        data-destroy-url="{{ route('buyer.wishlist.destroy', $project->id) }}"
+                                        aria-pressed="{{ $isWishlisted ? 'true' : 'false' }}"
+                                        title="{{ $isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist' }}">
+                                    <i class="{{ $isWishlisted ? 'bi bi-heart-fill text-danger' : 'bi bi-heart' }}" aria-hidden="true"></i>
+                                    <span>{{ $isWishlisted ? 'Saved in Wishlist' : 'Save to Wishlist' }}</span>
                                 </button>
                             @endif
                         </div>

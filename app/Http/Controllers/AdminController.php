@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Project;
+use App\Models\Registration;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -24,7 +26,8 @@ class AdminController extends Controller
             'password' => $request->password
         ];
 
-        if (Auth::guard('admin')->attempt($credentials)) {
+        $remember = $request->boolean('remember');
+        if (Auth::guard('admin')->attempt($credentials, $remember)) {
             $request->session()->regenerate();
             return redirect()->route('admin.dashboard');
         }
@@ -32,24 +35,62 @@ class AdminController extends Controller
         return back()->withInput($request->only('email'))->with('failed', 'Invalid admin email or password.');
     }
 
-    public function dashboard()
+    public function dashboard(Request $request)
     {
-        // Reusable fallback statistics for dashboard
-        $totalUsers = 1248;
-        $totalDevelopers = 428;
-        $totalBuyers = 820;
-        $totalProjects = 356;
-        $totalOrders = 1024;
-        $totalRevenue = '₹2.48L';
+        $analytics = app(\App\Services\AdminDashboardAnalyticsService::class);
+        $period = $analytics->normalizePeriod($request->query('period', '30D'));
+        $currency = $analytics->normalizeCurrency($request->query('currency', 'INR'));
+
+        $overview = $analytics->getOverviewStatistics($period, $currency);
+        $revenueChart = $analytics->getRevenueChartData($period, $currency);
+        $projectStatus = $analytics->getProjectStatusDistribution();
+
+        $totalUsers = $overview['total_users'];
+        $totalDevelopers = $overview['total_developers'];
+        $totalBuyers = $overview['total_buyers'];
+        $totalProjects = $overview['total_projects'];
+        $totalOrders = $overview['total_orders'];
+        $totalRevenue = ($currency === 'USD' ? '$' : '₹') . number_format($overview['total_revenue'], 2);
+
+        $approvedProjects = $projectStatus['distribution']['approved']['count'] ?? 0;
+        $pendingProjects = $projectStatus['distribution']['pending']['count'] ?? 0;
+        $rejectedProjects = $projectStatus['distribution']['rejected']['count'] ?? 0;
+
+        $recentUsers = Registration::latest()->take(5)->get();
+        $recentProjects = Project::with(['developer', 'category'])->latest()->take(5)->get();
 
         return view('admin.dashboard', compact(
             'totalUsers',
             'totalDevelopers',
             'totalBuyers',
             'totalProjects',
+            'approvedProjects',
+            'pendingProjects',
+            'rejectedProjects',
+            'recentUsers',
+            'recentProjects',
             'totalOrders',
-            'totalRevenue'
+            'totalRevenue',
+            'overview',
+            'revenueChart',
+            'projectStatus',
+            'period',
+            'currency'
         ));
+    }
+
+    public function dashboardAnalytics(Request $request)
+    {
+        $analytics = app(\App\Services\AdminDashboardAnalyticsService::class);
+        $period = $analytics->normalizePeriod($request->query('period', '30D'));
+        $currency = $analytics->normalizeCurrency($request->query('currency', 'INR'));
+
+        return response()->json([
+            'success' => true,
+            'overview' => $analytics->getOverviewStatistics($period, $currency),
+            'revenue_chart' => $analytics->getRevenueChartData($period, $currency),
+            'project_status' => $analytics->getProjectStatusDistribution(),
+        ]);
     }
 
     public function logout(Request $request)

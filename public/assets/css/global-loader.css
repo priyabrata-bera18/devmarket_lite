@@ -1,0 +1,326 @@
+/* ==========================================================================
+   DevMarket Lite — Signature Global Animated Loading System
+   Variants: Full Page Overlay, Inline Loader, Button State, Skeletons
+   ========================================================================== */
+:root {
+    --dm-ld-bg: #080b18;
+    --dm-ld-blue: #3867ff;
+    --dm-ld-violet: #8052ff;
+    --dm-ld-white: #f5f7ff;
+}
+
+/* A. Full Page Loader Overlay */
+.dm-loader-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8, 11, 24, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.dm-loader-overlay.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Pause expensive animations while hidden */
+.dm-loader-overlay.is-hidden .dm-loader-ring,
+.dm-loader-overlay.is-hidden .dm-loader-orbit-dot,
+.dm-loader-overlay.is-hidden .dm-loader-logo,
+.dm-loader-overlay.is-hidden .dm-loader-bracket,
+.dm-loader-overlay.is-hidden .dm-loader-progress-bar,
+.dm-loader-overlay.is-hidden .dm-loader-ambient {
+    animation-play-state: paused !important;
+}
+
+.dm-loader-ambient {
+    position: absolute;
+    width: min(460px, 85vw);
+    height: min(460px, 85vw);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 103, 255, 0.24) 0%, rgba(128, 82, 255, 0.16) 42%, transparent 70%);
+    filter: blur(28px);
+    animation: dmLdGlowPulse 2.8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.dm-loader-stage {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.dm-loader-emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.dm-loader-bracket {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--dm-ld-blue);
+    text-shadow: 0 0 18px rgba(56, 103, 255, 0.55);
+    user-select: none;
+}
+
+.dm-bracket-left {
+    animation: dmLdBracketLeft 1.6s ease-in-out infinite alternate;
+}
+
+.dm-bracket-right {
+    color: var(--dm-ld-violet);
+    text-shadow: 0 0 18px rgba(128, 82, 255, 0.55);
+    animation: dmLdBracketRight 1.6s ease-in-out infinite alternate;
+}
+
+.dm-loader-orbit-wrap {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dm-loader-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: var(--dm-ld-blue);
+    border-right-color: var(--dm-ld-violet);
+    box-shadow: 0 0 24px -6px rgba(56, 103, 255, 0.55);
+    animation: dmLdSpin 1.3s linear infinite;
+}
+
+.dm-loader-orbit-dot {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    animation: dmLdSpin 2.4s linear infinite;
+}
+
+.dm-loader-orbit-dot::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: #60a5fa;
+    box-shadow: 0 0 10px #60a5fa;
+}
+
+.dm-dot-b {
+    animation-duration: 3.1s;
+    animation-direction: reverse;
+}
+
+.dm-dot-b::before {
+    top: auto;
+    bottom: 0;
+    background: #c084fc;
+    box-shadow: 0 0 10px #c084fc;
+}
+
+.dm-loader-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    object-fit: contain;
+    animation: dmLdLogoPulse 1.8s ease-in-out infinite;
+    filter: drop-shadow(0 6px 18px rgba(56, 103, 255, 0.35));
+}
+
+.dm-loader-brand {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--dm-ld-white);
+    margin-bottom: 4px;
+}
+
+.dm-loader-brand span {
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.dm-loader-sub {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    font-size: 0.8rem;
+    color: rgba(245, 247, 255, 0.62);
+    margin-bottom: 18px;
+}
+
+.dm-loader-progress {
+    width: 170px;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+.dm-loader-progress-bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 44%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--dm-ld-blue), var(--dm-ld-violet));
+    animation: dmLdProgressSlide 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* B. Inline Loader Variant */
+.dm-loader-inline {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(56, 103, 255, 0.22);
+    border-top-color: var(--dm-ld-blue);
+    border-right-color: var(--dm-ld-violet);
+    animation: dmLdSpin 0.75s linear infinite;
+    vertical-align: middle;
+}
+
+.dm-loader-inline.is-sm {
+    width: 14px;
+    height: 14px;
+    border-width: 1.8px;
+}
+
+.dm-loader-inline.is-lg {
+    width: 28px;
+    height: 28px;
+    border-width: 2.5px;
+}
+
+/* C. Button Loading State Helper */
+.dm-btn-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.82;
+}
+
+/* D. Content Skeleton Loader */
+.dm-skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #eef2f7 25%, #f8fafc 50%, #eef2f7 75%);
+    background-size: 200% 100%;
+    animation: dmLdShimmer 1.4s ease-in-out infinite;
+}
+
+.dm-skeleton-text {
+    height: 12px;
+    margin-bottom: 8px;
+}
+
+.dm-skeleton-title {
+    height: 18px;
+    width: 65%;
+    margin-bottom: 12px;
+}
+
+/* Keyframes */
+@keyframes dmLdSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes dmLdLogoPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+
+@keyframes dmLdGlowPulse {
+    0%, 100% { transform: scale(0.95); opacity: 0.75; }
+    50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes dmLdBracketLeft {
+    from { transform: translateX(-4px); opacity: 0.72; }
+    to { transform: translateX(2px); opacity: 1; }
+}
+
+@keyframes dmLdBracketRight {
+    from { transform: translateX(4px); opacity: 0.72; }
+    to { transform: translateX(-2px); opacity: 1; }
+}
+
+@keyframes dmLdProgressSlide {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(240%); }
+}
+
+@keyframes dmLdShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Responsive */
+@media (max-width: 767.98px) {
+    .dm-loader-orbit-wrap {
+        width: 76px;
+        height: 76px;
+    }
+
+    .dm-loader-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .dm-loader-bracket {
+        font-size: 1.55rem;
+    }
+
+    .dm-loader-emblem {
+        gap: 12px;
+    }
+
+    .dm-loader-brand {
+        font-size: 1.05rem;
+    }
+
+    .dm-loader-sub {
+        font-size: 0.75rem;
+        max-width: 260px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .dm-loader-ring,
+    .dm-loader-orbit-dot,
+    .dm-loader-logo,
+    .dm-loader-bracket,
+    .dm-loader-ambient,
+    .dm-loader-progress-bar,
+    .dm-loader-inline,
+    .dm-skeleton {
+        animation: none !important;
+    }
+}

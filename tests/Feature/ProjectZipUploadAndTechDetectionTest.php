@@ -599,4 +599,58 @@ class ProjectZipUploadAndTechDetectionTest extends TestCase
         $this->assertContains('PHP', $techNames);
         $this->assertNotContains('MySQL', $techNames);
     }
+
+    /** 21. Pre-submit B2 ZIP analysis endpoint detects technologies and excludes unauthorized users */
+    public function test_21_pre_submit_b2_zip_analysis_endpoint_works_and_enforces_ownership(): void
+    {
+        Storage::fake('b2');
+
+        $laravelTech = \App\Models\Technology::firstOrCreate(
+            ['slug' => 'laravel'],
+            ['name' => 'Laravel', 'category' => 'Framework', 'status' => 'active']
+        );
+        $inactiveTech = \App\Models\Technology::firstOrCreate(
+            ['slug' => 'vue-js'],
+            ['name' => 'Vue.js', 'category' => 'Frontend', 'status' => 'inactive']
+        );
+
+        $zipFile = $this->createZipWithFiles([
+            'composer.json' => json_encode(['require' => ['php' => '^8.2', 'laravel/framework' => '^12.0']]),
+            'package.json' => json_encode(['dependencies' => ['vue' => '^3.4.0']]),
+            'artisan' => '<?php define("LARAVEL_START", true);',
+        ], 'pre_submit.zip');
+
+        $objectKey = 'projects/source-zips/pre_submit.zip';
+        Storage::disk('b2')->put($objectKey, file_get_contents($zipFile->getRealPath()));
+
+        $session = \App\Models\B2MultipartUpload::create([
+            'developer_id' => $this->developer1->id,
+            'upload_id' => 'up_test_123',
+            'object_key' => $objectKey,
+            'client_filename' => 'pre_submit.zip',
+            'file_size' => 1024,
+            'part_size' => 5242880,
+            'total_parts' => 1,
+            'status' => 'completed',
+            'completed_at' => now(),
+            'expires_at' => now()->addHours(2),
+        ]);
+
+        // Unauthorized developer cannot analyze another developer's session
+        $this->actingAs($this->developer2, 'test')
+            ->postJson(route('developer.projects.zip-upload.analyze'), ['upload_session_id' => $session->id])
+            ->assertStatus(403);
+
+        // Owner developer receives matched active IDs (Laravel) and excludes inactive (Vue.js)
+        $res = $this->actingAs($this->developer1, 'test')
+            ->postJson(route('developer.projects.zip-upload.analyze'), ['upload_session_id' => $session->id]);
+
+        $res->assertOk()
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('analysis_method', 'static');
+
+        $matchedIds = $res->json('matched_technology_ids');
+        $this->assertContains($laravelTech->id, $matchedIds);
+        $this->assertNotContains($inactiveTech->id, $matchedIds);
+    }
 }

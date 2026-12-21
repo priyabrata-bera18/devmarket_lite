@@ -1,0 +1,37 @@
+/* Extracted from resources\views\developer\dashboard.blade.php - zero visual regression */
+    @media (min-width: 992px) {
+        .dm-dev-recent-sales-card {
+            grid-column: 1;
+        }
+        .dm-dev-quick-actions-card {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            align-self: start;
+        }
+    }
+    @media (max-width: 991.98px) {
+        .dm-dev-card {
+            min-width: 0;
+            width: 100%;
+        }
+    }
+    @media (max-width: 767.98px) {
+        .dm-dev-recent-sales-card table {
+            font-size: 0.78rem;
+        }
+        .dm-dev-recent-sales-card table th,
+        .dm-dev-recent-sales-card table td {
+            padding: 0.55rem 0.45rem !important;
+            white-space: nowrap;
+        }
+    }
+    .dm-dev-table-scroll {
+        max-height: 360px;
+        overflow-y: auto;
+    }
+    .dm-dev-table-scroll thead th {
+        position: sticky;
+        top: 0;
+        background: #ffffff;
+        z-index: 2;
+    }

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'About DevMarket Lite')
 @section('body_class', 'dm-page-about')
@@ -588,269 +588,92 @@
     </section>
 
     <!-- ==========================================================================
+    <!-- ==========================================================================
          SECTION 6: UNIFIED MARKETPLACE (FOR CREATORS & FOR BUYERS)
          ========================================================================== -->
-    <section class="about-unified-section" id="aboutPlatformRoles" aria-label="Creators and Buyers Ecosystem">
+    <section class="py-5" id="aboutPlatformRoles" aria-label="Creators and Buyers Ecosystem">
         <div class="container-xl position-relative z-2">
-            <!-- Section Header -->
-            <div class="text-center max-w-2xl mx-auto mb-5">
-                <span class="about-section-eyebrow">Two Roles • One Thriving Economy</span>
-                <h2 class="about-section-title">
+            <div class="text-center mx-auto mb-5" style="max-width: 720px;">
+                <span class="about-section-eyebrow">Two Roles &bull; One Thriving Ecosystem</span>
+                <h2 class="about-section-title mb-3">
                     Turn Code Into Revenue. <br class="d-none d-sm-inline">
                     <span class="dm-gradient-text">Find What You Need to Launch.</span>
                 </h2>
-                <p class="about-section-desc">
-                    Whether you're an engineer monetizing your best production-tested software or a founder hunting for ready-to-deploy architecture, DevMarket Lite bridges the gap seamlessly.
+                <p class="about-section-desc mb-0">
+                    Whether you're a developer monetizing production-ready software or a buyer searching for clean source code, DevMarket Lite connects both sides in one place.
                 </p>
-
-                <!-- Interactive View Switcher Tabs -->
-                <div class="about-hub-nav-wrap mt-4" role="tablist" aria-label="Marketplace Role Selector">
-                    <button type="button" class="about-hub-tab active" data-role-filter="all" role="tab" aria-selected="true">
-                        <span>Show Both</span>
-                    </button>
-                    <button type="button" class="about-hub-tab" data-role-filter="creator" role="tab" aria-selected="false">
-                        <span class="hub-tab-icon">💻</span>
-                        <span>For Creators</span>
-                    </button>
-                    <button type="button" class="about-hub-tab" data-role-filter="buyer" role="tab" aria-selected="false">
-                        <span class="hub-tab-icon">⚡</span>
-                        <span>For Buyers</span>
-                    </button>
-                </div>
             </div>
 
-            <!-- Dual Marketplace Showcase Columns -->
-            <div class="row g-4 align-items-stretch" id="aboutHubCardsRow">
-
-                <!-- CARD 1: FOR CREATORS & DEVELOPERS -->
-                <div class="col-lg-6 about-hub-col" data-role-card="creator">
-                    <div class="about-glass-card about-hub-card hub-creator-card h-100 d-flex flex-column">
-                        <!-- Top Ambient Aura -->
-                        <div class="hub-card-aura aura-indigo" aria-hidden="true"></div>
-
-                        <!-- Card Header & Badge -->
-                        <div class="hub-card-header mb-4">
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <span class="hub-role-badge badge-creator">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="16 18 22 12 16 6"></polyline>
-                                        <polyline points="8 6 2 12 8 18"></polyline>
-                                    </svg>
-                                    For Developers &amp; Creators
-                                </span>
-                                <span class="hub-perk-tag">Keep 90% Revenue</span>
-                            </div>
-                            <h3 class="hub-card-title">Turn Your Code Into a Product</h3>
-                            <p class="hub-card-subtitle">
-                                Don't let your finished software gather dust in private repos. Publish your code, reach thousands of global buyers, and generate recurring passive income.
-                            </p>
+            <div class="row g-4 align-items-stretch">
+                <!-- For Developers & Creators -->
+                <div class="col-lg-6">
+                    <div class="h-100 bg-white border rounded-4 p-4 p-md-5 shadow-sm d-flex flex-column" style="border-top: 4px solid #6366f1 !important;">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 fw-semibold">&lt;/&gt; For Developers &amp; Creators</span>
+                            <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-semibold">Keep {{ number_format(100 - (float) config('services.marketplace.commission_rate', 15.00), 0) }}% Net Earnings</span>
                         </div>
+                        <h3 class="h4 fw-bold text-dark mb-2">Turn Your Code Into a Product</h3>
+                        <p class="text-muted mb-4">Publish finished software projects, reach buyers directly, and track sales from your Developer Dashboard.</p>
 
-                        <!-- Core Creator Highlights -->
-                        <ul class="about-checklist hub-checklist mb-4">
-                            <li>
-                                <span class="about-check-icon">✓</span>
-                                <span><strong>Showcase completed projects:</strong> Upload full source code with framework and architecture tags.</span>
+                        <ul class="list-unstyled d-flex flex-column gap-3 mb-4 flex-grow-1">
+                            <li class="d-flex gap-3">
+                                <span class="text-primary fw-bold">&check;</span>
+                                <span><strong>Private Cloud Uploads:</strong> Upload source-code ZIPs directly to private Backblaze B2 storage with automated manifest technology detection.</span>
                             </li>
-                            <li>
-                                <span class="about-check-icon">✓</span>
-                                <span><strong>Embedded live previews:</strong> Hook interactive sandbox demos so buyers experience your app live.</span>
+                            <li class="d-flex gap-3">
+                                <span class="text-primary fw-bold">&check;</span>
+                                <span><strong>Rich Listings &amp; Demos:</strong> Showcase gallery screenshots, documentation, verified tech stacks, and live demo URLs.</span>
                             </li>
-                            <li>
-                                <span class="about-check-icon">✓</span>
-                                <span><strong>Transparent pricing &amp; licensing:</strong> You control the price with zero lock-in and keep 90% of every sale.</span>
+                            <li class="d-flex gap-3">
+                                <span class="text-primary fw-bold">&check;</span>
+                                <span><strong>Transparent Earnings Ledger:</strong> Every verified sale records gross revenue, platform commission, and net earnings automatically.</span>
                             </li>
-                            <li>
-                                <span class="about-check-icon">✓</span>
-                                <span><strong>Creator telemetry:</strong> Monitor impressions, demo engagement, downloads, and real-time Stripe payouts.</span>
+                            <li class="d-flex gap-3">
+                                <span class="text-primary fw-bold">&check;</span>
+                                <span><strong>Admin-Reviewed Withdrawals:</strong> Save encrypted payout account references and submit manual withdrawal requests securely.</span>
                             </li>
                         </ul>
 
-                        <!-- Live Visual Preview Replica (Featured Card) -->
-                        <div class="hub-visual-box mb-4 mt-auto">
-                            <div class="hub-visual-label">
-                                <span>Live Project Listing Preview</span>
-                                <span class="hub-label-dot"></span>
-                            </div>
-                            <div class="about-sample-card-wrap">
-                                <article class="dm-project-card m-0">
-                                    <div class="dm-card-notch-wrap">
-                                        <div class="dm-card-notch">
-                                            <span class="dm-notch-app-icon dm-icon-ai-saas">
-                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                                                </svg>
-                                            </span>
-                                            <span class="dm-notch-title">SaaS Engine</span>
-                                            <span class="dm-notch-badge dm-notch-badge-verified">✓ Verified</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="dm-card-body">
-                                        <div class="dm-project-thumbnail-wrap">
-                                            <div class="dm-project-thumbnail">
-                                                <img src="{{ asset('assets/images/projects/ai-saas.jpg') }}" alt="Laravel SaaS Preview" class="dm-project-thumb-img">
-                                                <div class="dm-thumb-overlay">
-                                                    <span class="dm-thumb-tag">
-                                                        <span class="dm-thumb-pulse" aria-hidden="true"></span>Live Preview
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="dm-tech-stack-row">
-                                            <span class="dm-tech-tag dm-tech-laravel"><span class="dm-tech-tag-dot"></span>Laravel</span>
-                                            <span class="dm-tech-tag dm-tech-php"><span class="dm-tech-tag-dot"></span>PHP</span>
-                                            <span class="dm-tech-tag dm-tech-mysql"><span class="dm-tech-tag-dot"></span>MySQL</span>
-                                            <span class="dm-tech-tag dm-tech-bootstrap"><span class="dm-tech-tag-dot"></span>Bootstrap</span>
-                                        </div>
-
-                                        <h4 class="dm-project-title mt-2">Laravel SaaS Multi-Tenant Dashboard</h4>
-
-                                        <div class="dm-rating-row mt-2">
-                                            <span class="dm-stars" style="color: #f59e0b;">★★★★★</span>
-                                            <span class="dm-rating-num fw-bold">4.9</span>
-                                            <span class="dm-reviews-count text-muted fs-12">(128 reviews)</span>
-                                        </div>
-
-                                        <div class="dm-price-row mt-3">
-                                            <div class="dm-price-wrap">
-                                                <span class="dm-price-current">$49.00</span>
-                                                <span class="dm-price-old">$89.00</span>
-                                            </div>
-                                            <span class="btn-demo-badge">Live Demo</span>
-                                        </div>
-                                    </div>
-                                </article>
-                            </div>
-                        </div>
-
-                        <!-- Card CTA Footer -->
-                        <div class="hub-card-footer pt-3 mt-2 border-top">
-                            <a href="{{ route('user.register') }}" class="dm-btn dm-btn-primary w-100 justify-content-center">
-                                <span class="dm-btn-text">Join as a Developer &amp; Start Selling</span>
-                                <span class="dm-btn-icon">→</span>
-                            </a>
-                        </div>
+                        <a href="{{ route('user.register') }}" class="btn btn-primary rounded-pill py-2 px-4 fw-semibold w-100 mt-auto">
+                            Join as a Developer &amp; Start Selling &rarr;
+                        </a>
                     </div>
                 </div>
 
-                <!-- CARD 2: FOR BUYERS & FOUNDERS -->
-                <div class="col-lg-6 about-hub-col" data-role-card="buyer">
-                    <div class="about-glass-card about-hub-card hub-buyer-card h-100 d-flex flex-column">
-                        <!-- Top Ambient Aura -->
-                        <div class="hub-card-aura aura-sky" aria-hidden="true"></div>
-
-                        <!-- Card Header & Badge -->
-                        <div class="hub-card-header mb-4">
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <span class="hub-role-badge badge-buyer">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="11" cy="11" r="8"></circle>
-                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                    </svg>
-                                    For Buyers &amp; Startups
-                                </span>
-                                <span class="hub-perk-tag tag-sky">100% Full Source Code</span>
-                            </div>
-                            <h3 class="hub-card-title">Find the Software You Need</h3>
-                            <p class="hub-card-subtitle">
-                                Skip 6+ months of boilerplate development. Explore production-ready, verified codebases and launch your startup or commercial app in days.
-                            </p>
+                <!-- For Buyers & Startups -->
+                <div class="col-lg-6">
+                    <div class="h-100 bg-white border rounded-4 p-4 p-md-5 shadow-sm d-flex flex-column" style="border-top: 4px solid #0ea5e9 !important;">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                            <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2 fw-semibold">For Buyers &amp; Startups</span>
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 fw-semibold">Verified Listings</span>
                         </div>
+                        <h3 class="h4 fw-bold text-dark mb-2">Find the Software You Need</h3>
+                        <p class="text-muted mb-4">Explore admin-reviewed projects organized by domain category and confirmed technology stack.</p>
 
-                        <!-- Core Buyer Highlights -->
-                        <ul class="about-checklist hub-checklist mb-4">
-                            <li>
-                                <span class="about-check-icon icon-sky">✓</span>
-                                <span><strong>Instant multi-stack discovery:</strong> Filter by exact frameworks, databases, and architectural categories.</span>
+                        <ul class="list-unstyled d-flex flex-column gap-3 mb-4 flex-grow-1">
+                            <li class="d-flex gap-3">
+                                <span class="text-info fw-bold">&check;</span>
+                                <span><strong>Smart Discovery:</strong> Filter approved projects by main category, subcategory, and confirmed programming technologies.</span>
                             </li>
-                            <li>
-                                <span class="about-check-icon icon-sky">✓</span>
-                                <span><strong>Interactive live previews:</strong> Test frontend workflows and admin panels before making any purchasing decision.</span>
+                            <li class="d-flex gap-3">
+                                <span class="text-info fw-bold">&check;</span>
+                                <span><strong>Pre-Purchase Previews:</strong> Inspect screenshots, documentation, technology stacks, and live demos before buying.</span>
                             </li>
-                            <li>
-                                <span class="about-check-icon icon-sky">✓</span>
-                                <span><strong>Lifetime source code ownership:</strong> Instant code download with commercial rights, clean PSR-12 structure.</span>
+                            <li class="d-flex gap-3">
+                                <span class="text-info fw-bold">&check;</span>
+                                <span><strong>Secure Razorpay Checkout:</strong> Orders are verified server-side via payment signatures and webhooks before unlocking downloads.</span>
                             </li>
-                            <li>
-                                <span class="about-check-icon icon-sky">✓</span>
-                                <span><strong>Verified clean code standard:</strong> Automated quality gates ensure zero security vulnerabilities or obfuscated scripts.</span>
+                            <li class="d-flex gap-3">
+                                <span class="text-info fw-bold">&check;</span>
+                                <span><strong>Wishlist &amp; Direct Messaging:</strong> Save favorite projects to your wishlist and message developers directly inside the platform.</span>
                             </li>
                         </ul>
 
-                        <!-- Live Visual Preview Mockup (Interactive Search Bar & Results) -->
-                        <div class="hub-visual-box mb-4 mt-auto">
-                            <div class="hub-visual-label">
-                                <span>Interactive Filter &amp; Search Engine</span>
-                                <span class="hub-label-dot dot-sky"></span>
-                            </div>
-                            <div class="about-glass-card about-mockup-search-box p-3 m-0 shadow-sm">
-                                <!-- Search Input Simulation -->
-                                <div class="about-mock-search-bar mb-2">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                        <circle cx="11" cy="11" r="8"></circle>
-                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                    </svg>
-                                    <span>Laravel E-commerce</span>
-                                </div>
-
-                                <!-- Filter Pills -->
-                                <div class="about-mock-filter-pills mb-3">
-                                    <span class="about-mock-pill">✓ Laravel 11</span>
-                                    <span class="about-mock-pill">✓ PHP 8.3</span>
-                                    <span class="about-mock-pill">✓ MySQL</span>
-                                    <span class="about-mock-pill" style="background: rgba(2, 132, 199, 0.1); color: #0284c7; border-color: rgba(2, 132, 199, 0.25);">✓ Stripe Ready</span>
-                                </div>
-
-                                <!-- Search Result Mini List -->
-                                <div class="about-mock-results">
-                                    <div class="about-mock-result-item">
-                                        <div class="d-flex align-items-center gap-2">
-                                            <span class="badge bg-indigo-subtle text-indigo rounded-circle">🛒</span>
-                                            <div>
-                                                <div class="about-mock-result-name">NovaShop Modern E-Commerce</div>
-                                                <div class="text-muted fs-11">Laravel 11 • Vue 3 • Tailwind</div>
-                                            </div>
-                                        </div>
-                                        <span class="about-mock-result-tag">$59</span>
-                                    </div>
-
-                                    <div class="about-mock-result-item">
-                                        <div class="d-flex align-items-center gap-2">
-                                            <span class="badge bg-sky-subtle text-sky rounded-circle">⚡</span>
-                                            <div>
-                                                <div class="about-mock-result-name">QuickCart Multi-Vendor Engine</div>
-                                                <div class="text-muted fs-11">PHP • MySQL • Bootstrap 5</div>
-                                            </div>
-                                        </div>
-                                        <span class="about-mock-result-tag">$49</span>
-                                    </div>
-
-                                    <div class="about-mock-result-item mb-0">
-                                        <div class="d-flex align-items-center gap-2">
-                                            <span class="badge bg-purple-subtle text-purple rounded-circle">📦</span>
-                                            <div>
-                                                <div class="about-mock-result-name">Inventory &amp; POS SaaS</div>
-                                                <div class="text-muted fs-11">Laravel • Livewire • MySQL</div>
-                                            </div>
-                                        </div>
-                                        <span class="about-mock-result-tag">$79</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card CTA Footer -->
-                        <div class="hub-card-footer pt-3 mt-2 border-top">
-                            <a href="{{ route('home.index') }}#projects" class="dm-btn dm-btn-ghost w-100 justify-content-center">
-                                <span class="dm-btn-text">Explore Verified Marketplace Projects</span>
-                                <span class="dm-btn-icon">→</span>
-                            </a>
-                        </div>
+                        <a href="{{ route('projects.index') }}" class="btn btn-outline-primary rounded-pill py-2 px-4 fw-semibold w-100 mt-auto">
+                            Explore Marketplace Projects &rarr;
+                        </a>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
@@ -862,59 +685,59 @@
         <div class="container-xl position-relative z-2">
             <div class="text-center max-w-2xl mx-auto mb-5">
                 <span class="about-section-eyebrow">Roadmap &amp; Evolution</span>
-                <h2 class="about-section-title">Where We're Going</h2>
+                <h2 class="about-section-title">Our Vision &amp; Core Capabilities</h2>
                 <p class="about-section-desc">
                     DevMarket Lite is designed to evolve into a complete ecosystem for discovering, showcasing and distributing software.
                 </p>
             </div>
 
             <div class="row g-4">
-                <!-- Vision 1 -->
+                <!-- Capability 1 (Live) -->
                 <div class="col-md-6 col-lg-3">
                     <div class="about-glass-card about-vision-card">
-                        <span class="about-vision-badge">Coming Later</span>
-                        <h3 class="about-vision-title">AI Project Analysis</h3>
-                        <p class="about-vision-desc">Automated code health checks, test coverage scoring, and framework security inspections.</p>
+                        <span class="about-vision-badge bg-success-subtle text-success">Live Now</span>
+                        <h3 class="about-vision-title">Automated Tech Detection</h3>
+                        <p class="about-vision-desc">Rule-based manifest scanning and optional AI-assisted classification detect languages and frameworks from uploaded ZIPs.</p>
                     </div>
                 </div>
 
-                <!-- Vision 2 -->
+                <!-- Capability 2 (Live) -->
                 <div class="col-md-6 col-lg-3">
                     <div class="about-glass-card about-vision-card">
-                        <span class="about-vision-badge">Coming Later</span>
-                        <h3 class="about-vision-title">Smart Recommendations</h3>
-                        <p class="about-vision-desc">Personalized discovery engine matching codebase recommendations to your tech stack.</p>
+                        <span class="about-vision-badge bg-success-subtle text-success">Live Now</span>
+                        <h3 class="about-vision-title">Devora AI Assistant</h3>
+                        <p class="about-vision-desc">Context-aware marketplace assistant for project discovery, side-by-side comparison, orders, earnings, and notifications.</p>
                     </div>
                 </div>
 
-                <!-- Vision 3 -->
+                <!-- Capability 3 (Live) -->
                 <div class="col-md-6 col-lg-3">
                     <div class="about-glass-card about-vision-card">
-                        <span class="about-vision-badge">Coming Later</span>
-                        <h3 class="about-vision-title">Secure Escrow Payments</h3>
-                        <p class="about-vision-desc">Protected multi-stage payouts ensuring buyer satisfaction and developer safety.</p>
+                        <span class="about-vision-badge bg-success-subtle text-success">Live Now</span>
+                        <h3 class="about-vision-title">Direct Messaging</h3>
+                        <p class="about-vision-desc">Built-in buyer-to-developer messaging for pre-sale questions, project details, and post-purchase communication.</p>
                     </div>
                 </div>
 
-                <!-- Vision 4 -->
+                <!-- Capability 4 (Live) -->
                 <div class="col-md-6 col-lg-3">
                     <div class="about-glass-card about-vision-card">
-                        <span class="about-vision-badge">Coming Later</span>
-                        <h3 class="about-vision-title">Developer Analytics</h3>
-                        <p class="about-vision-desc">Comprehensive telemetry on demo interactions, visitor conversion, and customer geographic reach.</p>
+                        <span class="about-vision-badge bg-success-subtle text-success">Live Now</span>
+                        <h3 class="about-vision-title">Earnings &amp; Sales Ledger</h3>
+                        <p class="about-vision-desc">Tracks gross sales, configurable platform commission, net developer earnings, and admin-reviewed withdrawal requests.</p>
                     </div>
                 </div>
 
-                <!-- Vision 5 -->
+                <!-- Vision 5 (Future) -->
                 <div class="col-md-6 col-lg-3">
                     <div class="about-glass-card about-vision-card">
                         <span class="about-vision-badge">Coming Later</span>
-                        <h3 class="about-vision-title">Compatibility Checker</h3>
-                        <p class="about-vision-desc">Instant verification of PHP, Node.js, and database version compatibility before purchase.</p>
+                        <h3 class="about-vision-title">Automated Live Payouts</h3>
+                        <p class="about-vision-desc">Automated live bank and UPI settlement via RazorpayX (currently sandbox mode only with manual admin approval).</p>
                     </div>
                 </div>
 
-                <!-- Vision 6 -->
+                <!-- Vision 6 (Future) -->
                 <div class="col-md-6 col-lg-3">
                     <div class="about-glass-card about-vision-card">
                         <span class="about-vision-badge">Coming Later</span>
@@ -923,16 +746,16 @@
                     </div>
                 </div>
 
-                <!-- Vision 7 -->
+                <!-- Vision 7 (Future) -->
                 <div class="col-md-6 col-lg-3">
                     <div class="about-glass-card about-vision-card">
                         <span class="about-vision-badge">Coming Later</span>
-                        <h3 class="about-vision-title">Direct Messaging</h3>
-                        <p class="about-vision-desc">Built-in real-time developer communication for pre-sale inquiries and technical onboarding.</p>
+                        <h3 class="about-vision-title">Compatibility Checker</h3>
+                        <p class="about-vision-desc">Instant verification of PHP, Node.js, and database version compatibility before purchase.</p>
                     </div>
                 </div>
 
-                <!-- Vision 8 -->
+                <!-- Vision 8 (Future) -->
                 <div class="col-md-6 col-lg-3">
                     <div class="about-glass-card about-vision-card">
                         <span class="about-vision-badge">Coming Later</span>
@@ -992,6 +815,91 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 10: FREQUENTLY ASKED QUESTIONS (FAQ)
+    ================================================================ -->
+    <section id="aboutFaq" class="py-5" aria-labelledby="aboutFaqHeading">
+        <div class="container" style="max-width: 900px;">
+            <div class="text-center mb-4 mb-md-5">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-2">FAQ</span>
+                <h2 id="aboutFaqHeading" class="about-section-title mb-2">Frequently Asked Questions</h2>
+                <p class="text-muted mb-0">Everything You Need to Know About DevMarket Lite</p>
+            </div>
+
+            <div class="accordion d-flex flex-column gap-3" id="devMarketAboutFaq">
+                @php
+                    $aboutFaqs = [
+                        [
+                            'q' => 'What is DevMarket Lite?',
+                            'a' => 'DevMarket Lite is a multi-vendor digital software marketplace where developers showcase and sell source-code projects, and buyers discover, purchase, and securely download approved software packages.',
+                        ],
+                        [
+                            'q' => 'Who can use DevMarket Lite?',
+                            'a' => 'Anyone can browse approved projects, categories, and technologies as a guest. Registered users can choose a Buyer account (to save wishlists, purchase, review, and download) or a Developer account (to upload projects, track sales, and manage earnings).',
+                        ],
+                        [
+                            'q' => 'How can I sell my project?',
+                            'a' => 'Create a Developer account, open your Developer Dashboard, and click Add Project. Upload your source-code ZIP archive directly to private storage, add thumbnails, gallery images, documentation, select your category and technologies, set your price, and submit for review.',
+                        ],
+                        [
+                            'q' => 'Are projects reviewed before publishing?',
+                            'a' => 'Yes. Submitted projects remain pending until reviewed and approved by an administrator. Approved projects are also scanned using rule-based manifest technology detection before becoming publicly visible.',
+                        ],
+                        [
+                            'q' => 'How can buyers download purchased projects?',
+                            'a' => 'After a verified paid order, buyers can download the private source-code ZIP package directly from their Buyer Dashboard or Orders page. Private storage paths are never exposed publicly, and downloads are tracked per order.',
+                        ],
+                        [
+                            'q' => 'What payment method is supported?',
+                            'a' => 'Online checkout payments are processed through Razorpay (operating in test mode in local development). Orders are marked paid only after server-side payment signature or webhook verification.',
+                        ],
+                        [
+                            'q' => 'How do developer earnings work?',
+                            'a' => 'For completed third-party sales, DevMarket Lite records gross sales, deducts the configurable marketplace commission (currently ' . number_format((float) config('services.marketplace.commission_rate', 15.00), 2) . '%), and credits net developer earnings to your earnings ledger. Self-purchases do not generate earnings.',
+                        ],
+                        [
+                            'q' => 'How can developers withdraw earnings?',
+                            'a' => 'Developers can save encrypted payout account references and submit withdrawal requests from their Developer Dashboard. Every request requires manual admin approval; approval alone does not mark a payout completed, and live RazorpayX bank/UPI payouts are not currently active in this local environment.',
+                        ],
+                        [
+                            'q' => 'Can I preview a project before purchasing?',
+                            'a' => 'Yes. Each project listing displays descriptions, thumbnails, gallery images, confirmed technology stacks, and a live demo link whenever the developer has provided one.',
+                        ],
+                        [
+                            'q' => 'How can I contact a developer?',
+                            'a' => 'Signed-in buyers can message developers directly using the built-in Messaging feature accessible from project detail pages and the navigation bar.',
+                        ],
+                    ];
+                @endphp
+
+                @foreach($aboutFaqs as $index => $faq)
+                    @php $faqId = 'aboutFaqItem' . $index; @endphp
+                    <div class="accordion-item border rounded-4 overflow-hidden shadow-sm bg-white">
+                        <h3 class="accordion-header">
+                            <button
+                                class="accordion-button {{ $index === 0 ? '' : 'collapsed' }} fw-semibold py-3 px-4"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#{{ $faqId }}"
+                                aria-expanded="{{ $index === 0 ? 'true' : 'false' }}"
+                                aria-controls="{{ $faqId }}">
+                                {{ $faq['q'] }}
+                            </button>
+                        </h3>
+                        <div
+                            id="{{ $faqId }}"
+                            class="accordion-collapse collapse {{ $index === 0 ? 'show' : '' }}"
+                            data-bs-parent="#devMarketAboutFaq">
+                            <div class="accordion-body text-muted pt-0 px-4 pb-4" style="line-height: 1.7;">
+                                {{ $faq['a'] }}
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>

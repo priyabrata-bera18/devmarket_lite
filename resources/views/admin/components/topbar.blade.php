@@ -39,17 +39,24 @@ $adminInitials = strtoupper(substr($adminName, 0, 1));
         {{-- Right Area: Global Search, Quick Link, Notifications & Profile Dropdown --}}
         <div class="topbar-right">
 
-            {{-- Search Bar --}}
-            <div class="topbar-search-wrap d-none d-md-flex">
+            {{-- Search Bar (Desktop/Tablet) + Mobile Icon --}}
+            <button type="button" class="btn btn-sm d-inline-flex d-md-none align-items-center justify-content-center rounded-circle p-0 me-1"
+                style="width:36px;height:36px;background:rgba(15,23,42,0.06);border:1px solid rgba(15,23,42,0.1);"
+                aria-label="Global Search"
+                onclick="if(typeof window.openAdminGlobalSearch==='function') window.openAdminGlobalSearch();">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+            <div class="topbar-search-wrap d-none d-md-flex" style="cursor:pointer;" onclick="if(typeof window.openAdminGlobalSearch==='function') window.openAdminGlobalSearch();">
                 <span class="search-icon">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="11" cy="11" r="8"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
                 </span>
-                <input type="text" class="topbar-search-input" placeholder="Search orders, users, projects... [⌘K]" id="topbarSearchInput">
+                <input type="text" class="topbar-search-input" placeholder="Search orders, users, projects... [⌘K]" id="topbarSearchInput" readonly>
                 <span class="search-kbd-shortcut">⌘K</span>
             </div>
+            @include('admin.components.global-search')
 
             @php
             $adminUser = Auth::guard('admin')->user();
@@ -111,7 +118,7 @@ $adminInitials = strtoupper(substr($adminName, 0, 1));
                         @forelse($notifications as $notification)
                         @php
                             $isUnread = is_null($notification->read_at);
-                            $categoryName = $notification->data['category_name'] ?? 'Category suggestion';
+                            $categoryName = $notification->data['title'] ?? $notification->data['category_name'] ?? 'Notification';
                             $message = $notification->data['message'] ?? 'New notification';
                             $clickUrl = route('admin.notifications.click', $notification->id);
                             $readUrl = route('admin.notifications.read', $notification->id);

@@ -17,6 +17,8 @@ class Conversation extends Model
         'developer_id',
         'project_id',
         'last_message_at',
+        'support_status',
+        'priority',
     ];
 
     protected $casts = [

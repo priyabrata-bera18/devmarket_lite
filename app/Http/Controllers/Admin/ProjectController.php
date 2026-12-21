@@ -132,6 +132,9 @@ class ProjectController extends Controller
             'primaryImage',
             'analysis',
             'b2Upload',
+            'documentation',
+            'documentationFiles',
+            'documentationReview.admin',
         ])->findOrFail($id);
 
         // Calculate source ZIP metadata securely
@@ -262,6 +265,74 @@ class ProjectController extends Controller
             Log::error("Admin ZIP download exception for project {$project->id}: " . $e->getMessage());
             return back()->with('error', 'An error occurred while streaming the project archive. Please check storage configuration.');
         }
+    }
+
+    /**
+     * Securely download or preview a private documentation file for Admin review.
+     */
+    public function downloadDocumentationFile(Project $project, \App\Models\ProjectDocumentationFile $file)
+    {
+        if ((int) $file->project_id !== (int) $project->id) {
+            abort(404);
+        }
+
+        $objectPath = $file->file_path;
+        if (str_contains($objectPath, '..') || str_starts_with($objectPath, '/') || str_starts_with($objectPath, '\\')) {
+            abort(403, 'Invalid documentation file path.');
+        }
+
+        if (!Storage::disk('local')->exists($objectPath)) {
+            return back()->with('error', 'Documentation file was not found on storage.');
+        }
+
+        if ($file->file_type === \App\Models\ProjectDocumentationFile::TYPE_SCREENSHOT) {
+            return Storage::disk('local')->response($objectPath, $file->original_name, [
+                'Cache-Control' => 'no-cache, private',
+            ]);
+        }
+
+        return Storage::disk('local')->download($objectPath, $file->original_name, [
+            'Cache-Control' => 'no-cache, private',
+        ]);
+    }
+
+    /**
+     * Save Admin documentation review checklist and feedback without altering project approval status.
+     */
+    public function saveDocumentationReview(Request $request, Project $project)
+    {
+        $validated = $request->validate([
+            'review_status' => 'required|string|in:reviewed,needs_improvement,not_provided',
+            'feedback' => 'nullable|string|max:2000',
+            'checklist' => 'nullable|array',
+            'checklist.*' => 'nullable|string|in:verified,needs_improvement,not_provided,not_applicable',
+        ]);
+
+        $adminId = auth('admin')->id();
+
+        $review = \App\Models\ProjectDocumentationReview::updateOrCreate(
+            ['project_id' => $project->id],
+            [
+                'admin_id' => $adminId,
+                'checklist' => $validated['checklist'] ?? [],
+                'feedback' => $validated['feedback'] ?? null,
+                'review_status' => $validated['review_status'],
+                'reviewed_at' => now(),
+            ]
+        );
+
+        if ($validated['review_status'] === 'needs_improvement' && !empty($validated['feedback']) && $project->developer) {
+            $project->developer->notify(new \App\Notifications\DeveloperNotification([
+                'type' => 'documentation_feedback',
+                'title' => 'Documentation Review Feedback',
+                'message' => 'Admin left documentation feedback for "' . $project->title . '": ' . Str::limit($validated['feedback'], 120),
+                'project_id' => $project->id,
+                'url' => route('projects.edit', $project->id),
+                'related_id' => $project->id,
+            ]));
+        }
+
+        return back()->with('success', 'Documentation review saved successfully.');
     }
 
     /**

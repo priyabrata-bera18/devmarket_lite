@@ -20,7 +20,7 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
             Explore DevMarket
             @endif
         </span>
-        <span class="dm-sheet-badge">
+        <span class="dm-sheet-badge" aria-label="{{ ucfirst($navUser->role ?? 'Guest') }} mode">
             {{ ucfirst($navUser->role ?? 'Guest') }}
         </span>
     </div>
@@ -28,15 +28,15 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
     <div class="dm-sheet-grid">
         @if($navUser && $navUser->role === 'developer')
         {{-- DEVELOPER ACTIONS (8 Quick Tiles) --}}
-        {{-- 1. Add Project --}}
-        <a href="#" class="dm-sheet-tile" title="Add Project">
+        {{-- 1. Projects --}}
+        <a href="{{ route('projects.index') }}" class="dm-sheet-tile {{ request()->routeIs('projects.index') ? 'active' : '' }}" title="Projects">
             <div class="dm-sheet-tile-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+                    <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
                 </svg>
             </div>
-            <span class="dm-sheet-tile-label">Add Project</span>
+            <span class="dm-sheet-tile-label">Projects</span>
         </a>
 
         {{-- 2. My Projects --}}
@@ -49,16 +49,14 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
             <span class="dm-sheet-tile-label">My Projects</span>
         </a>
 
-        {{-- 3. My Sales --}}
-        <a href="#" class="dm-sheet-tile" title="My Sales">
+        {{-- 3. Withdraw --}}
+        <a href="{{ route('developer.withdrawals.index') }}" class="dm-sheet-tile {{ request()->routeIs('developer.withdrawals*') ? 'active' : '' }}" title="Withdraw">
             <div class="dm-sheet-tile-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="20" x2="18" y2="10"></line>
-                    <line x1="12" y1="20" x2="12" y2="4"></line>
-                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
                 </svg>
             </div>
-            <span class="dm-sheet-tile-label">My Sales</span>
+            <span class="dm-sheet-tile-label">Withdraw</span>
         </a>
 
         {{-- 4. Notifications --}}
@@ -81,16 +79,17 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
             <span class="dm-sheet-tile-label">Currency</span>
         </button>
 
-        {{-- 6. Marketplace --}}
-        <a href="{{ route('home.index') }}#projects" class="dm-sheet-tile" title="Browse Marketplace">
+        {{-- 6. Search (opens global command palette modal) --}}
+        <button type="button" class="dm-sheet-tile" title="Search Projects" aria-label="Search Projects"
+            onclick="(function(){ var b = document.getElementById('dmQuickHubClose') || document.querySelector('.dm-dock-fab.is-open'); if(b) b.click(); setTimeout(function(){ if(typeof window.openGlobalSearch === 'function'){ window.openGlobalSearch(); } else { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })); } }, 120); })()">
             <div class="dm-sheet-tile-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
             </div>
-            <span class="dm-sheet-tile-label">Explore</span>
-        </a>
+            <span class="dm-sheet-tile-label">Search</span>
+        </button>
 
         {{-- 7. Account --}}
         <a href="{{ route('profile') }}" class="dm-sheet-tile" title="Developer Profile">
@@ -117,36 +116,39 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
 
         @elseif($navUser && $navUser->role === 'buyer')
         {{-- BUYER ACTIONS (8 Quick Tiles) --}}
-        {{-- 1. Explore Projects --}}
-        <a href="{{ route('home.index') }}#projects" class="dm-sheet-tile" title="Explore Projects">
+        {{-- 1. Search (opens global command palette modal) --}}
+        <button type="button" class="dm-sheet-tile" title="Search Projects" aria-label="Search Projects"
+            onclick="(function(){ var b = document.getElementById('dmQuickHubClose') || document.querySelector('.dm-dock-fab.is-open'); if(b) b.click(); setTimeout(function(){ if(typeof window.openGlobalSearch === 'function'){ window.openGlobalSearch(); } else { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })); } }, 120); })()">
             <div class="dm-sheet-tile-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
             </div>
-            <span class="dm-sheet-tile-label">Explore</span>
-        </a>
+            <span class="dm-sheet-tile-label">Search</span>
+        </button>
 
-        {{-- 2. My Orders --}}
-        <a href="{{ route('orders.index') }}" class="dm-sheet-tile" title="My Orders">
+        {{-- 2. Projects --}}
+        <a href="{{ route('projects.index') }}" class="dm-sheet-tile {{ request()->routeIs('projects.*') ? 'active' : '' }}" title="Projects">
             <div class="dm-sheet-tile-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
-                    <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
                 </svg>
             </div>
-            <span class="dm-sheet-tile-label">Orders</span>
+            <span class="dm-sheet-tile-label">Projects</span>
         </a>
 
-        {{-- 3. Wishlist --}}
-        <a href="#" class="dm-sheet-tile" title="Wishlist">
+        {{-- 3. Dashboard --}}
+        <a href="{{ route('buyer.dashboard') }}" class="dm-sheet-tile {{ request()->routeIs('buyer.dashboard') ? 'active' : '' }}" title="Dashboard">
             <div class="dm-sheet-tile-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    <rect x="3" y="3" width="7" height="9"></rect>
+                    <rect x="14" y="3" width="7" height="5"></rect>
+                    <rect x="14" y="12" width="7" height="9"></rect>
+                    <rect x="3" y="16" width="7" height="5"></rect>
                 </svg>
             </div>
-            <span class="dm-sheet-tile-label">Wishlist</span>
+            <span class="dm-sheet-tile-label">Dashboard</span>
         </a>
 
         {{-- 4. Notifications --}}
@@ -208,8 +210,8 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
         @else
         {{-- GUEST ACTIONS (8 Quick Tiles) --}}
         {{-- 1. Register --}}
-        <a href="{{ route('user.register') }}" class="dm-sheet-tile" title="Create Account">
-            <div class="dm-sheet-tile-icon">
+        <a href="{{ route('user.register') }}" class="dm-sheet-tile {{ request()->routeIs('user.register') ? 'active' : '' }}" title="Create Account" aria-label="Register a new account">
+            <div class="dm-sheet-tile-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                     <circle cx="8.5" cy="7" r="4"></circle>
@@ -221,8 +223,8 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
         </a>
 
         {{-- 2. Sign In --}}
-        <a href="{{ route('login') }}" class="dm-sheet-tile" title="Sign In">
-            <div class="dm-sheet-tile-icon">
+        <a href="{{ route('login') }}" class="dm-sheet-tile {{ request()->routeIs('login') ? 'active' : '' }}" title="Sign In" aria-label="Sign in to your account">
+            <div class="dm-sheet-tile-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
                     <polyline points="10 17 15 12 10 7"></polyline>
@@ -233,8 +235,8 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
         </a>
 
         {{-- 3. Explore Projects --}}
-        <a href="{{ route('home.index') }}#projects" class="dm-sheet-tile" title="Explore Marketplace">
-            <div class="dm-sheet-tile-icon">
+        <a href="{{ route('projects.index') }}" class="dm-sheet-tile {{ request()->routeIs('projects.index') ? 'active' : '' }}" title="Explore Marketplace" aria-label="Explore Marketplace Projects">
+            <div class="dm-sheet-tile-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -243,17 +245,19 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
             <span class="dm-sheet-tile-label">Explore</span>
         </a>
 
-        {{-- 4. Currency / Region --}}
-        <button type="button" class="dm-sheet-tile" onclick="window.dmCloseMobileActionSheet && window.dmCloseMobileActionSheet(); window.DevMarketCurrency && window.DevMarketCurrency.showModal();" title="Currency & Region">
-            <div class="dm-sheet-tile-icon">
-                <span style="font-size: 19px; line-height: 1;">🌍</span>
+        {{-- 4. Help Center --}}
+        <a href="{{ route('about.about') }}" class="dm-sheet-tile" title="Help Center" aria-label="Help Center and FAQs">
+            <div class="dm-sheet-tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
             </div>
-            <span class="dm-sheet-tile-label">Currency</span>
-        </button>
+            <span class="dm-sheet-tile-label">Help Center</span>
+        </a>
 
         {{-- 5. Sell Code --}}
-        <a href="{{ route('user.register') }}" class="dm-sheet-tile" title="Become a Developer">
-            <div class="dm-sheet-tile-icon">
+        <a href="{{ route('user.register') }}" class="dm-sheet-tile" title="Become a Developer" aria-label="Sell code as a developer">
+            <div class="dm-sheet-tile-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="16 18 22 12 16 6"></polyline>
                     <polyline points="8 6 2 12 8 18"></polyline>
@@ -262,9 +266,9 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
             <span class="dm-sheet-tile-label">Sell Code</span>
         </a>
 
-        {{-- 6. Stacks --}}
-        <a href="{{ route('technologies.index') }}" class="dm-sheet-tile {{ request()->routeIs('technologies.index') ? 'active' : '' }}" title="Technologies & Stacks">
-            <div class="dm-sheet-tile-icon">
+        {{-- 6. Technologies --}}
+        <a href="{{ route('technologies.index') }}" class="dm-sheet-tile {{ request()->routeIs('technologies.index') ? 'active' : '' }}" title="Browse Technologies" aria-label="Browse Technologies">
+            <div class="dm-sheet-tile-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="7" height="7"></rect>
                     <rect x="14" y="3" width="7" height="7"></rect>
@@ -272,12 +276,12 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
                     <rect x="3" y="14" width="7" height="7"></rect>
                 </svg>
             </div>
-            <span class="dm-sheet-tile-label">Stacks</span>
+            <span class="dm-sheet-tile-label">Technologies</span>
         </a>
 
-        {{-- 7. Features / Docs --}}
-        <a href="{{ route('about.about') }}" class="dm-sheet-tile {{ request()->routeIs('about.about') ? 'active' : '' }}" title="About DevMarket">
-            <div class="dm-sheet-tile-icon">
+        {{-- 7. About --}}
+        <a href="{{ route('about.about') }}" class="dm-sheet-tile {{ request()->routeIs('about.about') ? 'active' : '' }}" title="About DevMarket" aria-label="About DevMarket Lite">
+            <div class="dm-sheet-tile-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
                     <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -287,15 +291,13 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
             <span class="dm-sheet-tile-label">About</span>
         </a>
 
-        {{-- 8. Support --}}
-        <a href="#" class="dm-sheet-tile" title="Help & Support">
-            <div class="dm-sheet-tile-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                </svg>
+        {{-- 8. Currency / Region --}}
+        <button type="button" class="dm-sheet-tile" onclick="window.dmCloseMobileActionSheet && window.dmCloseMobileActionSheet(); window.DevMarketCurrency && window.DevMarketCurrency.showModal();" title="Currency & Region" aria-label="Select currency and region">
+            <div class="dm-sheet-tile-icon" aria-hidden="true">
+                <span style="font-size: 19px; line-height: 1;">🌍</span>
             </div>
-            <span class="dm-sheet-tile-label">Support</span>
-        </a>
+            <span class="dm-sheet-tile-label">Currency</span>
+        </button>
         @endif
     </div>
 </div>
@@ -320,18 +322,18 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
 
         @if($navUser && $navUser->role === 'developer')
         {{-- DEVELOPER ROLE ITEMS --}}
-        {{-- 2. My Projects (Inbox / Tray Icon matching reference) --}}
-        <a href="{{ route('projects.index') }}"
-            class="dm-dock-item {{ request()->routeIs('projects.*') ? 'active' : '' }}"
-            title="My Projects"
-            aria-label="My Projects">
+        {{-- 2. Add Project --}}
+        <a href="{{ route('projects.create') }}"
+            class="dm-dock-item {{ request()->routeIs('projects.create') ? 'active' : '' }}"
+            title="Add Project"
+            aria-label="Add Project">
             <div class="dm-dock-icon-wrap">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
-                    <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
                 </svg>
             </div>
-            <span class="dm-dock-label">Projects</span>
+            <span class="dm-dock-label">Add Project</span>
         </a>
 
         {{-- 3. Messages (Realtime Messaging) --}}
@@ -347,26 +349,26 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
             <span class="dm-dock-label">Messages</span>
         </a>
 
-        {{-- 4. My Sales (Layers / Stacks Icon matching reference) --}}
-        <a href="#"
-            class="dm-dock-item"
-            title="My Sales"
-            aria-label="My Sales">
+        {{-- 4. Developer Earnings --}}
+        <a href="{{ route('developer.earnings') }}"
+            class="dm-dock-item {{ request()->routeIs('developer.earnings') ? 'active' : '' }}"
+            title="Earnings"
+            aria-label="Earnings">
             <div class="dm-dock-icon-wrap">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                    <polyline points="2 17 12 22 22 17"></polyline>
-                    <polyline points="2 12 12 17 22 12"></polyline>
+                    <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                    <circle cx="12" cy="12" r="2"></circle>
+                    <path d="M6 12h.01M18 12h.01"></path>
                 </svg>
             </div>
-            <span class="dm-dock-label">Sales</span>
+            <span class="dm-dock-label">Earnings</span>
         </a>
 
         @elseif($navUser && $navUser->role === 'buyer')
         {{-- BUYER ROLE ITEMS --}}
         {{-- 2. My Orders (Inbox / Orders Tray Icon) --}}
         <a href="{{ route('orders.index') }}"
-            class="dm-dock-item"
+            class="dm-dock-item {{ request()->routeIs('orders.*') ? 'active' : '' }}"
             title="My Orders"
             aria-label="My Orders">
             <div class="dm-dock-icon-wrap">
@@ -392,8 +394,8 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
         </a>
 
         {{-- 4. Wishlist (Layers / Stacks Icon) --}}
-        <a href="#"
-            class="dm-dock-item"
+        <a href="{{ route('buyer.wishlist.index') }}"
+            class="dm-dock-item {{ request()->routeIs('buyer.wishlist*') ? 'active' : '' }}"
             title="Wishlist"
             aria-label="Wishlist">
             <div class="dm-dock-icon-wrap">
@@ -407,47 +409,47 @@ $buyerUnreadCount = ($navUser && $navUser->role === 'buyer') ? $navUser->unreadN
         </a>
 
         @else
-        {{-- GUEST / VISITOR ITEMS --}}
-        {{-- 2. Explore Projects (Inbox / Browse Tray Icon) --}}
-        <a href="{{ route('home.index') }}#projects"
-            class="dm-dock-item"
+        {{-- GUEST / VISITOR ITEMS (5 Core Items: Home, Explore, Categories, Currency, Login) --}}
+        {{-- 2. Explore (Lucide: compass) --}}
+        <a href="{{ route('projects.index') }}"
+            class="dm-dock-item {{ request()->routeIs('projects.index') ? 'active' : '' }}"
             title="Explore Projects"
             aria-label="Explore Projects">
             <div class="dm-dock-icon-wrap">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
-                    <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
                 </svg>
             </div>
             <span class="dm-dock-label">Explore</span>
         </a>
 
-        {{-- 3. Region & Currency (Bell / Preferences with Badge Dot) --}}
-        <button type="button"
-            class="dm-dock-item"
-            onclick="window.dmOpenCurrencyModal ? window.dmOpenCurrencyModal(event) : (window.DevMarketCurrency && window.DevMarketCurrency.showModal());"
-            title="Region & Currency"
-            aria-label="Region & Currency">
+        {{-- 3. Categories (Lucide: layout-grid) --}}
+        <a href="{{ route('categories') }}"
+            class="dm-dock-item {{ request()->routeIs('categories', 'categories.show') ? 'active' : '' }}"
+            title="Categories"
+            aria-label="Browse Categories">
             <div class="dm-dock-icon-wrap">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
                 </svg>
-                <span class="dm-dock-badge-dot" title="Currency / Region"></span>
             </div>
-            <span class="dm-dock-label">Currency</span>
-        </button>
+            <span class="dm-dock-label">Categories</span>
+        </a>
 
-        {{-- 4. Login (Layers / Stacks Icon) --}}
+        {{-- 4. Login (Lucide: log-in) --}}
         <a href="{{ route('login') }}"
             class="dm-dock-item {{ request()->routeIs('login') ? 'active' : '' }}"
             title="Sign In"
-            aria-label="Sign In">
+            aria-label="Login">
             <div class="dm-dock-icon-wrap">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                    <polyline points="2 17 12 22 22 17"></polyline>
-                    <polyline points="2 12 12 17 22 12"></polyline>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                    <polyline points="10 17 15 12 10 7"></polyline>
+                    <line x1="15" y1="12" x2="3" y2="12"></line>
                 </svg>
             </div>
             <span class="dm-dock-label">Login</span>

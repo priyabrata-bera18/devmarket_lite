@@ -257,7 +257,7 @@
           <div class="auth-field-row">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <label class="form-label-custom m-0" for="password">Password <span class="required">*</span></label>
-              <a href="#" class="forgot-pass-link">Forgot Password?</a>
+              <a href="{{ route('password.request') }}" class="forgot-pass-link">Forgot Password?</a>
             </div>
             <div class="custom-input-group">
               <span class="input-icon-left">

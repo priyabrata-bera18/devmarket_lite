@@ -165,12 +165,14 @@
         function openDeleteModal(title, actionUrl) {
             if (titleSpan) titleSpan.textContent = title;
             deleteForm.setAttribute('action', actionUrl);
-            modal.classList.add('show');
+            modal.classList.add('show', 'dm-modal-active');
+            modal.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
         }
 
         function closeDeleteModal() {
-            modal.classList.remove('show');
+            modal.classList.remove('show', 'dm-modal-active');
+            modal.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
         }
 

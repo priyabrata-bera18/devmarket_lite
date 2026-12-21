@@ -89,7 +89,7 @@
                 <!-- Action Buttons Group -->
                 <div class="dm-hero-actions">
                     <!-- Primary CTA -->
-                    <a href="{{ route('home.index') }}#explore" class="dm-btn dm-btn-primary" id="dmPrimaryCta" aria-label="Explore Projects on DevMarket Lite">
+                    <a href="{{ route('projects.index') }}" class="dm-btn dm-btn-primary" id="dmPrimaryCta" aria-label="Explore Projects on DevMarket Lite">
                         <span class="dm-btn-text">Explore Projects</span>
                         <span class="dm-btn-icon" aria-hidden="true">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -101,7 +101,11 @@
                     </a>
 
                     <!-- Secondary CTA -->
-                    <a href="{{ route('login') }}" class="dm-btn dm-btn-secondary" id="dmSecondaryCta" aria-label="Start Selling on DevMarket Lite">
+                    @if(auth('test')->check() && auth('test')->user()->role === 'developer')
+                        <a href="{{ route('projects.create') }}" class="dm-btn dm-btn-secondary" id="dmSecondaryCta" aria-label="Start Selling on DevMarket Lite">
+                    @else
+                        <a href="javascript:void(0)" onclick="if(window.showToast){ window.showToast('You need to be a developer to start selling.', 'warning'); } else if(window.DevMarketToast){ window.DevMarketToast('You need to be a developer to start selling.', 'warning'); } else { alert('You need to be a developer to start selling.'); }" class="dm-btn dm-btn-secondary" id="dmSecondaryCta" aria-label="Start Selling on DevMarket Lite">
+                    @endif
                         <span class="dm-btn-icon-left" aria-hidden="true">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
@@ -113,23 +117,63 @@
                     </a>
                 </div>
 
-                <!-- Compact Trust / Stats Row -->
+                <!-- Compact Trust / Stats Row (Dynamic Live Counts + Animated Counter) -->
+                @php
+                    $dmHeroProjectsCount = \App\Models\Project::where('status', 'approved')->count();
+                    $dmHeroDevelopersCount = \App\Models\Registration::where('role', 'developer')->count();
+                @endphp
                 <div class="dm-hero-trust">
                     <div class="dm-trust-item">
-                        <div class="dm-trust-val">10K<span>+</span></div>
+                        <div class="dm-trust-val"><span class="dm-counter" data-target="{{ $dmHeroProjectsCount }}">0</span><span>+</span></div>
                         <div class="dm-trust-lbl">Projects</div>
                     </div>
                     <div class="dm-trust-divider" aria-hidden="true"></div>
                     <div class="dm-trust-item">
-                        <div class="dm-trust-val">500<span>+</span></div>
+                        <div class="dm-trust-val"><span class="dm-counter" data-target="{{ $dmHeroDevelopersCount }}">0</span><span>+</span></div>
                         <div class="dm-trust-lbl">Developers</div>
                     </div>
                     <div class="dm-trust-divider" aria-hidden="true"></div>
                     <div class="dm-trust-item">
-                        <div class="dm-trust-val">100<span>%</span></div>
+                        <div class="dm-trust-val"><span class="dm-counter" data-target="100">0</span><span>%</span></div>
                         <div class="dm-trust-lbl">Secure Downloads</div>
                     </div>
                 </div>
+                <script>
+                (function () {
+                    const counters = document.querySelectorAll('.dm-counter');
+                    if (!counters.length) return;
+                    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    const animate = (el) => {
+                        const target = parseInt(el.dataset.target || '0', 10);
+                        if (reduced || target <= 0) {
+                            el.textContent = target.toLocaleString();
+                            return;
+                        }
+                        const duration = 1200;
+                        const start = performance.now();
+                        const step = (now) => {
+                            const progress = Math.min(1, (now - start) / duration);
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            el.textContent = Math.round(eased * target).toLocaleString();
+                            if (progress < 1) requestAnimationFrame(step);
+                        };
+                        requestAnimationFrame(step);
+                    };
+                    if ('IntersectionObserver' in window) {
+                        const obs = new IntersectionObserver((entries) => {
+                            entries.forEach((entry) => {
+                                if (entry.isIntersecting) {
+                                    animate(entry.target);
+                                    obs.unobserve(entry.target);
+                                }
+                            });
+                        }, { threshold: 0.2 });
+                        counters.forEach((c) => obs.observe(c));
+                    } else {
+                        counters.forEach(animate);
+                    }
+                })();
+                </script>
 
             </div>
 
@@ -505,8 +549,10 @@
         </div>
 
         <!-- Filter / Category Bar (Dynamic Active Technologies) -->
+        <link rel="stylesheet" href="{{ asset('assets/css/sliding-pill-nav.css') }}?v=1">
         <div class="dm-project-filter-wrap" role="toolbar" aria-label="Project Technology Filters">
             <div class="dm-project-filter" role="tablist">
+                <span class="dm-pill-indicator" aria-hidden="true"></span>
                 <button type="button" class="dm-project-filter-btn active" data-filter="all" role="tab" aria-selected="true">
                     All <span class="dm-filter-count">{{ isset($featuredProjects) ? $featuredProjects->count() : 0 }}</span>
                 </button>
@@ -519,25 +565,47 @@
                 @endif
             </div>
         </div>
+        <script src="{{ asset('assets/js/sliding-pill-nav.js') }}?v=1" defer></script>
 
-        <!-- Projects Responsive Grid -->
-        <div class="dm-marketplace-grid dm-project-grid" id="dmProjectGrid">
-            @if(isset($featuredProjects) && $featuredProjects->count() > 0)
-                @foreach($featuredProjects as $project)
-                    <div class="dm-marketplace-grid-item dm-project-col" data-tech="{{ $project->technologies->pluck('name')->implode(',') }}">
-                        <x-project-card :project="$project" variant="featured" />
+        <!-- Projects Horizontal Carousel (Desktop: max 3 visible cards) / Responsive Grid (Mobile & Tablet) -->
+        <div class="dm-project-carousel-wrap" id="dmProjectCarouselWrap">
+            <button type="button" class="dm-carousel-nav dm-carousel-prev" id="dmCarouselPrev" aria-label="Scroll projects left" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+
+            <div class="dm-marketplace-grid dm-project-grid dm-project-carousel" id="dmProjectGrid">
+                @if(isset($featuredProjects) && $featuredProjects->count() > 0)
+                    @foreach($featuredProjects as $project)
+                        <div class="dm-marketplace-grid-item dm-project-col" data-tech="{{ $project->technologies->pluck('name')->implode(',') }}">
+                            <x-project-card :project="$project" variant="featured" />
+                        </div>
+                    @endforeach
+                @else
+                    <div style="grid-column: 1 / -1; width: 100%;">
+                        <div class="text-center py-5 px-4 bg-white rounded-4 border border-light shadow-sm">
+                            <div class="mb-3 fs-1 text-muted"><i class="bi bi-code-slash"></i></div>
+                            <h4 class="fw-bold text-dark">No Software Projects Published Yet</h4>
+                            <p class="text-secondary small mb-3">Our catalog is updating with verified codebases. Check back soon or explore our technology stack.</p>
+                            <a href="{{ route('projects.index') }}" class="btn btn-primary rounded-pill px-4 py-2">Browse All Projects</a>
+                        </div>
                     </div>
-                @endforeach
-            @else
-                <div style="grid-column: 1 / -1;">
-                    <div class="text-center py-5 px-4 bg-white rounded-4 border border-light shadow-sm">
-                        <div class="mb-3 fs-1 text-muted"><i class="bi bi-code-slash"></i></div>
-                        <h4 class="fw-bold text-dark">No Software Projects Published Yet</h4>
-                        <p class="text-secondary small mb-3">Our catalog is updating with verified codebases. Check back soon or explore our technology stack.</p>
-                        <a href="{{ route('projects.index') }}" class="btn btn-primary rounded-pill px-4 py-2">Browse All Projects</a>
-                    </div>
+                @endif
+            </div>
+
+            <button type="button" class="dm-carousel-nav dm-carousel-next" id="dmCarouselNext" aria-label="Scroll projects right">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </button>
+
+            <!-- Scroll Progress Bar (Desktop) -->
+            <div class="dm-carousel-progress-wrap" id="dmCarouselProgressWrap" aria-hidden="true">
+                <div class="dm-carousel-progress-track">
+                    <div class="dm-carousel-progress-bar" id="dmCarouselProgressBar"></div>
                 </div>
-            @endif
+            </div>
         </div>
 
         <!-- Filter Empty State (Hidden by Default) -->
@@ -556,7 +624,7 @@
                     <p class="dm-cta-subtext">Browse the full marketplace and discover more developer-built projects.</p>
                 </div>
                 <div class="dm-cta-right">
-                    <a href="{{ route('home.index') }}#explore-all" class="dm-btn dm-btn-primary dm-cta-btn" id="dmFeaturedCtaBtn">
+                    <a href="{{ route('projects.index') }}" class="dm-btn dm-btn-primary dm-cta-btn" id="dmFeaturedCtaBtn">
                         <span class="dm-btn-text">Explore All Projects</span>
                         <svg class="dm-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1573,208 +1641,402 @@
             </p>
         </div>
 
+        @php
+            $dynReviews = $dynamicReviews ?? collect();
+            $dynLeft = $dynReviews->get(0);
+            $dynCenter = $dynReviews->get(1);
+            $dynRight = $dynReviews->get(2);
+        @endphp
+
         <!-- Layered Asymmetric Testimonials Showcase Stage -->
-        <div class="dm-testimonial-stage" id="testimonialStage">
+        <div class="dm-testimonial-stage dm-hanging-stage" id="testimonialStage">
 
-            <!-- Decorative Floating Code Snippet Card (Floating Micro UI) -->
-            <div class="dm-testimonial-code-chip" aria-hidden="true" id="testCodeChip">
-                <div class="dm-code-chip-header">
-                    <span class="chip-dot dot-red"></span>
-                    <span class="chip-dot dot-yellow"></span>
-                    <span class="chip-dot dot-green"></span>
-                    <span class="chip-file">workflow.ts</span>
-                </div>
-                <div class="dm-code-chip-body">
-                    <span class="c-kw">const</span> <span class="c-fn">future</span> = <span class="c-str">"built"</span>;
-                    <span class="c-comment">// ship faster</span>
+            <!-- Hanging String SVG across top of stage -->
+            <svg class="dm-hanging-string-svg" id="dmHangingStringSvg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+                <path id="dmHangingStringPath" d="M 0,14 Q 600,42 1200,14" fill="none" stroke="rgba(100,110,150,0.35)" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+
+            <!-- Left Hanging Slot (Rahul Sen - Buyer Focus) -->
+            <div class="dm-hang-slot dm-hang-left" data-slot="0" data-thread-len="40" data-base-rot="-1.6" data-base-y="0" tabindex="0" aria-label="Buyer Review by Rahul Sen — press Enter or hover to flip">
+                <span class="dm-hang-dot" aria-hidden="true"></span>
+                <span class="dm-hang-thread" style="height: 40px;" aria-hidden="true"></span>
+                <div class="dm-hang-pivot">
+                    <span class="dm-hang-clip" aria-hidden="true"></span>
+                    <aside class="dm-testimonial-card dm-card-side dm-card-left dm-flip-card" id="testCardSideLeft">
+                        <div class="dm-flip-inner">
+                            <div class="dm-flip-face dm-flip-front">
+                                <div class="dm-card-accent-bar bar-buyer"></div>
+                                <div class="dm-card-header">
+                                    <div class="dm-card-quote-icon">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="dm-card-rating" aria-label="{{ $dynLeft ? $dynLeft->rating : 5 }} out of 5 stars">
+                                        @for($s = 1; $s <= 5; $s++)
+                                            <span style="{{ $dynLeft && $s > $dynLeft->rating ? 'opacity:0.25;' : '' }}">★</span>
+                                        @endfor
+                                    </div>
+                                </div>
+                                <blockquote class="dm-card-quote">
+                                    “{{ $dynLeft ? $dynLeft->comment : 'I found a Laravel project that gave me a huge head start. Instead of building everything from scratch, I could focus on customizing it for my idea.' }}”
+                                </blockquote>
+                                <div class="dm-card-tech-tags">
+                                    @if($dynLeft && $dynLeft->project && $dynLeft->project->technologies->count() > 0)
+                                        @foreach($dynLeft->project->technologies->take(3) as $tech)
+                                            <span class="dm-tech-pill">{{ $tech->name }}</span>
+                                        @endforeach
+                                    @else
+                                        <span class="dm-tech-pill">Laravel</span>
+                                        <span class="dm-tech-pill">PHP</span>
+                                        <span class="dm-tech-pill">MySQL</span>
+                                    @endif
+                                </div>
+                                <div class="dm-card-footer">
+                                    @php
+                                        $leftName = $dynLeft?->buyer?->name ?? 'Rahul Sen';
+                                        $leftInitials = collect(explode(' ', trim($leftName)))->filter()->map(fn($p) => strtoupper(substr($p, 0, 1)))->take(2)->implode('');
+                                    @endphp
+                                    <div class="dm-avatar-circle avatar-buyer" aria-hidden="true">
+                                        <span>{{ $leftInitials ?: 'RS' }}</span>
+                                    </div>
+                                    <div class="dm-author-info">
+                                        <h4 class="dm-author-name">{{ $leftName }}</h4>
+                                        <p class="dm-author-role">{{ $dynLeft?->project?->title ?? 'Software Developer' }}</p>
+                                    </div>
+                                    <span class="dm-badge-type badge-buyer">Buyer</span>
+                                </div>
+                            </div>
+                            <div class="dm-flip-face dm-flip-back">
+                                <div class="dm-back-top">
+                                    <div class="dm-avatar-circle dm-back-avatar" aria-hidden="true"><span>{{ $leftInitials ?: 'RS' }}</span></div>
+                                    <div class="dm-back-author">
+                                        <strong>{{ $leftName }}</strong>
+                                        <span>{{ $dynLeft?->project?->title ?? 'Software Developer' }} · Buyer</span>
+                                    </div>
+                                </div>
+                                <p class="dm-back-quote">“{{ $dynLeft ? $dynLeft->comment : 'I found a Laravel project that gave me a huge head start. Instead of building everything from scratch, I could focus on customizing it for my idea.' }}”</p>
+                                <div class="dm-back-bottom">
+                                    <div class="dm-back-tags">
+                                        @if($dynLeft && $dynLeft->project && $dynLeft->project->technologies->count() > 0)
+                                            @foreach($dynLeft->project->technologies->take(3) as $tech)
+                                                <span class="dm-back-pill">{{ $tech->name }}</span>
+                                            @endforeach
+                                        @else
+                                            <span class="dm-back-pill">Laravel</span>
+                                            <span class="dm-back-pill">PHP</span>
+                                            <span class="dm-back-pill">MySQL</span>
+                                        @endif
+                                    </div>
+                                    <a href="{{ $dynLeft?->project ? route('project.show', $dynLeft->project->slug) : route('projects.index') }}" class="dm-back-action-btn" aria-label="View project">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
                 </div>
             </div>
 
-            <!-- Left Testimonial Card (Buyer Focus) -->
-            <aside class="dm-testimonial-card dm-card-side dm-card-left" id="testCardSideLeft" aria-label="Buyer Review by Rahul Sen">
-                <div class="dm-card-accent-bar bar-buyer"></div>
-                <div class="dm-card-header">
-                    <div class="dm-card-quote-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                        </svg>
-                    </div>
-                    <div class="dm-card-rating" aria-label="5 out of 5 stars">
-                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            <!-- Center Hanging Slot (Featured Testimonial Carousel) -->
+            <div class="dm-hang-slot dm-hang-center" data-slot="1" data-thread-len="34" data-base-rot="0" data-base-y="0" tabindex="0" aria-label="Featured Testimonial — press Enter or hover to flip">
+                <span class="dm-hang-dot" aria-hidden="true"></span>
+                <span class="dm-hang-thread" style="height: 34px;" aria-hidden="true"></span>
+                <div class="dm-hang-pivot">
+                    <span class="dm-hang-clip" aria-hidden="true"></span>
+                    <div class="dm-testimonial-featured-wrap" id="featuredTestimonialWrap">
+
+                        <!-- Slide Item 0 (Sneha Chatterjee - Featured Buyer Highlight) -->
+                        <article class="dm-testimonial-card dm-card-featured dm-flip-card active" data-index="0" id="featuredSlide0">
+                            <div class="dm-flip-inner">
+                                <div class="dm-flip-face dm-flip-front">
+                                    <div class="dm-featured-top-glow"></div>
+                                    <div class="dm-card-header">
+                                        <div class="dm-card-quote-icon main-quote">
+                                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="dm-card-rating rating-lg" aria-label="{{ $dynCenter ? $dynCenter->rating : 5 }} out of 5 stars">
+                                            @for($s = 1; $s <= 5; $s++)
+                                                <span style="{{ $dynCenter && $s > $dynCenter->rating ? 'opacity:0.25;' : '' }}">★</span>
+                                            @endfor
+                                            <span class="dm-rating-text">{{ number_format((float) ($dynCenter?->rating ?? 5.0), 1) }}</span>
+                                        </div>
+                                    </div>
+                                    <blockquote class="dm-card-quote quote-featured">
+                                        “{{ $dynCenter ? $dynCenter->comment : 'The quality of clean architecture and documented APIs here is incredible. It saved our engineering team weeks of foundational boilerplate work.' }}”
+                                    </blockquote>
+                                    <div class="dm-card-tech-tags">
+                                        @if($dynCenter && $dynCenter->project && $dynCenter->project->technologies->count() > 0)
+                                            @foreach($dynCenter->project->technologies->take(4) as $tech)
+                                                <span class="dm-tech-pill {{ $loop->first ? 'active' : '' }}">{{ $tech->name }}</span>
+                                            @endforeach
+                                        @else
+                                            <span class="dm-tech-pill active">Laravel 11</span>
+                                            <span class="dm-tech-pill">Bootstrap 5</span>
+                                            <span class="dm-tech-pill">MySQL</span>
+                                            <span class="dm-tech-pill">REST APIs</span>
+                                        @endif
+                                    </div>
+                                    <div class="dm-card-footer">
+                                        @php
+                                            $centerName = $dynCenter?->buyer?->name ?? 'Sneha Chatterjee';
+                                            $centerInitials = collect(explode(' ', trim($centerName)))->filter()->map(fn($p) => strtoupper(substr($p, 0, 1)))->take(2)->implode('');
+                                        @endphp
+                                        <div class="dm-avatar-circle avatar-buyer" aria-hidden="true">
+                                            <span>{{ $centerInitials ?: 'SC' }}</span>
+                                        </div>
+                                        <div class="dm-author-info">
+                                            <h3 class="dm-author-name">{{ $centerName }}</h3>
+                                            <p class="dm-author-role">{{ $dynCenter?->project?->title ?? 'Product Engineer & Founder' }}</p>
+                                        </div>
+                                        <span class="dm-badge-type badge-buyer">Buyer</span>
+                                    </div>
+                                </div>
+                                <div class="dm-flip-face dm-flip-back">
+                                    <div class="dm-back-top">
+                                        <div class="dm-avatar-circle dm-back-avatar" aria-hidden="true"><span>{{ $centerInitials ?: 'SC' }}</span></div>
+                                        <div class="dm-back-author">
+                                            <strong>{{ $centerName }}</strong>
+                                            <span>{{ $dynCenter?->project?->title ?? 'Product Engineer & Founder' }} · ★ {{ number_format((float) ($dynCenter?->rating ?? 5.0), 1) }}</span>
+                                        </div>
+                                    </div>
+                                    <p class="dm-back-quote">“{{ $dynCenter ? $dynCenter->comment : 'The quality of clean architecture and documented APIs here is incredible. It saved our engineering team weeks of foundational boilerplate work.' }}”</p>
+                                    <div class="dm-back-bottom">
+                                        <div class="dm-back-tags">
+                                            @if($dynCenter && $dynCenter->project && $dynCenter->project->technologies->count() > 0)
+                                                @foreach($dynCenter->project->technologies->take(4) as $tech)
+                                                    <span class="dm-back-pill">{{ $tech->name }}</span>
+                                                @endforeach
+                                            @else
+                                                <span class="dm-back-pill">Laravel 11</span>
+                                                <span class="dm-back-pill">Bootstrap 5</span>
+                                                <span class="dm-back-pill">MySQL</span>
+                                                <span class="dm-back-pill">REST APIs</span>
+                                            @endif
+                                        </div>
+                                        <a href="{{ $dynCenter?->project ? route('project.show', $dynCenter->project->slug) : route('projects.index') }}" class="dm-back-action-btn" aria-label="Explore projects">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Slide Item 1 (Arjun Mehta) -->
+                        <article class="dm-testimonial-card dm-card-featured dm-flip-card" data-index="1" id="featuredSlide1" style="display: none; opacity: 0;">
+                            <div class="dm-flip-inner">
+                                <div class="dm-flip-face dm-flip-front">
+                                    <div class="dm-featured-top-glow"></div>
+                                    <div class="dm-card-header">
+                                        <div class="dm-card-quote-icon main-quote">
+                                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="dm-card-rating rating-lg" aria-label="5 out of 5 stars">
+                                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                                            <span class="dm-rating-text">5.0</span>
+                                        </div>
+                                    </div>
+                                    <blockquote class="dm-card-quote quote-featured">
+                                        “DevMarket Lite made it much easier to showcase my project and reach people who were actually looking for a ready-to-use solution.”
+                                    </blockquote>
+                                    <div class="dm-card-tech-tags">
+                                        <span class="dm-tech-pill active">Vue.js</span>
+                                        <span class="dm-tech-pill">Tailwind</span>
+                                        <span class="dm-tech-pill">Node.js</span>
+                                        <span class="dm-tech-pill">SaaS Starter</span>
+                                    </div>
+                                    <div class="dm-card-footer">
+                                        <div class="dm-avatar-circle avatar-featured" aria-hidden="true">
+                                            <span>AM</span>
+                                        </div>
+                                        <div class="dm-author-info">
+                                            <h3 class="dm-author-name">Arjun Mehta</h3>
+                                            <p class="dm-author-role">Full-Stack Developer</p>
+                                        </div>
+                                        <span class="dm-badge-type badge-dev">Developer</span>
+                                    </div>
+                                </div>
+                                <div class="dm-flip-face dm-flip-back">
+                                    <div class="dm-back-top">
+                                        <div class="dm-avatar-circle dm-back-avatar" aria-hidden="true"><span>AM</span></div>
+                                        <div class="dm-back-author">
+                                            <strong>Arjun Mehta</strong>
+                                            <span>Full-Stack Developer · ★ 5.0</span>
+                                        </div>
+                                    </div>
+                                    <p class="dm-back-quote">“DevMarket Lite made it much easier to showcase my project and reach people who were actually looking for a ready-to-use solution.”</p>
+                                    <div class="dm-back-bottom">
+                                        <div class="dm-back-tags">
+                                            <span class="dm-back-pill">Vue.js</span>
+                                            <span class="dm-back-pill">Tailwind</span>
+                                            <span class="dm-back-pill">Node.js</span>
+                                        </div>
+                                        <a href="{{ route('projects.index') }}" class="dm-back-action-btn" aria-label="Explore projects">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Slide Item 2 (Vikram Karmakar) -->
+                        <article class="dm-testimonial-card dm-card-featured dm-flip-card" data-index="2" id="featuredSlide2" style="display: none; opacity: 0;">
+                            <div class="dm-flip-inner">
+                                <div class="dm-flip-face dm-flip-front">
+                                    <div class="dm-featured-top-glow"></div>
+                                    <div class="dm-card-header">
+                                        <div class="dm-card-quote-icon main-quote">
+                                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="dm-card-rating rating-lg" aria-label="5 out of 5 stars">
+                                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                                            <span class="dm-rating-text">5.0</span>
+                                        </div>
+                                    </div>
+                                    <blockquote class="dm-card-quote quote-featured">
+                                        “Setting prices and uploading project assets is frictionless. It’s genuinely empowering to see other developers build real business products from my code.”
+                                    </blockquote>
+                                    <div class="dm-card-tech-tags">
+                                        <span class="dm-tech-pill active">Python</span>
+                                        <span class="dm-tech-pill">FastAPI</span>
+                                        <span class="dm-tech-pill">Docker</span>
+                                        <span class="dm-tech-pill">PostgreSQL</span>
+                                    </div>
+                                    <div class="dm-card-footer">
+                                        <div class="dm-avatar-circle avatar-dev" aria-hidden="true">
+                                            <span>VK</span>
+                                        </div>
+                                        <div class="dm-author-info">
+                                            <h3 class="dm-author-name">Vikram Karmakar</h3>
+                                            <p class="dm-author-role">Backend &amp; DevOps Specialist</p>
+                                        </div>
+                                        <span class="dm-badge-type badge-dev">Developer</span>
+                                    </div>
+                                </div>
+                                <div class="dm-flip-face dm-flip-back">
+                                    <div class="dm-back-top">
+                                        <div class="dm-avatar-circle dm-back-avatar" aria-hidden="true"><span>VK</span></div>
+                                        <div class="dm-back-author">
+                                            <strong>Vikram Karmakar</strong>
+                                            <span>Backend &amp; DevOps · ★ 5.0</span>
+                                        </div>
+                                    </div>
+                                    <p class="dm-back-quote">“Setting prices and uploading project assets is frictionless. It’s genuinely empowering to see other developers build real business products from my code.”</p>
+                                    <div class="dm-back-bottom">
+                                        <div class="dm-back-tags">
+                                            <span class="dm-back-pill">Python</span>
+                                            <span class="dm-back-pill">FastAPI</span>
+                                            <span class="dm-back-pill">Docker</span>
+                                        </div>
+                                        <a href="{{ route('projects.index') }}" class="dm-back-action-btn" aria-label="Explore projects">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
                     </div>
                 </div>
-                <blockquote class="dm-card-quote">
-                    “I found a Laravel project that gave me a huge head start. Instead of building everything from scratch, I could focus on customizing it for my idea.”
-                </blockquote>
-                <div class="dm-card-tech-tags">
-                    <span class="dm-tech-pill">Laravel</span>
-                    <span class="dm-tech-pill">PHP</span>
-                    <span class="dm-tech-pill">MySQL</span>
-                </div>
-                <div class="dm-card-footer">
-                    <div class="dm-avatar-circle avatar-buyer" aria-hidden="true">
-                        <span>RS</span>
-                    </div>
-                    <div class="dm-author-info">
-                        <h4 class="dm-author-name">Rahul Sen</h4>
-                        <p class="dm-author-role">Software Developer</p>
-                    </div>
-                    <span class="dm-badge-type badge-buyer">Buyer</span>
-                </div>
-            </aside>
-
-            <!-- Main Central Featured Testimonial Card (Visual Focus with dynamic slide carousel) -->
-            <div class="dm-testimonial-featured-wrap" id="featuredTestimonialWrap">
-                
-                <!-- Slide Item 0 (Active by default) -->
-                <article class="dm-testimonial-card dm-card-featured active" data-index="0" id="featuredSlide0">
-                    <div class="dm-featured-top-glow"></div>
-                    <div class="dm-card-header">
-                        <div class="dm-card-quote-icon main-quote">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                            </svg>
-                        </div>
-                        <div class="dm-card-rating rating-lg" aria-label="5 out of 5 stars">
-                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                            <span class="dm-rating-text">5.0</span>
-                        </div>
-                    </div>
-                    <blockquote class="dm-card-quote quote-featured">
-                        “DevMarket Lite made it much easier to showcase my project and reach people who were actually looking for a ready-to-use solution.”
-                    </blockquote>
-                    <div class="dm-card-tech-tags">
-                        <span class="dm-tech-pill active">Vue.js</span>
-                        <span class="dm-tech-pill">Tailwind</span>
-                        <span class="dm-tech-pill">Node.js</span>
-                        <span class="dm-tech-pill">SaaS Starter</span>
-                    </div>
-                    <div class="dm-card-footer">
-                        <div class="dm-avatar-circle avatar-featured" aria-hidden="true">
-                            <span>AM</span>
-                        </div>
-                        <div class="dm-author-info">
-                            <h3 class="dm-author-name">Arjun Mehta</h3>
-                            <p class="dm-author-role">Full-Stack Developer</p>
-                        </div>
-                        <span class="dm-badge-type badge-dev">Developer</span>
-                    </div>
-                </article>
-
-                <!-- Slide Item 1 (Buyer Highlight) -->
-                <article class="dm-testimonial-card dm-card-featured" data-index="1" id="featuredSlide1" style="display: none; opacity: 0;">
-                    <div class="dm-featured-top-glow"></div>
-                    <div class="dm-card-header">
-                        <div class="dm-card-quote-icon main-quote">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                            </svg>
-                        </div>
-                        <div class="dm-card-rating rating-lg" aria-label="5 out of 5 stars">
-                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                            <span class="dm-rating-text">5.0</span>
-                        </div>
-                    </div>
-                    <blockquote class="dm-card-quote quote-featured">
-                        “The quality of clean architecture and documented APIs here is incredible. It saved our engineering team weeks of foundational boilerplate work.”
-                    </blockquote>
-                    <div class="dm-card-tech-tags">
-                        <span class="dm-tech-pill active">Laravel 11</span>
-                        <span class="dm-tech-pill">Bootstrap 5</span>
-                        <span class="dm-tech-pill">MySQL</span>
-                        <span class="dm-tech-pill">REST APIs</span>
-                    </div>
-                    <div class="dm-card-footer">
-                        <div class="dm-avatar-circle avatar-buyer" aria-hidden="true">
-                            <span>SC</span>
-                        </div>
-                        <div class="dm-author-info">
-                            <h3 class="dm-author-name">Sneha Chatterjee</h3>
-                            <p class="dm-author-role">Product Engineer &amp; Founder</p>
-                        </div>
-                        <span class="dm-badge-type badge-buyer">Buyer</span>
-                    </div>
-                </article>
-
-                <!-- Slide Item 2 (Creator Highlight) -->
-                <article class="dm-testimonial-card dm-card-featured" data-index="2" id="featuredSlide2" style="display: none; opacity: 0;">
-                    <div class="dm-featured-top-glow"></div>
-                    <div class="dm-card-header">
-                        <div class="dm-card-quote-icon main-quote">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                            </svg>
-                        </div>
-                        <div class="dm-card-rating rating-lg" aria-label="5 out of 5 stars">
-                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                            <span class="dm-rating-text">5.0</span>
-                        </div>
-                    </div>
-                    <blockquote class="dm-card-quote quote-featured">
-                        “Setting prices and uploading project assets is frictionless. It’s genuinely empowering to see other developers build real business products from my code.”
-                    </blockquote>
-                    <div class="dm-card-tech-tags">
-                        <span class="dm-tech-pill active">Python</span>
-                        <span class="dm-tech-pill">FastAPI</span>
-                        <span class="dm-tech-pill">Docker</span>
-                        <span class="dm-tech-pill">PostgreSQL</span>
-                    </div>
-                    <div class="dm-card-footer">
-                        <div class="dm-avatar-circle avatar-dev" aria-hidden="true">
-                            <span>VK</span>
-                        </div>
-                        <div class="dm-author-info">
-                            <h3 class="dm-author-name">Vikram Karmakar</h3>
-                            <p class="dm-author-role">Backend &amp; DevOps Specialist</p>
-                        </div>
-                        <span class="dm-badge-type badge-dev">Developer</span>
-                    </div>
-                </article>
-
             </div>
 
-            <!-- Right Testimonial Card (Developer Focus) -->
-            <aside class="dm-testimonial-card dm-card-side dm-card-right" id="testCardSideRight" aria-label="Developer Review by Ananya Roy">
-                <div class="dm-card-accent-bar bar-dev"></div>
-                <div class="dm-card-header">
-                    <div class="dm-card-quote-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                        </svg>
-                    </div>
-                    <div class="dm-card-rating" aria-label="5 out of 5 stars">
-                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                    </div>
+            <!-- Right Hanging Slot (Ananya Roy - Developer Focus) -->
+            <div class="dm-hang-slot dm-hang-right" data-slot="2" data-thread-len="38" data-base-rot="1.6" data-base-y="0" tabindex="0" aria-label="Developer Review by Ananya Roy — press Enter or hover to flip">
+                <span class="dm-hang-dot" aria-hidden="true"></span>
+                <span class="dm-hang-thread" style="height: 38px;" aria-hidden="true"></span>
+                <div class="dm-hang-pivot">
+                    <span class="dm-hang-clip" aria-hidden="true"></span>
+                    <aside class="dm-testimonial-card dm-card-side dm-card-right dm-flip-card" id="testCardSideRight">
+                        <div class="dm-flip-inner">
+                            <div class="dm-flip-face dm-flip-front">
+                                <div class="dm-card-accent-bar bar-dev"></div>
+                                <div class="dm-card-header">
+                                    <div class="dm-card-quote-icon">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="dm-card-rating" aria-label="{{ $dynRight ? $dynRight->rating : 5 }} out of 5 stars">
+                                        @for($s = 1; $s <= 5; $s++)
+                                            <span style="{{ $dynRight && $s > $dynRight->rating ? 'opacity:0.25;' : '' }}">★</span>
+                                        @endfor
+                                    </div>
+                                </div>
+                                <blockquote class="dm-card-quote">
+                                    “{{ $dynRight ? $dynRight->comment : 'DevMarket Lite gives developers a place to turn useful side projects into products while showcasing the technologies behind them.' }}”
+                                </blockquote>
+                                <div class="dm-card-tech-tags">
+                                    @if($dynRight && $dynRight->project && $dynRight->project->technologies->count() > 0)
+                                        @foreach($dynRight->project->technologies->take(3) as $tech)
+                                            <span class="dm-tech-pill">{{ $tech->name }}</span>
+                                        @endforeach
+                                    @else
+                                        <span class="dm-tech-pill">React</span>
+                                        <span class="dm-tech-pill">Node.js</span>
+                                        <span class="dm-tech-pill">Tailwind</span>
+                                    @endif
+                                </div>
+                                <div class="dm-card-footer">
+                                    @php
+                                        $rightName = $dynRight?->buyer?->name ?? 'Ananya Roy';
+                                        $rightInitials = collect(explode(' ', trim($rightName)))->filter()->map(fn($p) => strtoupper(substr($p, 0, 1)))->take(2)->implode('');
+                                    @endphp
+                                    <div class="dm-avatar-circle avatar-dev" aria-hidden="true">
+                                        <span>{{ $rightInitials ?: 'AR' }}</span>
+                                    </div>
+                                    <div class="dm-author-info">
+                                        <h4 class="dm-author-name">{{ $rightName }}</h4>
+                                        <p class="dm-author-role">{{ $dynRight?->project?->title ?? 'Independent Developer' }}</p>
+                                    </div>
+                                    <span class="dm-badge-type {{ $dynRight ? 'badge-buyer' : 'badge-dev' }}">{{ $dynRight ? 'Buyer' : 'Developer' }}</span>
+                                </div>
+                            </div>
+                            <div class="dm-flip-face dm-flip-back">
+                                <div class="dm-back-top">
+                                    <div class="dm-avatar-circle dm-back-avatar" aria-hidden="true"><span>{{ $rightInitials ?: 'AR' }}</span></div>
+                                    <div class="dm-back-author">
+                                        <strong>{{ $rightName }}</strong>
+                                        <span>{{ $dynRight?->project?->title ?? 'Independent Developer' }}</span>
+                                    </div>
+                                </div>
+                                <p class="dm-back-quote">“{{ $dynRight ? $dynRight->comment : 'DevMarket Lite gives developers a place to turn useful side projects into products while showcasing the technologies behind them.' }}”</p>
+                                <div class="dm-back-bottom">
+                                    <div class="dm-back-tags">
+                                        @if($dynRight && $dynRight->project && $dynRight->project->technologies->count() > 0)
+                                            @foreach($dynRight->project->technologies->take(3) as $tech)
+                                                <span class="dm-back-pill">{{ $tech->name }}</span>
+                                            @endforeach
+                                        @else
+                                            <span class="dm-back-pill">React</span>
+                                            <span class="dm-back-pill">Node.js</span>
+                                            <span class="dm-back-pill">Tailwind</span>
+                                        @endif
+                                    </div>
+                                    <a href="{{ $dynRight?->project ? route('project.show', $dynRight->project->slug) : route('projects.index') }}" class="dm-back-action-btn" aria-label="View project">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
                 </div>
-                <blockquote class="dm-card-quote">
-                    “DevMarket Lite gives developers a place to turn useful side projects into products while showcasing the technologies behind them.”
-                </blockquote>
-                <div class="dm-card-tech-tags">
-                    <span class="dm-tech-pill">React</span>
-                    <span class="dm-tech-pill">Node.js</span>
-                    <span class="dm-tech-pill">Tailwind</span>
-                </div>
-                <div class="dm-card-footer">
-                    <div class="dm-avatar-circle avatar-dev" aria-hidden="true">
-                        <span>AR</span>
-                    </div>
-                    <div class="dm-author-info">
-                        <h4 class="dm-author-name">Ananya Roy</h4>
-                        <p class="dm-author-role">Independent Developer</p>
-                    </div>
-                    <span class="dm-badge-type badge-dev">Developer</span>
-                </div>
-            </aside>
+            </div>
 
         </div>
 
         <!-- Interactive Pagination Indicators -->
         <nav class="dm-testimonial-controls text-center" aria-label="Testimonial Navigation">
             <div class="dm-testimonial-indicators" role="tablist">
-                <button type="button" class="dm-testimonial-dot active" role="tab" aria-selected="true" aria-label="Show testimonial 1: Arjun Mehta" data-index="0">
+                <button type="button" class="dm-testimonial-dot active" role="tab" aria-selected="true" aria-label="Show testimonial 1: Sneha Chatterjee" data-index="0">
                     <span class="dot-inner"></span>
                 </button>
-                <button type="button" class="dm-testimonial-dot" role="tab" aria-selected="false" aria-label="Show testimonial 2: Sneha Chatterjee" data-index="1">
+                <button type="button" class="dm-testimonial-dot" role="tab" aria-selected="false" aria-label="Show testimonial 2: Arjun Mehta" data-index="1">
                     <span class="dot-inner"></span>
                 </button>
                 <button type="button" class="dm-testimonial-dot" role="tab" aria-selected="false" aria-label="Show testimonial 3: Vikram Karmakar" data-index="2">
@@ -1799,4 +2061,66 @@
     </div>
 </section>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const wrap = document.getElementById('dmProjectCarouselWrap');
+    const track = document.getElementById('dmProjectGrid');
+    const prevBtn = document.getElementById('dmCarouselPrev');
+    const nextBtn = document.getElementById('dmCarouselNext');
+    const progressBar = document.getElementById('dmCarouselProgressBar');
+
+    if (!wrap || !track || !prevBtn || !nextBtn || !progressBar) return;
+
+    function updateCarouselUI() {
+        const isDesktop = window.innerWidth >= 992;
+        if (!isDesktop) {
+            wrap.classList.remove('can-scroll-left', 'can-scroll-right', 'is-not-scrollable');
+            return;
+        }
+
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        const isScrollable = maxScroll > 4;
+
+        wrap.classList.toggle('is-not-scrollable', !isScrollable);
+        wrap.classList.toggle('can-scroll-left', isScrollable && track.scrollLeft > 4);
+        wrap.classList.toggle('can-scroll-right', isScrollable && track.scrollLeft < maxScroll - 4);
+
+        prevBtn.disabled = !isScrollable || track.scrollLeft <= 4;
+        nextBtn.disabled = !isScrollable || track.scrollLeft >= maxScroll - 4;
+
+        if (isScrollable) {
+            const visibleRatio = Math.max(0.2, Math.min(1, track.clientWidth / track.scrollWidth));
+            const progress = Math.max(0, Math.min(1, track.scrollLeft / maxScroll));
+            const barWidthPct = visibleRatio * 100;
+            const maxTranslatePct = ((100 - barWidthPct) / barWidthPct) * 100;
+            progressBar.style.width = barWidthPct.toFixed(2) + '%';
+            progressBar.style.transform = 'translateX(' + (progress * maxTranslatePct).toFixed(2) + '%)';
+        }
+    }
+
+    function scrollByCard(direction) {
+        const firstCard = track.querySelector('.dm-project-col:not(.d-none)');
+        const step = firstCard ? firstCard.getBoundingClientRect().width + 24 : track.clientWidth / 3;
+        track.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+
+    prevBtn.addEventListener('click', function () { scrollByCard(-1); });
+    nextBtn.addEventListener('click', function () { scrollByCard(1); });
+
+    track.addEventListener('scroll', updateCarouselUI, { passive: true });
+    window.addEventListener('resize', updateCarouselUI);
+
+    document.querySelectorAll('.dm-project-filter-btn, #dmResetFilterBtn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            track.scrollTo({ left: 0, behavior: 'smooth' });
+            setTimeout(updateCarouselUI, 120);
+        });
+    });
+
+    updateCarouselUI();
+});
+</script>
+@endpush
 

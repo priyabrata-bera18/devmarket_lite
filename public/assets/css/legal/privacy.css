@@ -1,0 +1,4 @@
+/* Extracted from resources\views\legal\privacy.blade.php - zero visual regression */
+@media (min-width: 992px) {
+    .legal-toc-sticky { position: sticky; top: 100px; }
+}

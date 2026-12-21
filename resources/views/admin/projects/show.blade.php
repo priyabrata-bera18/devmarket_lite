@@ -50,7 +50,7 @@
 
             {{-- Approve Button (if not approved) --}}
             @if($project->status !== 'approved')
-                <form action="{{ route('admin.projects.update-status', $project->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Approve project \'{{ addslashes($project->title) }}\' and publish to marketplace?');">
+                <form action="{{ route('admin.projects.update-status', $project->id) }}" method="POST" class="d-inline" onsubmit="return openAdminActionConfirmModal(event, this, 'Approve Project', 'Approve project &ldquo;{{ addslashes($project->title) }}&rdquo; and publish to marketplace?', 'Approve', 'btn-success');">
                     @csrf
                     <input type="hidden" name="status" value="approved">
                     <button type="submit" class="btn btn-success btn-sm rounded-pill px-3 fw-semibold">
@@ -68,7 +68,7 @@
 
             {{-- Deactivate / Reactivate --}}
             @if($project->status === 'approved')
-                <form action="{{ route('admin.projects.update-status', $project->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Deactivate project \'{{ addslashes($project->title) }}\'? It will be hidden from the public marketplace.');">
+                <form action="{{ route('admin.projects.update-status', $project->id) }}" method="POST" class="d-inline" onsubmit="return openAdminActionConfirmModal(event, this, 'Deactivate Project', 'Deactivate project &ldquo;{{ addslashes($project->title) }}&rdquo;? It will be hidden from the public marketplace.', 'Deactivate', 'btn-secondary');">
                     @csrf
                     <input type="hidden" name="status" value="inactive">
                     <button type="submit" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold">
@@ -76,7 +76,7 @@
                     </button>
                 </form>
             @elseif($project->status === 'inactive')
-                <form action="{{ route('admin.projects.update-status', $project->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Reactivate project \'{{ addslashes($project->title) }}\'? It will be restored to live status.');">
+                <form action="{{ route('admin.projects.update-status', $project->id) }}" method="POST" class="d-inline" onsubmit="return openAdminActionConfirmModal(event, this, 'Reactivate Project', 'Reactivate project &ldquo;{{ addslashes($project->title) }}&rdquo;? It will be restored to live status.', 'Reactivate', 'btn-success');">
                     @csrf
                     <input type="hidden" name="status" value="approved">
                     <button type="submit" class="btn btn-outline-success btn-sm rounded-pill px-3 fw-semibold">
@@ -564,4 +564,48 @@
         </div>
     </div>
 </div>
+@include('admin.projects.partials.documentation-review', ['project' => $project])
+
+{{-- Reusable Action Confirmation Modal --}}
+<div class="modal fade" id="dmAdminActionConfirmModal" tabindex="-1" aria-labelledby="dmAdminActionConfirmTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 18px;">
+            <div class="modal-header border-bottom-0 pb-0 pt-4 px-4">
+                <h5 class="modal-title fw-bold" id="dmAdminActionConfirmTitle">Confirm Action</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body px-4 py-3">
+                <p class="text-secondary mb-0" id="dmAdminActionConfirmMessage"></p>
+            </div>
+            <div class="modal-footer border-top-0 pt-0 pb-4 px-4 gap-2">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary rounded-pill px-4 fw-semibold" id="dmAdminActionConfirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    let _dmPendingActionForm = null;
+    function openAdminActionConfirmModal(event, formEl, title, message, btnText, btnClass) {
+        event.preventDefault();
+        _dmPendingActionForm = formEl;
+        document.getElementById('dmAdminActionConfirmTitle').textContent = title;
+        document.getElementById('dmAdminActionConfirmMessage').innerHTML = message;
+        const confirmBtn = document.getElementById('dmAdminActionConfirmBtn');
+        confirmBtn.textContent = btnText || 'Confirm';
+        confirmBtn.className = 'btn rounded-pill px-4 fw-semibold ' + (btnClass || 'btn-primary');
+        const modalEl = document.getElementById('dmAdminActionConfirmModal');
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        return false;
+    }
+    document.getElementById('dmAdminActionConfirmBtn')?.addEventListener('click', function () {
+        if (_dmPendingActionForm) {
+            const formToSubmit = _dmPendingActionForm;
+            _dmPendingActionForm = null;
+            formToSubmit.onsubmit = null;
+            formToSubmit.submit();
+        }
+    });
+</script>
+
 @endsection

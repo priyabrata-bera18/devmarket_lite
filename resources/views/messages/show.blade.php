@@ -180,11 +180,31 @@
                         <span class="dm-chat-day-pill">Conversation Started {{ $conversation->created_at->format('M d, Y') }}</span>
                     </div>
 
+                    @php
+                    $lastDate = null;
+                    @endphp
                     @forelse($messages as $msg)
                     @php
+                    $msgDate = $msg->created_at->format('Y-m-d');
                     $isOutgoing = (int) $msg->sender_id === (int) $user->id;
                     $senderInitial = strtoupper(substr($msg->sender->name ?? 'U', 0, 1));
                     @endphp
+
+                    @if($msgDate !== $lastDate)
+                        @php
+                        $lastDate = $msgDate;
+                        if ($msg->created_at->isToday()) {
+                            $dateLabel = 'Today';
+                        } elseif ($msg->created_at->isYesterday()) {
+                            $dateLabel = 'Yesterday';
+                        } else {
+                            $dateLabel = $msg->created_at->format('M d, Y');
+                        }
+                        @endphp
+                        <div class="dm-chat-day-divider" data-date="{{ $msgDate }}">
+                            <span class="dm-chat-day-pill">{{ $dateLabel }}</span>
+                        </div>
+                    @endif
 
                     <div class="dm-msg-row {{ $isOutgoing ? 'outgoing' : 'incoming' }}" data-message-id="{{ $msg->id }}">
                         @if(!$isOutgoing)

@@ -10,14 +10,29 @@
                 <img src="{{ asset('assets/images/DevMarketLite_logo.png') }}" alt="DevMarket Lite" class="brand-logo-text">
             </a>
 
-            {{-- Mobile Navbar Toggler --}}
-            <button class="navbar-toggler devmarket-toggler" id="devmarketMobileToggler" type="button" aria-controls="devMarketMobileOverlay" aria-expanded="false" aria-label="Open menu">
-                <div class="toggler-bars" aria-hidden="true">
-                    <span class="bar-top"></span>
-                    <span class="bar-mid"></span>
-                    <span class="bar-bot"></span>
-                </div>
-            </button>
+            {{-- Mobile Buyer-only Search Icon + Hamburger Toggler --}}
+            <div class="d-flex align-items-center gap-2 d-lg-none">
+                @if(\Illuminate\Support\Facades\Auth::guard('test')->check() && \Illuminate\Support\Facades\Auth::guard('test')->user()->role === 'buyer')
+                    <button type="button"
+                        class="btn d-inline-flex align-items-center justify-content-center rounded-circle p-0"
+                        style="width: 38px; height: 38px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); color: #ffffff;"
+                        aria-label="Search"
+                        title="Search"
+                        onclick="if(typeof window.openGlobalSearch === 'function'){ window.openGlobalSearch(); } else { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })); }">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                @endif
+                <button class="navbar-toggler devmarket-toggler" id="devmarketMobileToggler" type="button" aria-controls="devMarketMobileOverlay" aria-expanded="false" aria-label="Open menu">
+                    <div class="toggler-bars" aria-hidden="true">
+                        <span class="bar-top"></span>
+                        <span class="bar-mid"></span>
+                        <span class="bar-bot"></span>
+                    </div>
+                </button>
+            </div>
 
             {{-- Full-Screen Mobile Navigation Overlay --}}
             <div class="dm-mobile-nav-overlay" id="devMarketMobileOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
@@ -251,14 +266,17 @@
                             @if($mobUser)
                             @if($mobUser->role === 'buyer')
                             <div class="dm-mob-nav-item dm-mob-anim-item">
-                                <a href="#" class="dm-mob-nav-link">
+                                @php
+                                    $mobWishlistCount = \App\Models\Wishlist::where('buyer_id', $mobUser->id)->whereHas('project', fn($q) => $q->where('status', 'approved'))->count();
+                                @endphp
+                                <a href="{{ route('buyer.wishlist.index') }}" class="dm-mob-nav-link">
                                     <span class="dm-mob-nav-icon">
                                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                                         </svg>
                                     </span>
                                     <span class="dm-mob-nav-label">Wishlist</span>
-                                    <span class="dm-mob-badge">0</span>
+                                    <span class="dm-mob-badge dm-wishlist-count-badge" style="{{ $mobWishlistCount > 0 ? '' : 'display: none;' }}">{{ $mobWishlistCount > 99 ? '99+' : $mobWishlistCount }}</span>
                                 </a>
                             </div>
                             <div class="dm-mob-nav-item dm-mob-anim-item">
@@ -400,6 +418,10 @@
                                 <div class="dm-mob-user-links">
                                     <a href="{{ route('profile') }}" class="dm-mob-user-btn">Profile</a>
                                     <a href="{{ $mobUser->role === 'buyer' ? route('buyer.dashboard') : route('developer.dashboard') }}" class="dm-mob-user-btn">Dashboard</a>
+                                    @if($mobUser->role === 'developer')
+                                        <a href="{{ route('developer.earnings') }}" class="dm-mob-user-btn {{ request()->routeIs('developer.earnings') ? 'active' : '' }}">Earnings</a>
+                                        <a href="{{ route('developer.withdrawals.index') }}" class="dm-mob-user-btn {{ request()->routeIs('developer.withdrawals*') ? 'active' : '' }}">Withdrawals</a>
+                                    @endif
                                     <a href="{{ route('logout') }}" class="dm-mob-user-btn dm-mob-logout">Logout</a>
                                 </div>
                             </div>
@@ -622,12 +644,15 @@
 
                     @if($currentUser)
                     @if($currentUser->role === 'buyer')
-                    <a href="#" class="nav-icon-badge-btn" title="Wishlist" aria-label="Wishlist">
+                    @php
+                        $headerWishlistCount = \App\Models\Wishlist::where('buyer_id', $currentUser->id)->whereHas('project', fn($q) => $q->where('status', 'approved'))->count();
+                    @endphp
+                    <a href="{{ route('buyer.wishlist.index') }}" class="nav-icon-badge-btn" title="Wishlist" aria-label="Wishlist">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                         </svg>
                         <span class="d-lg-none fw-semibold">Wishlist</span>
-                        <span class="nav-badge-pill">0</span>
+                        <span class="nav-badge-pill dm-wishlist-count-badge" style="{{ $headerWishlistCount > 0 ? '' : 'display: none;' }}">{{ $headerWishlistCount > 99 ? '99+' : $headerWishlistCount }}</span>
                     </a>
 
                     <a href="{{ route('orders.index') }}" class="nav-action-link" title="My Orders">
@@ -721,7 +746,7 @@
                                     <span>Dashboard</span>
                                 </a>
                             </li>
-                            <li>
+                            {{-- <li>
                                 <a class="dropdown-item" href="#">
                                     <svg class="dropdown-item-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <circle cx="12" cy="12" r="3"></circle>
@@ -729,7 +754,7 @@
                                     </svg>
                                     <span>Settings</span>
                                 </a>
-                            </li>
+                            </li> --}}
                             <li>
                                 <a class="dropdown-item dropdown-item-danger" href="{{ route('logout') }}">
                                     <svg class="dropdown-item-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -751,9 +776,11 @@
                         <span class="d-lg-none fw-semibold">Login</span>
                     </a>
 
-                    <a href="{{ route('user.register') }}" class="btn-nav-primary">
+                    <a href="{{ route('user.register') }}" class="btn-nav-primary" onmousemove="this.style.setProperty('--mx', ((event.offsetX / this.offsetWidth) * 100).toFixed(1) + '%')">
+                        <span class="dm-glass-liquid" aria-hidden="true"></span>
+                        <span class="dm-glass-shimmer" aria-hidden="true"></span>
                         <span>Get Started</span>
-                        <svg class="cta-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg class="cta-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                             <polyline points="12 5 19 12 12 19"></polyline>
                         </svg>
@@ -812,6 +839,24 @@
                                             <line x1="6" y1="20" x2="6" y2="14"></line>
                                         </svg>
                                         <span>My Sales</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item {{ request()->routeIs('developer.earnings') ? 'active fw-semibold' : '' }}" href="{{ route('developer.earnings') }}">
+                                        <svg class="dropdown-item-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                            <circle cx="12" cy="12" r="2"></circle>
+                                            <path d="M6 12h.01M18 12h.01"></path>
+                                        </svg>
+                                        <span>Earnings</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item {{ request()->routeIs('developer.withdrawals*') ? 'active fw-semibold' : '' }}" href="{{ route('developer.withdrawals.index') }}">
+                                        <svg class="dropdown-item-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                        </svg>
+                                        <span>Withdrawals</span>
                                     </a>
                                 </li>
                                 <li>

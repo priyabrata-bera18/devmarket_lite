@@ -310,6 +310,7 @@
             @if($projectsList->isNotEmpty())
 
                 {{-- A. TABLE VIEW --}}
+                <link rel="stylesheet" href="{{ asset('assets/css/developer/projects-extras.css') }}">
                 <div class="dm-dev-table-responsive" id="projectsTableView">
                     <table class="dm-dev-table" aria-label="Developer Projects Listing">
                         <thead>

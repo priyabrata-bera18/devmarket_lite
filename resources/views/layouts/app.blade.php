@@ -21,20 +21,29 @@
     <link rel="stylesheet" href="{{ asset('assets/css/index.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/project-card.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/mobile-navbar.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/ai-assistant.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/toast.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/confirm-modal.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/developer-notifications.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/components/global-search.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/global-loader.css') }}">
     @stack('styles')
 
     <!-- Scripts via Vite (Laravel Echo, Pusher) -->
     @vite(['resources/js/app.js'])
 
+    <link rel="stylesheet" href="{{ asset('assets/css/click-ripple.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('assets/css/skeleton-loader.css') }}?v=1">
 </head>
 
 <body class="@yield('body_class')">
+    @include('components.announcement-banner')
 
     <!-- Global Toast Notifications -->
     @include('components.toast')
+
+    <!-- Global Signature Animated Loader -->
+    @include('components.global-loader')
 
     <!-- Common Confirmation & Alert Modal -->
     @include('components.confirm-modal')
@@ -54,6 +63,12 @@
     <!-- Floating Mobile Bottom Navigation (Mobile Screens Only) -->
     @include('components.mobile-navbar')
 
+    <!-- Floating DevMarket AI Marketplace Assistant -->
+    @include('components.ai-assistant')
+
+    <!-- Global Search & Command Palette -->
+    @include('components.global-search')
+
     <!-- First Visit Currency & Region Onboarding Modal -->
     @include('components.currency-modal')
 
@@ -69,6 +84,9 @@
 
     <!-- Global Toast Notification Script -->
     <script src="{{ asset('assets/js/toast.js') }}"></script>
+    <script src="{{ asset('assets/js/wishlist.js') }}"></script>
+    <script src="{{ asset('assets/js/click-ripple.js') }}?v=2" defer></script>
+    <script src="{{ asset('assets/js/skeleton-loader.js') }}?v=1" defer></script>
 
     <!-- Common Confirmation & Alert Modal Script -->
     <script src="{{ asset('assets/js/confirm-modal.js') }}"></script>
@@ -79,6 +97,9 @@
     <!-- Custom JS -->
     <script src="{{ asset('assets/js/index.js') }}"></script>
     @stack('scripts')
+    <script src="{{ asset('assets/js/global-search.js') }}"></script>
+    <script src="{{ asset('assets/js/global-loader.js') }}"></script>
+    <script src="{{ asset('assets/js/ai-assistant.js') }}"></script>
 
     <!-- Global Custom Cursor Elements -->
     <div class="dm-cursor-aura" id="dmCursorAura" aria-hidden="true"></div>

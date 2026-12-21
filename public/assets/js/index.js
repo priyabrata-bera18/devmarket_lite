@@ -2356,8 +2356,32 @@ function initSplitConnectionAnimation() {
 }
 
 /* ==========================================================================
-   TESTIMONIALS SECTION - INTERACTIVE GSAP LOGIC
+   TESTIMONIALS SECTION — HANGING PENDULUM & 3D FLIP PHYSICS
    ========================================================================== */
+
+/**
+ * Tweakable Animation Constants for Hanging Testimonials
+ */
+const TESTIMONIAL_ANIM_CONFIG = {
+    SWAY_AMPLITUDE_DEG: [2.1, 1.6, 2.4], // ±1.5° to ±3°
+    SWAY_TRANSLATE_X_PX: 3,               // ±3px horizontal drift
+    SWAY_PERIODS_S: [4.5, 5.5, 6.5],      // Distinct periods per card
+    SWAY_PHASES: [0.0, 2.1, 4.2],         // Phase offsets so cards never sync
+    SPRING_STIFFNESS: 120,
+    SPRING_DAMPING: 10,
+    SPRING_MASS: 1,
+    HOVER_LIFT_Y_PX: -8,
+    HOVER_SCALE: 1.03,
+    FLIP_DELAY_MS: 150,
+    FLIP_DURATION_S: 0.7,
+    NEIGHBOR_PUSH_X_PX: 14,
+    NEIGHBOR_ROT_DEG: 3,
+    MAX_CURSOR_ANGLE_DEG: 12,
+    STRING_SAG_BASE: 42,                  // 14 + 28px quadratic sag
+    STRING_WOBBLE_AMP: 3,                 // ±3px sag wobble
+    ENTRANCE_STAGGER_MS: 120,
+    GRADIENT_COLORS: ['#3b82f6', '#8b5cf6', '#ec4899'],
+};
 
 /**
  * Main initialization entry point for Testimonials section
@@ -2366,115 +2390,325 @@ function initTestimonials(isReducedMotion = false) {
     const section = document.querySelector('.dm-testimonials-section');
     if (!section) return;
 
-    if (isReducedMotion || typeof gsap === 'undefined') {
+    const prefersReduced =
+        isReducedMotion ||
+        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    if (prefersReduced) {
         initTestimonialStaticFallback();
         return;
     }
 
-    initTestimonialReveal();
-    initTestimonialSlider();
-    initTestimonialInteractions();
-    initTestimonialFloatingElements();
+    initHangingTestimonialsPhysics(section);
 }
 
 /**
- * Viewport Entrance Reveal Animation via GSAP ScrollTrigger
+ * Hanging Pendulum Physics, Entrance Reveal, 3D Flip & Carousel
  */
-function initTestimonialReveal() {
-    if (typeof ScrollTrigger === 'undefined') return;
+function initHangingTestimonialsPhysics(section) {
+    const stage = document.getElementById('testimonialStage');
+    const stringPath = document.getElementById('dmHangingStringPath');
+    const codeChip = document.getElementById('testCodeChip');
+    const slots = Array.from(section.querySelectorAll('.dm-hang-slot'));
+    if (!stage || slots.length === 0) return;
 
-    const section = document.querySelector('.dm-testimonials-section');
-    if (!section) return;
+    const isTouchDevice = () =>
+        window.matchMedia('(hover: none)').matches || 'ontouchstart' in window && window.innerWidth <= 992;
 
-    const header = section.querySelector('.dm-testimonials-header');
-    const featuredCard = section.querySelector('.dm-card-featured.active');
-    const leftCard = section.querySelector('.dm-card-left');
-    const rightCard = section.querySelector('.dm-card-right');
-    const codeChip = section.querySelector('.dm-testimonial-code-chip');
-    const controls = section.querySelector('.dm-testimonial-controls');
-    const trustBadge = section.querySelector('.dm-testimonial-trust');
+    // Per-slot physics state
+    const states = slots.map((slot, idx) => {
+        const pivot = slot.querySelector('.dm-hang-pivot');
+        const baseRot = parseFloat(slot.dataset.baseRot || '0');
+        const baseY = parseFloat(slot.dataset.baseY || '0');
 
-    const tl = gsap.timeline({
-        scrollTrigger: {
-            trigger: section,
-            start: 'top 76%',
-            toggleActions: 'play none none none'
-        }
+        // Start above for entrance drop
+        slot.style.opacity = '0';
+        slot.style.transform = `translate3d(0, ${baseY - 60}px, 0)`;
+
+        return {
+            idx,
+            slot,
+            pivot,
+            baseRot,
+            baseY,
+            angle: 0,
+            vel: 0,
+            targetAngle: 0,
+            pushX: 0,
+            pushXVel: 0,
+            targetPushX: 0,
+            liftY: 0,
+            liftYVel: 0,
+            targetLiftY: 0,
+            scale: 1,
+            scaleVel: 0,
+            targetScale: 1,
+            hovered: false,
+            flipTimer: null,
+        };
     });
 
-    // 1. Header fade up
-    if (header) {
-        tl.from(header, {
-            opacity: 0,
-            y: 35,
-            duration: 0.65,
-            ease: 'power3.out'
+    // Helper: set flipped state on active card inside slot
+    function setSlotFlipped(state, flipped) {
+        const activeFlip =
+            state.slot.querySelector('.dm-flip-card.active') ||
+            state.slot.querySelector('.dm-flip-card');
+        if (activeFlip) {
+            activeFlip.classList.toggle('is-flipped', flipped);
+        }
+    }
+
+    // Helper: trigger neighbor push (desktop only)
+    function updateNeighbors(hoveredIdx) {
+        if (isTouchDevice() || window.innerWidth <= 992) return;
+        states.forEach((st, i) => {
+            if (hoveredIdx === null) {
+                st.targetPushX = 0;
+                st.targetAngle = 0;
+            } else if (i < hoveredIdx) {
+                st.targetPushX = -TESTIMONIAL_ANIM_CONFIG.NEIGHBOR_PUSH_X_PX;
+                st.targetAngle = -TESTIMONIAL_ANIM_CONFIG.NEIGHBOR_ROT_DEG;
+            } else if (i > hoveredIdx) {
+                st.targetPushX = TESTIMONIAL_ANIM_CONFIG.NEIGHBOR_PUSH_X_PX;
+                st.targetAngle = TESTIMONIAL_ANIM_CONFIG.NEIGHBOR_ROT_DEG;
+            } else {
+                st.targetPushX = 0;
+                st.targetAngle = 0;
+            }
         });
     }
 
-    const isMobile = window.innerWidth <= 768;
+    // Hover, Tap & Keyboard Interactions
+    states.forEach((st) => {
+        st.slot.addEventListener('mouseenter', () => {
+            if (isTouchDevice()) return;
+            st.hovered = true;
+            st.slot.classList.add('is-hovered');
+            st.targetLiftY = TESTIMONIAL_ANIM_CONFIG.HOVER_LIFT_Y_PX;
+            st.targetScale = TESTIMONIAL_ANIM_CONFIG.HOVER_SCALE;
+            st.vel += (st.idx === 0 ? 1 : -1) * 42; // damped spring swing impulse
+            updateNeighbors(st.idx);
 
-    // 2. Central featured testimonial scales from 0.94 -> 1
-    if (featuredCard) {
-        tl.from(featuredCard, {
-            scale: isMobile ? 1 : 0.94,
-            opacity: 0,
-            y: 20,
-            duration: 0.6,
-            ease: 'power3.out',
-            clearProps: 'all'
-        }, '-=0.35');
+            clearTimeout(st.flipTimer);
+            st.flipTimer = setTimeout(() => {
+                if (st.hovered) setSlotFlipped(st, true);
+            }, TESTIMONIAL_ANIM_CONFIG.FLIP_DELAY_MS);
+        });
+
+        st.slot.addEventListener('mouseleave', () => {
+            if (isTouchDevice()) return;
+            st.hovered = false;
+            st.slot.classList.remove('is-hovered');
+            clearTimeout(st.flipTimer);
+            setSlotFlipped(st, false);
+            st.targetLiftY = 0;
+            st.targetScale = 1;
+            updateNeighbors(null);
+        });
+
+        // Touch tap to toggle flip
+        st.slot.addEventListener('click', (e) => {
+            if (e.target.closest('a')) return;
+            if (!isTouchDevice()) return;
+            const activeFlip =
+                st.slot.querySelector('.dm-flip-card.active') ||
+                st.slot.querySelector('.dm-flip-card');
+            if (activeFlip) {
+                activeFlip.classList.toggle('is-flipped');
+                st.vel += 28;
+            }
+        });
+
+        // Keyboard accessibility: focus flips, blur/Esc flips back
+        st.slot.addEventListener('focus', () => {
+            st.slot.classList.add('is-hovered');
+            st.targetLiftY = TESTIMONIAL_ANIM_CONFIG.HOVER_LIFT_Y_PX;
+            st.targetScale = TESTIMONIAL_ANIM_CONFIG.HOVER_SCALE;
+            setSlotFlipped(st, true);
+        });
+
+        st.slot.addEventListener('blur', () => {
+            st.slot.classList.remove('is-hovered');
+            st.targetLiftY = 0;
+            st.targetScale = 1;
+            setSlotFlipped(st, false);
+        });
+
+        st.slot.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                setSlotFlipped(st, false);
+                st.slot.blur();
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                const activeFlip =
+                    st.slot.querySelector('.dm-flip-card.active') ||
+                    st.slot.querySelector('.dm-flip-card');
+                if (activeFlip) activeFlip.classList.toggle('is-flipped');
+            }
+        });
+    });
+
+    // Cursor velocity angular impulse on nearest card
+    let lastMouseX = null;
+    let lastMouseTime = 0;
+    stage.addEventListener('mousemove', (e) => {
+        if (isTouchDevice()) return;
+        const now = performance.now();
+        if (lastMouseX !== null && now - lastMouseTime > 0) {
+            const dx = e.clientX - lastMouseX;
+            const dt = Math.max(8, now - lastMouseTime);
+            const vx = dx / dt; // px/ms
+
+            // Find nearest slot
+            let nearest = null;
+            let minDist = Infinity;
+            states.forEach((st) => {
+                const rect = st.slot.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const d = Math.abs(e.clientX - cx);
+                if (d < minDist) {
+                    minDist = d;
+                    nearest = st;
+                }
+            });
+
+            if (nearest && minDist < 260) {
+                nearest.vel = Math.max(-90, Math.min(90, nearest.vel + vx * 18));
+            }
+        }
+        lastMouseX = e.clientX;
+        lastMouseTime = now;
+    }, { passive: true });
+
+    // Entrance Animation via IntersectionObserver (plays once)
+    let entered = false;
+    if (stringPath) {
+        const len = stringPath.getTotalLength ? stringPath.getTotalLength() : 1220;
+        stringPath.style.strokeDasharray = `${len}`;
+        stringPath.style.strokeDashoffset = `${len}`;
     }
 
-    // 3. Side testimonials entrance (only transform x on desktop)
-    if (leftCard && rightCard) {
-        tl.from([leftCard, rightCard], {
-            x: isMobile ? 0 : (index) => (index === 0 ? -30 : 30),
-            opacity: 0,
-            y: isMobile ? 20 : 0,
-            duration: 0.6,
-            stagger: 0.1,
-            ease: 'power3.out',
-            clearProps: 'all'
-        }, '-=0.4');
+    function playEntrance() {
+        if (entered) return;
+        entered = true;
+
+        if (stringPath) {
+            stringPath.style.transition = 'stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1)';
+            stringPath.style.strokeDashoffset = '0';
+        }
+
+        states.forEach((st, idx) => {
+            setTimeout(() => {
+                st.slot.style.transition = 'opacity 0.55s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)';
+                st.slot.style.opacity = '1';
+                st.slot.style.transform = `translate3d(0, ${st.baseY}px, 0)`;
+                st.angle = idx % 2 === 0 ? 6 : -6;
+                st.vel = idx % 2 === 0 ? -38 : 38;
+                setTimeout(() => {
+                    st.slot.style.transition = '';
+                }, 800);
+            }, 220 + idx * TESTIMONIAL_ANIM_CONFIG.ENTRANCE_STAGGER_MS);
+        });
     }
 
-    // 4. Code chip and trust badge reveal
-    if (codeChip) {
-        tl.from(codeChip, {
-            scale: 0.7,
-            opacity: 0,
-            y: -15,
-            duration: 0.5,
-            ease: 'back.out(1.8)'
-        }, '-=0.4');
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        playEntrance();
+                        observer.disconnect();
+                    }
+                });
+            },
+            { threshold: 0.3 }
+        );
+        observer.observe(section);
+    } else {
+        playEntrance();
     }
 
-    if (controls) {
-        tl.from(controls, {
-            opacity: 0,
-            y: 12,
-            duration: 0.45,
-            ease: 'power2.out',
-            clearProps: 'opacity,transform'
-        }, '-=0.3');
+    // 60fps requestAnimationFrame Spring + Idle Pendulum Loop
+    let lastFrame = performance.now();
+    function tick(now) {
+        const dt = Math.min(0.032, (now - lastFrame) / 1000);
+        lastFrame = now;
+        const t = now / 1000;
+
+        const k = TESTIMONIAL_ANIM_CONFIG.SPRING_STIFFNESS;
+        const c = TESTIMONIAL_ANIM_CONFIG.SPRING_DAMPING;
+        const m = TESTIMONIAL_ANIM_CONFIG.SPRING_MASS;
+
+        let stringWobbleSum = 0;
+
+        states.forEach((st) => {
+            const period = TESTIMONIAL_ANIM_CONFIG.SWAY_PERIODS_S[st.idx] || 5.5;
+            const phase = TESTIMONIAL_ANIM_CONFIG.SWAY_PHASES[st.idx] || 0;
+            const amp = TESTIMONIAL_ANIM_CONFIG.SWAY_AMPLITUDE_DEG[st.idx] || 2.0;
+
+            const swayWave = Math.sin((2 * Math.PI * t) / period + phase);
+            const idleAngle = st.hovered ? 0 : swayWave * amp;
+            const idleX = st.hovered ? 0 : swayWave * TESTIMONIAL_ANIM_CONFIG.SWAY_TRANSLATE_X_PX;
+
+            // Damped spring for angle
+            const angleForce = -k * (st.angle - st.targetAngle) - c * st.vel;
+            st.vel += (angleForce / m) * dt;
+            st.angle += st.vel * dt;
+
+            // Clamp total angle to ±MAX_CURSOR_ANGLE_DEG
+            const maxDeg = TESTIMONIAL_ANIM_CONFIG.MAX_CURSOR_ANGLE_DEG;
+            const totalRot = Math.max(-maxDeg, Math.min(maxDeg, st.baseRot + idleAngle + st.angle));
+
+            // Damped spring for neighbor push X
+            const pushForce = -k * (st.pushX - st.targetPushX) - c * st.pushXVel;
+            st.pushXVel += (pushForce / m) * dt;
+            st.pushX += st.pushXVel * dt;
+
+            // Damped spring for hover lift Y
+            const liftForce = -k * (st.liftY - st.targetLiftY) - c * st.liftYVel;
+            st.liftYVel += (liftForce / m) * dt;
+            st.liftY += st.liftYVel * dt;
+
+            // Damped spring for scale
+            const scaleForce = -k * (st.scale - st.targetScale) - c * st.scaleVel;
+            st.scaleVel += (scaleForce / m) * dt;
+            st.scale += st.scaleVel * dt;
+
+            if (st.pivot) {
+                st.pivot.style.transform = `translate3d(${(idleX + st.pushX).toFixed(2)}px, ${st.liftY.toFixed(2)}px, 0) rotate(${totalRot.toFixed(2)}deg) scale(${st.scale.toFixed(4)})`;
+            }
+
+            stringWobbleSum += swayWave;
+        });
+
+        // Subtle string sag wobble (±3px) synced with cards
+        if (stringPath && entered) {
+            const sag =
+                TESTIMONIAL_ANIM_CONFIG.STRING_SAG_BASE +
+                (stringWobbleSum / states.length) * TESTIMONIAL_ANIM_CONFIG.STRING_WOBBLE_AMP;
+            stringPath.setAttribute('d', `M 0,14 Q 600,${sag.toFixed(2)} 1200,14`);
+        }
+
+        // Decorative workflow.ts code chip float (±10px)
+        if (codeChip) {
+            const chipY = Math.sin(t * 1.1) * 10;
+            const chipRot = Math.cos(t * 0.8) * 1.5;
+            codeChip.style.transform = `translate3d(0, ${chipY.toFixed(2)}px, 0) rotate(${chipRot.toFixed(2)}deg)`;
+        }
+
+        requestAnimationFrame(tick);
     }
 
-    if (trustBadge) {
-        tl.from(trustBadge, {
-            opacity: 0,
-            y: 15,
-            duration: 0.5,
-            ease: 'power2.out',
-            clearProps: 'opacity,transform'
-        }, '-=0.2');
-    }
+    requestAnimationFrame(tick);
+
+    // Carousel Dots + Auto-Play with Spring Sway on Slide Change
+    initHangingTestimonialSlider(states);
 }
 
 /**
- * Automatic Testimonial Slider with Smooth GSAP Transitions & Pause-on-Hover
+ * Featured Slide Carousel with Outward Sway & Spring In
  */
-function initTestimonialSlider() {
+function initHangingTestimonialSlider(states) {
     const wrap = document.getElementById('featuredTestimonialWrap');
     if (!wrap) return;
 
@@ -2486,7 +2720,7 @@ function initTestimonialSlider() {
     let isTransitioning = false;
     let autoPlayTimer = null;
     let isPaused = false;
-    const intervalTime = 5500; // 5.5 seconds per slide (generous reading time)
+    const intervalTime = 5500;
 
     function goToSlide(nextIndex) {
         if (isTransitioning || nextIndex === currentIndex) return;
@@ -2495,57 +2729,56 @@ function initTestimonialSlider() {
         const currentSlide = slides[currentIndex];
         const nextSlide = slides[nextIndex];
 
-        // Update pagination indicators
         dots.forEach((dot, idx) => {
             const isActive = idx === nextIndex;
             dot.classList.toggle('active', isActive);
             dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
         });
 
-        // GSAP slide transition (fade out current -> scale/fade in next)
-        gsap.to(currentSlide, {
-            opacity: 0,
-            y: -14,
-            scale: 0.97,
-            duration: 0.4,
-            ease: 'power2.in',
-            onComplete: () => {
-                currentSlide.style.display = 'none';
-                currentSlide.classList.remove('active');
-
-                // Prepare next slide
-                nextSlide.style.display = 'flex';
-                nextSlide.classList.add('active');
-
-                gsap.fromTo(nextSlide,
-                    {
-                        opacity: 0,
-                        y: 16,
-                        scale: 0.97
-                    },
-                    {
-                        opacity: 1,
-                        y: 0,
-                        scale: 1,
-                        duration: 0.5,
-                        ease: 'power3.out',
-                        clearProps: 'transform',
-                        onComplete: () => {
-                            currentIndex = nextIndex;
-                            isTransitioning = false;
-                        }
-                    }
-                );
-            }
+        // Sway cards outward when slide changes
+        states.forEach((st, idx) => {
+            if (idx === 0) st.vel -= 45;
+            else if (idx === 2) st.vel += 45;
+            else st.vel += 55;
         });
+
+        currentSlide.classList.remove('is-flipped');
+        currentSlide.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+        currentSlide.style.opacity = '0';
+        currentSlide.style.transform = 'translate3d(-18px, 0, 0) scale(0.96)';
+
+        setTimeout(() => {
+            currentSlide.style.display = 'none';
+            currentSlide.classList.remove('active');
+            currentSlide.style.transition = '';
+            currentSlide.style.transform = '';
+
+            nextSlide.style.display = 'block';
+            nextSlide.classList.add('active');
+            nextSlide.classList.remove('is-flipped');
+            nextSlide.style.opacity = '0';
+            nextSlide.style.transform = 'translate3d(24px, 0, 0) scale(0.97)';
+
+            requestAnimationFrame(() => {
+                nextSlide.style.transition = 'opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+                nextSlide.style.opacity = '1';
+                nextSlide.style.transform = 'translate3d(0, 0, 0) scale(1)';
+
+                setTimeout(() => {
+                    nextSlide.style.transition = '';
+                    nextSlide.style.transform = '';
+                    currentIndex = nextIndex;
+                    isTransitioning = false;
+                }, 480);
+            });
+        }, 350);
     }
 
     function startAutoPlay() {
         stopAutoPlay();
         autoPlayTimer = setInterval(() => {
             if (!isPaused) {
-                const next = (currentIndex + 1) % slides.length;
-                goToSlide(next);
+                goToSlide((currentIndex + 1) % slides.length);
             }
         }, intervalTime);
     }
@@ -2557,98 +2790,64 @@ function initTestimonialSlider() {
         }
     }
 
-    // Dot click interaction
     dots.forEach((dot) => {
-        dot.addEventListener('click', (e) => {
+        dot.addEventListener('click', () => {
             const targetIdx = parseInt(dot.getAttribute('data-index'), 10);
             if (!isNaN(targetIdx)) {
                 goToSlide(targetIdx);
-                startAutoPlay(); // Reset timer on manual selection
+                startAutoPlay();
             }
         });
     });
 
-    // Pause on hover over featured card, stage, or controls
     const interactiveContainers = [
         wrap,
         document.getElementById('testimonialStage'),
-        document.querySelector('.dm-testimonial-controls')
+        document.querySelector('.dm-testimonial-controls'),
     ];
 
     interactiveContainers.forEach((container) => {
         if (!container) return;
-        container.addEventListener('mouseenter', () => {
-            isPaused = true;
-        });
-        container.addEventListener('mouseleave', () => {
-            isPaused = false;
-        });
-        // Keyboard focus pause
-        container.addEventListener('focusin', () => {
-            isPaused = true;
-        });
-        container.addEventListener('focusout', () => {
-            isPaused = false;
-        });
+        container.addEventListener('mouseenter', () => { isPaused = true; });
+        container.addEventListener('mouseleave', () => { isPaused = false; });
+        container.addEventListener('focusin', () => { isPaused = true; });
+        container.addEventListener('focusout', () => { isPaused = false; });
     });
 
     startAutoPlay();
 }
 
 /**
- * Subtle Micro Floating Animation for Decorative Code Chip
- */
-function initTestimonialFloatingElements() {
-    const codeChip = document.getElementById('testCodeChip');
-    if (!codeChip) return;
-
-    // Gentle floating y & slight rotation without distraction
-    gsap.to(codeChip, {
-        y: -6,
-        rotation: 1.5,
-        duration: 4.2,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut'
-    });
-}
-
-/**
- * Side Cards Subtle Prominence on Hover
- */
-function initTestimonialInteractions() {
-    const sideCards = document.querySelectorAll('.dm-card-side');
-    const featuredCard = document.querySelector('.dm-testimonial-featured-wrap');
-
-    sideCards.forEach((card) => {
-        card.addEventListener('mouseenter', () => {
-            if (featuredCard) {
-                gsap.to(featuredCard, { opacity: 0.94, duration: 0.3 });
-            }
-        });
-
-        card.addEventListener('mouseleave', () => {
-            if (featuredCard) {
-                gsap.to(featuredCard, { opacity: 1, duration: 0.3 });
-            }
-        });
-    });
-}
-
-/**
- * Fallback when reduced motion is preferred
+ * Fallback when reduced motion is preferred (simple fade/scale flip, no sway)
  */
 function initTestimonialStaticFallback() {
     const dots = document.querySelectorAll('.dm-testimonial-dot');
     const slides = document.querySelectorAll('.dm-card-featured');
+    const slots = document.querySelectorAll('.dm-hang-slot');
+
+    slots.forEach((slot) => {
+        const flip = () => {
+            const card = slot.querySelector('.dm-flip-card.active') || slot.querySelector('.dm-flip-card');
+            if (card) card.classList.add('is-flipped');
+        };
+        const unflip = () => {
+            const card = slot.querySelector('.dm-flip-card.active') || slot.querySelector('.dm-flip-card');
+            if (card) card.classList.remove('is-flipped');
+        };
+        slot.addEventListener('mouseenter', flip);
+        slot.addEventListener('mouseleave', unflip);
+        slot.addEventListener('focus', flip);
+        slot.addEventListener('blur', unflip);
+    });
 
     dots.forEach((dot) => {
         dot.addEventListener('click', () => {
             const targetIdx = parseInt(dot.getAttribute('data-index'), 10);
             slides.forEach((slide, idx) => {
                 const isActive = idx === targetIdx;
-                slide.style.display = isActive ? 'flex' : 'none';
+                slide.style.display = isActive ? 'block' : 'none';
                 slide.style.opacity = isActive ? '1' : '0';
+                slide.classList.toggle('active', isActive);
             });
             dots.forEach((d, idx) => {
                 d.classList.toggle('active', idx === targetIdx);

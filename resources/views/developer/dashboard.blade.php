@@ -15,6 +15,9 @@
 <script src="{{ asset('assets/js/developer-dashboard.js') }}"></script>
 @endpush
 
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/css/developer/dashboard-extras.css') }}">
+@endpush
 @section('content')
 <div class="dm-developer-dashboard-page">
 
@@ -220,7 +223,7 @@
                 <div class="dm-stat-footer">
                     @if($hasSalesSystem)
                     <i class="bi bi-graph-up-arrow text-primary"></i>
-                    <span>Net revenues</span>
+                    <span>Gross sales revenue · <a href="{{ route('developer.sales.index') }}" class="text-decoration-none fw-semibold">View Sales →</a></span>
                     @else
                     <span class="dm-stat-badge-tag"><i class="bi bi-shield-lock"></i> Payout engine pending</span>
                     @endif
@@ -253,7 +256,7 @@
                 </div>
 
                 @if($myProjects->isNotEmpty())
-                <div class="dm-dev-table-responsive">
+                <div class="dm-dev-table-responsive dm-dev-table-scroll">
                     <table class="dm-dev-table" aria-label="Author Projects Listing">
                         <thead>
                             <tr>
@@ -395,8 +398,53 @@
                 @endif
             </div>
 
+            {{-- Recent Sales Card (Latest 5 Paid Sales) --}}
+            <div class="dm-dev-card dm-dev-recent-sales-card">
+                <div class="dm-dev-card-header">
+                    <div class="dm-dev-card-title-wrap">
+                        <h2 class="dm-dev-card-title">
+                            <i class="bi bi-cash-coin"></i>
+                            <span>Recent Sales</span>
+                        </h2>
+                        <p class="dm-dev-card-subtitle">Latest verified paid purchases of your projects</p>
+                    </div>
+                    <a href="{{ route('developer.sales.index') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1 text-decoration-none">
+                        <span>View All Sales</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+                <div style="padding: 1.2rem 1.4rem;">
+                    @if(isset($recentSales) && $recentSales->count() > 0)
+                        <div class="table-responsive dm-dev-table-scroll">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr class="text-uppercase small text-muted">
+                                        <th class="py-2 ps-0 border-bottom">Order #</th>
+                                        <th class="py-2 border-bottom">Project</th>
+                                        <th class="py-2 border-bottom">Date</th>
+                                        <th class="py-2 pe-0 border-bottom text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($recentSales as $sale)
+                                        <tr>
+                                            <td class="py-3 ps-0 fw-semibold {{ $loop->last ? 'border-bottom-0' : '' }}">{{ $sale->order?->order_number ?? '—' }}</td>
+                                            <td class="py-3 {{ $loop->last ? 'border-bottom-0' : '' }}">{{ $sale->project_title_snapshot }}</td>
+                                            <td class="py-3 small text-secondary {{ $loop->last ? 'border-bottom-0' : '' }}">{{ $sale->order?->paid_at?->format('M d, Y') ?? $sale->created_at?->format('M d, Y') }}</td>
+                                            <td class="py-3 pe-0 text-end fw-bold {{ $loop->last ? 'border-bottom-0' : '' }}">{{ strtoupper($sale->currency) }} {{ number_format((float) $sale->unit_price, 2) }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @else
+                        <p class="text-secondary small mb-0">You haven't made any sales yet.</p>
+                    @endif
+                </div>
+            </div>
+
             {{-- RIGHT COLUMN: Quick Actions Panel --}}
-            <aside class="dm-dev-card" aria-label="Quick Actions">
+            <aside class="dm-dev-card dm-dev-quick-actions-card" aria-label="Quick Actions">
                 <div class="dm-dev-card-header">
                     <div class="dm-dev-card-title-wrap">
                         <h2 class="dm-dev-card-title">
@@ -428,6 +476,42 @@
                         <div class="dm-action-text">
                             <span class="dm-action-title">My Projects</span>
                             <span class="dm-action-desc">{{ $totalProjectsCount }} listing{{ $totalProjectsCount === 1 ? '' : 's' }} on record</span>
+                        </div>
+                        <i class="bi bi-arrow-right dm-action-arrow"></i>
+                    </a>
+
+                    {{-- Earnings & Withdrawals --}}
+                    <a href="{{ route('developer.earnings') }}" class="dm-action-item" title="View earnings & available balance">
+                        <div class="dm-action-icon act-emerald">
+                            <i class="bi bi-wallet2"></i>
+                        </div>
+                        <div class="dm-action-text">
+                            <span class="dm-action-title">Earnings</span>
+                            <span class="dm-action-desc">
+                                Available: {{ $balanceSummary['currency'] ?? 'INR' }} {{ number_format((float) ($balanceSummary['available_balance'] ?? 0), 2) }}
+                            </span>
+                        </div>
+                        <i class="bi bi-arrow-right dm-action-arrow"></i>
+                    </a>
+
+                    <a href="{{ route('developer.withdrawals.index') }}" class="dm-action-item" title="View withdrawal requests">
+                        <div class="dm-action-icon act-indigo">
+                            <i class="bi bi-bank"></i>
+                        </div>
+                        <div class="dm-action-text">
+                            <span class="dm-action-title">Withdrawals</span>
+                            <span class="dm-action-desc">Payout history &amp; status</span>
+                        </div>
+                        <i class="bi bi-arrow-right dm-action-arrow"></i>
+                    </a>
+
+                    <a href="{{ route('developer.withdrawals.create') }}" class="dm-action-item" title="Request a new payout">
+                        <div class="dm-action-icon act-amber">
+                            <i class="bi bi-cash-stack"></i>
+                        </div>
+                        <div class="dm-action-text">
+                            <span class="dm-action-title">Request Withdrawal</span>
+                            <span class="dm-action-desc">Withdraw available balance</span>
                         </div>
                         <i class="bi bi-arrow-right dm-action-arrow"></i>
                     </a>

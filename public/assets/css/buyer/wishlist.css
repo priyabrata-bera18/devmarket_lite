@@ -1,0 +1,61 @@
+/* Extracted from resources\views\buyer\wishlist.blade.php - zero visual regression */
+    .dm-wishlist-card {
+        background: #ffffff;
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.05);
+    }
+    .dm-wishlist-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 36px -8px rgba(79, 70, 229, 0.12);
+        border-color: rgba(99, 102, 241, 0.35);
+    }
+    .dm-wishlist-thumb {
+        height: 205px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    }
+    .dm-wishlist-thumb img {
+        transition: transform 0.4s ease;
+    }
+    .dm-wishlist-card:hover .dm-wishlist-thumb img {
+        transform: scale(1.04);
+    }
+    .dm-wishlist-heart-btn {
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .dm-wishlist-heart-btn:hover {
+        transform: scale(1.1);
+        background: #ffffff;
+    }
+    .dm-wishlist-empty {
+        background: #ffffff;
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        border-radius: 24px;
+        padding: 4rem 1.5rem;
+        box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.06);
+    }
+    .dm-wishlist-empty-illustration {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 1.5rem;
+        animation: dmWishlistFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes dmWishlistFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .dm-wishlist-empty-illustration { animation: none; }
+    }

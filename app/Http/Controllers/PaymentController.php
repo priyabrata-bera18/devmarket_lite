@@ -155,6 +155,8 @@ class PaymentController extends Controller
                 'paid_at' => now(),
             ]);
 
+            app(\App\Services\DeveloperBalanceService::class)->recordSaleEarningsForOrder($order);
+
             Log::info('Razorpay payment verified', [
                 'order_number' => $order->order_number,
                 'provider_order_id' => $validated['razorpay_order_id'],
@@ -236,6 +238,8 @@ class PaymentController extends Controller
                     'status' => Order::STATUS_PAID,
                     'paid_at' => now(),
                 ]);
+
+                app(\App\Services\DeveloperBalanceService::class)->recordSaleEarningsForOrder($order);
             } elseif ($event === 'payment.failed') {
                 $payment->update([
                     'provider_payment_id' => $providerPaymentId ?: $payment->provider_payment_id,

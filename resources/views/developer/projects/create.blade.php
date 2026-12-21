@@ -502,8 +502,22 @@
                         <div class="dm-project-form-group">
                             <div class="dm-project-form-label-wrap">
                                 <label for="projectDemoUrlInput" class="dm-project-form-label">
-                                    Live Demo URL <span class="dm-optional">(Optional)</span>
+                                    Project Demo / Preview URL <span class="dm-optional">(Optional)</span>
                                 </label>
+                            </div>
+                            <div class="mb-2">
+                                <select name="preview_type" id="projectPreviewTypeSelect" class="dm-project-form-control @if($errors->has('preview_type')) is-invalid @endif">
+                                    <option value="">Select Preview Type (Optional)</option>
+                                    @foreach(\App\Models\Project::PREVIEW_TYPES as $key => $label)
+                                        <option value="{{ $key }}" @selected(old('preview_type') === $key)>{{ $label }}</option>
+                                    @endforeach
+                                </select>
+                                @if ($errors->has('preview_type'))
+                                    <div class="dm-project-form-error">
+                                        <i class="bi bi-exclamation-circle-fill"></i>
+                                        <span>{{ $errors->first('preview_type') }}</span>
+                                    </div>
+                                @endif
                             </div>
                             <div class="dm-project-form-input-group">
                                 <span class="dm-input-group-addon"><i class="bi bi-link-45deg"></i></span>
@@ -512,20 +526,48 @@
                                     name="demo_url" 
                                     id="projectDemoUrlInput" 
                                     class="dm-project-form-control @if($errors->has('demo_url')) is-invalid @endif" 
-                                    placeholder="https://demo.yourdomain.com" 
+                                    placeholder="https://demo.example.com" 
                                     value="{{ old('demo_url') }}"
                                 >
                             </div>
-                            <span class="dm-field-hint">A hosted sandbox or preview environment gives buyers confidence before purchasing.</span>
+                            <span class="dm-field-hint" id="projectDemoUrlHint">Provide an optional demo, store listing, documentation, or gameplay preview URL (HTTP/HTTPS).</span>
                             @if ($errors->has('demo_url'))
                                 <div class="dm-project-form-error">
                                     <i class="bi bi-exclamation-circle-fill"></i>
                                     <span>{{ $errors->first('demo_url') }}</span>
                                 </div>
                             @endif
+                            <script>
+                                (function () {
+                                    const select = document.getElementById('projectPreviewTypeSelect');
+                                    const input = document.getElementById('projectDemoUrlInput');
+                                    const hint = document.getElementById('projectDemoUrlHint');
+                                    if (!select || !input || !hint) return;
+                                    const meta = {
+                                        web_demo: ['https://demo.example.com', 'Live website or web application sandbox URL.'],
+                                        android_demo: ['https://play.google.com/store/apps/details?id=...', 'Play Store, APK demo page, or app demonstration URL.'],
+                                        ios_demo: ['https://testflight.apple.com/join/...', 'App Store or TestFlight URL.'],
+                                        desktop_demo: ['https://example.com/desktop-demo', 'Online demonstration or video URL for your desktop app.'],
+                                        game_demo: ['https://example.com/gameplay-demo', 'Gameplay video or playable demo URL.'],
+                                        api_docs: ['https://api.example.com/docs', 'Swagger, OpenAPI, or API documentation URL.'],
+                                        wp_theme: ['https://theme-demo.example.com', 'Live preview website for your WordPress theme.'],
+                                        wp_plugin: ['https://plugin-demo.example.com', 'Live preview website for your WordPress plugin.'],
+                                        library_docs: ['https://docs.example.com', 'Documentation or example project URL.'],
+                                        video_demo: ['https://www.youtube.com/watch?v=...', 'Video walkthrough or demonstration URL.'],
+                                        other_preview: ['https://example.com/preview', 'Any valid HTTP/HTTPS preview URL.'],
+                                    };
+                                    function updateHint() {
+                                        const cfg = meta[select.value];
+                                        input.placeholder = cfg ? cfg[0] : 'https://demo.example.com';
+                                        hint.textContent = cfg ? cfg[1] : 'Provide an optional demo, store listing, documentation, or gameplay preview URL (HTTP/HTTPS).';
+                                    }
+                                    select.addEventListener('change', updateHint);
+                                    updateHint();
+                                })();
+                            </script>
                         </div>
 
-                        {{-- 8. Technology Stack Selection --}}
+                        {{-- 8. Technology Stack Selection & Automated Detection --}}
                         @if(isset($activeTechnologies) && $activeTechnologies->count() > 0)
                         <div class="dm-project-form-group mt-4" id="dmTechnologySelectionGroup">
                             <div class="dm-project-form-label-wrap">
@@ -534,15 +576,41 @@
                                 </label>
                                 <span class="badge bg-indigo-subtle text-indigo border border-indigo-subtle px-2 py-1" id="techSelectionCounter" style="font-size: 0.75rem; color: #4f46e5; background: #eef2ff; border-radius: 6px;">0 Selected</span>
                             </div>
-                            <span class="dm-field-hint mb-2 d-block">Select the primary programming languages, frameworks, and databases used in this project. You can also review and modify these anytime after automated analysis.</span>
-                            <div class="row g-2 dm-tech-selection-container">
+                            <span class="dm-field-hint mb-2 d-block">Upload a source ZIP above to automatically detect and preselect technologies, or search and select manually below.</span>
+
+                            {{-- Pre-Submit Analysis Status & Results Panel --}}
+                            <div id="dmPreSubmitAnalysisPanel" class="mb-3 p-3 rounded-3" style="display: none; background: #f8fafc; border: 1px solid #e2e8f0;">
+                                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span id="dmAnalysisSpinner" class="spinner-border spinner-border-sm text-primary" style="display: none;"></span>
+                                        <strong id="dmAnalysisStatusTitle" class="small text-dark">Analyzing project contents...</strong>
+                                        <span id="dmAnalysisMethodBadge" class="badge bg-light text-secondary border" style="display: none; font-size: 0.7rem;"></span>
+                                    </div>
+                                    <button type="button" id="dmRetryAnalysisBtn" class="btn btn-sm btn-outline-primary py-0 px-2" style="display: none; font-size: 0.75rem;" onclick="retryPreSubmitAnalysis()">
+                                        <i class="bi bi-arrow-clockwise"></i> Retry Analysis
+                                    </button>
+                                </div>
+                                <div id="dmAnalysisResultsList" class="d-flex flex-wrap gap-2"></div>
+                                <div id="dmUnmatchedTechWrap" class="mt-2 pt-2 border-top" style="display: none;">
+                                    <span class="small text-muted d-block mb-1">Detected but not in active catalog:</span>
+                                    <div id="dmUnmatchedTechList" class="d-flex flex-wrap gap-1"></div>
+                                </div>
+                            </div>
+
+                            {{-- Catalog Search Input --}}
+                            <div class="input-group input-group-sm mb-2">
+                                <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                                <input type="search" id="techCatalogSearch" class="form-control border-start-0" placeholder="Search Technology Catalog (e.g. Laravel, React, MySQL)..." oninput="filterTechnologyCatalog(this.value)">
+                            </div>
+
+                            <div class="row g-2 dm-tech-selection-container" id="dmTechCatalogContainer">
                                 @php
                                     $selectedTech = old('technologies', []);
                                 @endphp
                                 @foreach($activeTechnologies as $tech)
-                                <div class="col-sm-6 col-md-4">
+                                <div class="col-sm-6 col-md-4 dm-tech-item-col" data-tech-name="{{ strtolower($tech->name) }}">
                                     <label class="dm-tech-check-item @if(in_array($tech->id, $selectedTech)) is-selected @endif" for="tech_{{ $tech->id }}">
-                                        <input class="dm-tech-check-input" type="checkbox" name="technologies[]" value="{{ $tech->id }}" id="tech_{{ $tech->id }}" @if(in_array($tech->id, $selectedTech)) checked @endif onchange="this.closest('.dm-tech-check-item').classList.toggle('is-selected', this.checked); updateTechCounter();">
+                                        <input class="dm-tech-check-input" type="checkbox" name="technologies[]" value="{{ $tech->id }}" id="tech_{{ $tech->id }}" @if(in_array($tech->id, $selectedTech)) checked @endif onchange="this.dataset.manualTouched = 'true'; this.closest('.dm-tech-check-item').classList.toggle('is-selected', this.checked); updateTechCounter();">
                                         <span class="dm-tech-check-label">
                                             @if($tech->icon)
                                                 <i class="{{ $tech->icon }}"></i>
@@ -550,6 +618,7 @@
                                                 <i class="fa-solid fa-code"></i>
                                             @endif
                                             <span>{{ $tech->name }}</span>
+                                            <span class="badge bg-primary-subtle text-primary ms-auto dm-auto-badge" style="display: none; font-size: 0.65rem;">Detected</span>
                                         </span>
                                     </label>
                                 </div>
@@ -583,6 +652,8 @@
                                 </p>
                             </div>
                         </div>
+
+                        @include('developer.projects.partials.documentation-fields', ['project' => null])
 
                         {{-- Form Action Buttons --}}
                         <div class="dm-project-form-actions">
@@ -963,6 +1034,11 @@
                 if (window.updateChecklistState) {
                     window.updateChecklistState();
                 }
+
+                // Trigger automatic pre-submit technology analysis
+                if (res.uploadSessionId) {
+                    runPreSubmitAnalysis(res.uploadSessionId);
+                }
             },
             onError: (err) => {
                 if (card) {
@@ -1036,5 +1112,112 @@
     }
     window.updateTechCounter = updateTechCounter;
     document.addEventListener('DOMContentLoaded', updateTechCounter);
+
+    function filterTechnologyCatalog(query) {
+        const q = (query || '').trim().toLowerCase();
+        document.querySelectorAll('.dm-tech-item-col').forEach(col => {
+            const name = col.getAttribute('data-tech-name') || '';
+            col.style.display = (!q || name.includes(q)) ? '' : 'none';
+        });
+    }
+    window.filterTechnologyCatalog = filterTechnologyCatalog;
+
+    let lastAnalyzedSessionId = null;
+    function retryPreSubmitAnalysis() {
+        if (lastAnalyzedSessionId) {
+            runPreSubmitAnalysis(lastAnalyzedSessionId);
+        }
+    }
+    window.retryPreSubmitAnalysis = retryPreSubmitAnalysis;
+
+    async function runPreSubmitAnalysis(sessionId) {
+        lastAnalyzedSessionId = sessionId;
+        const panel = document.getElementById('dmPreSubmitAnalysisPanel');
+        const spinner = document.getElementById('dmAnalysisSpinner');
+        const title = document.getElementById('dmAnalysisStatusTitle');
+        const methodBadge = document.getElementById('dmAnalysisMethodBadge');
+        const retryBtn = document.getElementById('dmRetryAnalysisBtn');
+        const resultsList = document.getElementById('dmAnalysisResultsList');
+        const unmatchedWrap = document.getElementById('dmUnmatchedTechWrap');
+        const unmatchedList = document.getElementById('dmUnmatchedTechList');
+
+        if (!panel) return;
+
+        panel.style.display = 'block';
+        if (spinner) spinner.style.display = 'inline-block';
+        if (title) title.textContent = 'Analyzing project contents...';
+        if (methodBadge) methodBadge.style.display = 'none';
+        if (retryBtn) retryBtn.style.display = 'none';
+        if (resultsList) resultsList.innerHTML = '';
+        if (unmatchedWrap) unmatchedWrap.style.display = 'none';
+
+        try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+            const res = await fetch('{{ route('developer.projects.zip-upload.analyze') }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                body: JSON.stringify({ upload_session_id: sessionId })
+            });
+
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.message || 'Analysis failed.');
+            }
+
+            if (spinner) spinner.style.display = 'none';
+            if (title) title.textContent = `Analysis completed (${data.detected_count} technologies detected)`;
+            if (methodBadge && data.analysis_provider) {
+                methodBadge.textContent = data.analysis_provider;
+                methodBadge.style.display = 'inline-block';
+            }
+
+            // Preselect matched active technologies without overwriting manual user choices
+            const matchedIds = data.matched_technology_ids || [];
+            matchedIds.forEach(techId => {
+                const checkbox = document.getElementById(`tech_${techId}`);
+                if (checkbox) {
+                    const badge = checkbox.closest('.dm-tech-check-item')?.querySelector('.dm-auto-badge');
+                    if (badge) badge.style.display = 'inline-block';
+                    if (checkbox.dataset.manualTouched !== 'true' && !checkbox.checked) {
+                        checkbox.checked = true;
+                        checkbox.closest('.dm-tech-check-item').classList.add('is-selected');
+                    }
+                }
+            });
+            updateTechCounter();
+
+            // Render detected badges with confidence & evidence
+            if (resultsList && data.detected_technologies) {
+                data.detected_technologies.forEach(t => {
+                    const badge = document.createElement('span');
+                    badge.className = 'dm-tech-detected-badge';
+                    badge.title = t.evidence || '';
+                    badge.innerHTML = `<i class="bi bi-cpu"></i> <span>${t.name}</span> <span class="badge bg-secondary-subtle text-secondary" style="font-size:0.65rem;">${t.confidence || 'medium'}</span>`;
+                    resultsList.appendChild(badge);
+                });
+            }
+
+            // Render unmatched technologies separately
+            if (unmatchedWrap && unmatchedList && data.unmatched_technologies && data.unmatched_technologies.length > 0) {
+                unmatchedList.innerHTML = '';
+                data.unmatched_technologies.forEach(u => {
+                    const pill = document.createElement('span');
+                    pill.className = 'badge bg-light text-secondary border';
+                    pill.textContent = u.name;
+                    unmatchedList.appendChild(pill);
+                });
+                unmatchedWrap.style.display = 'block';
+            }
+        } catch (err) {
+            if (spinner) spinner.style.display = 'none';
+            if (title) title.textContent = 'Analysis failed: ' + (err.message || 'Unknown error');
+            if (retryBtn) retryBtn.style.display = 'inline-block';
+        }
+    }
+    window.runPreSubmitAnalysis = runPreSubmitAnalysis;
 </script>
 @endpush

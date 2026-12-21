@@ -300,6 +300,36 @@
         transform: translate(-50%, 0) scale(1);
     }
 
+    /* Accessible keyboard focus ring on Quick Hub tiles */
+    .dm-sheet-tile:focus-visible {
+        outline: 2px solid #4f46e5;
+        outline-offset: 2px;
+        border-radius: 16px;
+    }
+
+    /* Prevent Devora AI chatbot launcher from overlapping open Quick Hub cards on mobile */
+    body:has(.dm-mobile-action-sheet.is-open) .ai-assistant-root,
+    body:has(.dm-mobile-action-sheet.is-open) #aiAssistantRoot {
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.85);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Compact spacing when Guest bottom dock has 5 items to avoid horizontal overflow */
+    @media (max-width: 400px) {
+        .dm-mobile-dock:has(.dm-dock-item:nth-child(5)) .dm-dock-item {
+            padding-left: 6px;
+            padding-right: 6px;
+            min-width: 0;
+            flex: 1 1 0;
+        }
+        .dm-mobile-dock:has(.dm-dock-item:nth-child(5)) .dm-dock-label {
+            font-size: 9.5px;
+            letter-spacing: -0.01em;
+        }
+    }
+
     /* Sheet Header */
     .dm-sheet-header {
         display: flex;

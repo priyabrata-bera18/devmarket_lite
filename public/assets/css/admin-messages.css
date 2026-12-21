@@ -1,0 +1,80 @@
+/* DevMarket Lite — Admin Messages & Support Center */
+.dm-msg-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    color: #ffffff;
+}
+.dm-msg-avatar.buyer { background: linear-gradient(135deg, #0ea5e9, #3b82f6); }
+.dm-msg-avatar.developer { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+
+.dm-chat-shell {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 520px;
+}
+
+.dm-chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 62vh;
+}
+
+.dm-bubble-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    max-width: 82%;
+}
+.dm-bubble-row.is-developer {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+.dm-bubble-row.is-buyer {
+    align-self: flex-start;
+}
+
+.dm-bubble {
+    padding: 11px 15px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+.dm-bubble-row.is-buyer .dm-bubble {
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+    border-bottom-left-radius: 4px;
+}
+.dm-bubble-row.is-developer .dm-bubble {
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    color: #1e1b4b;
+    border: 1px solid #c7d2fe;
+    border-bottom-right-radius: 4px;
+}
+
+.dm-bubble-meta {
+    font-size: 0.72rem;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+@media (max-width: 767.98px) {
+    .dm-bubble-row { max-width: 94%; }
+}

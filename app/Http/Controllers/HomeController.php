@@ -44,13 +44,28 @@ class HomeController extends Controller
         $totalActiveDevelopers = Registration::where('role', 'developer')->where('status', 1)->count();
         $totalActiveTechnologies = Technology::active()->count();
 
+        // 5. Dynamic Verified Buyer Reviews for Testimonials (replaces static cards when available)
+        $dynamicReviewsQuery = \App\Models\ProjectReview::query()
+            ->whereNotNull('comment')
+            ->where('comment', '!=', '')
+            ->with(['buyer:id,name,role', 'project:id,title,slug', 'project.technologies:id,name'])
+            ->latest()
+            ->limit(3);
+
+        if (\Illuminate\Support\Facades\Schema::hasColumn('project_reviews', 'is_visible')) {
+            $dynamicReviewsQuery->where('is_visible', true);
+        }
+
+        $dynamicReviews = $dynamicReviewsQuery->get();
+
         return view('home.index', compact(
             'featuredProjects',
             'mainCategories',
             'activeTechnologies',
             'totalApprovedProjects',
             'totalActiveDevelopers',
-            'totalActiveTechnologies'
+            'totalActiveTechnologies',
+            'dynamicReviews'
         ));
     }
 }

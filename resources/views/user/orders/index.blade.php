@@ -1,65 +1,11 @@
 @extends('layouts.app')
 
 @section('title', 'My Orders — DevMarket Lite')
+@section('body_class', 'dm-page-orders')
 
 @push('styles')
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<style>
-    .dm-orders-page {
-        background: #f8fafc;
-        min-height: 75vh;
-        padding: 32px 0 64px 0;
-        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    .dm-orders-filter-bar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 24px;
-    }
-    .dm-orders-filter-pill {
-        padding: 7px 16px;
-        border-radius: 9999px;
-        font-size: 0.84rem;
-        font-weight: 700;
-        text-decoration: none;
-        border: 1px solid #e2e8f0;
-        background: #ffffff;
-        color: #475569;
-        transition: all 0.18s ease;
-    }
-    .dm-orders-filter-pill:hover {
-        border-color: #cbd5e1;
-        color: #0f172a;
-    }
-    .dm-orders-filter-pill.active {
-        background: #09090b;
-        border-color: #09090b;
-        color: #ffffff;
-    }
-    .dm-order-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 20px;
-        padding: 20px 22px;
-        box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.06);
-    }
-    .dm-order-thumb {
-        width: 88px;
-        aspect-ratio: 16 / 9;
-        border-radius: 10px;
-        overflow: hidden;
-        background: #0f172a;
-        flex-shrink: 0;
-    }
-    .dm-order-thumb img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top center;
-        display: block;
-    }
-</style>
+<link rel="stylesheet" href="{{ asset('assets/css/user/orders.css') }}">
 @endpush
 
 @section('content')
@@ -123,7 +69,7 @@
                         </div>
 
                         <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-                            <div class="d-flex align-items-center gap-3 min-w-0">
+                            <div class="dm-order-project-wrap">
                                 <div class="dm-order-thumb">
                                     @if($project && $project->thumbnail_url)
                                         <img src="{{ $project->thumbnail_url }}" alt="{{ $item?->project_title_snapshot ?? 'Project' }}">
@@ -131,8 +77,8 @@
                                         <div class="w-100 h-100 d-flex align-items-center justify-content-center text-white-50 small fw-bold">&lt;/&gt;</div>
                                     @endif
                                 </div>
-                                <div class="min-w-0">
-                                    <h2 class="h6 fw-bold text-dark mb-1 text-truncate">
+                                <div class="dm-order-project-info">
+                                    <h2 class="h6 fw-bold text-dark mb-1">
                                         {{ $item?->project_title_snapshot ?? $project?->title ?? 'Software Project' }}
                                     </h2>
                                     <p class="text-secondary small mb-1">
@@ -150,7 +96,7 @@
                                 </div>
                             </div>
 
-                            <div class="d-flex align-items-center flex-wrap gap-2">
+                            <div class="dm-order-actions-wrap">
                                 <div class="text-end me-2">
                                     <div class="text-secondary small">Total</div>
                                     <div class="h5 fw-bold text-dark mb-0">

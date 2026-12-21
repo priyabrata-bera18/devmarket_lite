@@ -1,0 +1,114 @@
+/* DevMarket Lite — Premium Animated Sliding Pill Category Navigation */
+.dm-project-filter {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 6px;
+    box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(226, 232, 240, 0.85);
+    gap: 2px;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.dm-project-filter::-webkit-scrollbar {
+    display: none;
+}
+
+.dm-pill-indicator {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    height: calc(100% - 12px);
+    background: #0f172a;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 0;
+    transform: translateX(6px);
+    width: 0;
+    opacity: 0;
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+                width 450ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 200ms ease;
+    will-change: transform, width;
+}
+
+.dm-pill-indicator.is-ready {
+    opacity: 1;
+}
+
+.dm-project-filter .dm-project-filter-btn {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #334155;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 300ms ease;
+}
+
+.dm-project-filter .dm-project-filter-btn:hover {
+    color: #0f172a;
+}
+
+.dm-project-filter .dm-project-filter-btn.active {
+    color: #ffffff !important;
+}
+
+.dm-project-filter .dm-project-filter-btn.active .dm-filter-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.dm-project-filter .dm-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.08);
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-left: 6px;
+    transition: background 300ms ease, color 300ms ease;
+}
+
+@media (max-width: 767.98px) {
+    .dm-project-filter-wrap {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+    }
+    .dm-project-filter {
+        width: 100%;
+        padding: 5px;
+    }
+    .dm-pill-indicator {
+        top: 5px;
+        height: calc(100% - 10px);
+    }
+    .dm-project-filter .dm-project-filter-btn {
+        padding: 8px 16px;
+        font-size: 0.86rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dm-pill-indicator,
+    .dm-project-filter .dm-project-filter-btn,
+    .dm-project-filter .dm-filter-count {
+        transition: none !important;
+    }
+}

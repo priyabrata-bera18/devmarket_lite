@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\B2MultipartUpload;
+use App\Services\AiTechnologyAnalyzer;
 use App\Services\B2MultipartUploadService;
+use App\Services\ProjectTechnologyDetector;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class B2MultipartUploadController extends Controller
 {
@@ -177,6 +180,97 @@ class B2MultipartUploadController extends Controller
                 'success' => false,
                 'message' => $e->getMessage(),
             ], $code);
+        }
+    }
+
+    /**
+     * 5. Analyze Completed B2 ZIP Upload Before Project Submission.
+     */
+    public function analyze(
+        Request $request,
+        ProjectTechnologyDetector $detector,
+        AiTechnologyAnalyzer $aiAnalyzer
+    ): JsonResponse {
+        $developer = $this->getAuthenticatedDeveloper();
+
+        $validated = $request->validate([
+            'upload_session_id' => 'required|integer|exists:b2_multipart_uploads,id',
+        ]);
+
+        $session = B2MultipartUpload::findOrFail((int) $validated['upload_session_id']);
+
+        if ((int) $session->developer_id !== (int) $developer->id) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized access to this upload session.',
+            ], 403);
+        }
+
+        if (!$session->isCompleted() || $session->isExpired()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Upload session must be completed and active before analysis.',
+            ], 422);
+        }
+
+        $tempZipPath = null;
+        try {
+            $tempZipPath = tempnam(sys_get_temp_dir(), 'b2_pre_scan_');
+            $tempHandle = fopen($tempZipPath, 'wb');
+            if (!$tempHandle) {
+                throw new Exception('Unable to create temporary file for ZIP analysis.');
+            }
+
+            $stream = Storage::disk('b2')->readStream($session->object_key);
+            if (!$stream) {
+                fclose($tempHandle);
+                throw new Exception('Unable to stream uploaded ZIP from Backblaze B2.');
+            }
+
+            while (!feof($stream)) {
+                $chunk = fread($stream, 1024 * 1024);
+                if ($chunk !== false && strlen($chunk) > 0) {
+                    fwrite($tempHandle, $chunk);
+                }
+            }
+
+            fclose($tempHandle);
+            if (is_resource($stream)) {
+                fclose($stream);
+            }
+
+            $rawDetections = $detector->detectFromZip($tempZipPath);
+            $analyzed = $aiAnalyzer->analyze($rawDetections);
+
+            $matchedIds = [];
+            $unmatched = [];
+
+            foreach ($analyzed['detections'] as $item) {
+                if (!empty($item['is_matched']) && !empty($item['is_active']) && !empty($item['technology_id'])) {
+                    $matchedIds[] = (int) $item['technology_id'];
+                } else {
+                    $unmatched[] = $item;
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'analysis_method' => $analyzed['method'],
+                'analysis_provider' => $analyzed['provider'],
+                'detected_count' => count($analyzed['detections']),
+                'detected_technologies' => $analyzed['detections'],
+                'matched_technology_ids' => array_values(array_unique($matchedIds)),
+                'unmatched_technologies' => $unmatched,
+            ]);
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ], 422);
+        } finally {
+            if ($tempZipPath && is_file($tempZipPath)) {
+                @unlink($tempZipPath);
+            }
         }
     }
 }

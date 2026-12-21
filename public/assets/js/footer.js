@@ -63,16 +63,45 @@
             if (optBn) optBn.classList.remove('active');
         }
 
-        // Floating Back to Top Button visibility toggle
+        // Floating Animated Rocket Back to Top Button
         const backToTopBtn = document.getElementById('floatingBackToTop');
         if (backToTopBtn) {
+            let isLaunching = false;
+            let launchTimer = null;
+
             const toggleBackToTop = () => {
+                if (isLaunching) return;
                 if (window.scrollY > 300) {
                     backToTopBtn.classList.add('is-visible');
                 } else {
                     backToTopBtn.classList.remove('is-visible');
                 }
             };
+
+            backToTopBtn.addEventListener('click', () => {
+                if (isLaunching) return;
+                isLaunching = true;
+                backToTopBtn.classList.add('is-launching');
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                clearTimeout(launchTimer);
+                launchTimer = setTimeout(() => {
+                    // Hide immediately while blast-off animation is still at opacity: 0
+                    if (window.scrollY <= 300) {
+                        backToTopBtn.style.transition = 'none';
+                        backToTopBtn.classList.remove('is-visible');
+                        backToTopBtn.classList.remove('is-launching');
+                        // Force reflow before restoring normal transition
+                        void backToTopBtn.offsetWidth;
+                        backToTopBtn.style.transition = '';
+                    } else {
+                        backToTopBtn.classList.remove('is-launching');
+                    }
+                    isLaunching = false;
+                    toggleBackToTop();
+                }, 900);
+            });
 
             window.addEventListener('scroll', toggleBackToTop, { passive: true });
             toggleBackToTop(); // Initial check

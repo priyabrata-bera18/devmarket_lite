@@ -704,6 +704,10 @@
    Responsive Adaptations
    ========================================================================== */
 @media (max-width: 991.98px) {
+    .devmarket-site-footer {
+        padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+    }
+
     .footer-top-cutout {
         top: -36px;
         height: 38px;

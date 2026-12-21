@@ -54,6 +54,53 @@ class MessageController extends Controller
     /**
      * Display a single conversation and its messages.
      */
+    public function sync(Request $request, int|string $id): JsonResponse
+    {
+        $user = $this->getAuthenticatedUser();
+        if (!$user) {
+            return response()->json(['success' => false], 401);
+        }
+
+        $conversation = Conversation::findOrFail($id);
+        if (!$conversation->hasParticipant($user->id)) {
+            return response()->json(['success' => false], 403);
+        }
+
+        // Mark incoming unread messages as read when viewer is actively syncing
+        $conversation->messages()
+            ->where('sender_id', '!=', $user->id)
+            ->whereNull('read_at')
+            ->update(['read_at' => now()]);
+
+        $afterId = (int) $request->query('after_id', 0);
+
+        $newMessages = $conversation->messages()
+            ->where('id', '>', $afterId)
+            ->with('sender:id,name,image')
+            ->orderBy('id', 'asc')
+            ->get()
+            ->map(fn ($m) => [
+                'id'           => $m->id,
+                'sender_id'    => $m->sender_id,
+                'sender_name'  => $m->sender->name ?? 'User',
+                'sender_image' => $m->sender->image ?? null,
+                'body'         => $m->body,
+                'created_at'   => $m->created_at?->toIso8601String(),
+                'read_at'      => $m->read_at?->toIso8601String(),
+            ]);
+
+        $readIds = $conversation->messages()
+            ->where('sender_id', $user->id)
+            ->whereNotNull('read_at')
+            ->pluck('id');
+
+        return response()->json([
+            'success'      => true,
+            'read_ids'     => $readIds,
+            'new_messages' => $newMessages,
+        ]);
+    }
+
     public function show(Request $request, int|string $id): View|RedirectResponse
     {
         $user = $this->getAuthenticatedUser();

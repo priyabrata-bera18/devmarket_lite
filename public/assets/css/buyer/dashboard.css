@@ -1,0 +1,155 @@
+/* Extracted from resources\views\buyer\dashboard.blade.php - zero visual regression */
+    /* Uiverse.io by nazar-gavrylyk — adapted for DevMarket Lite Buyer Dashboard */
+    .dm-uiverse-dl-wrap {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .dm-uiverse-dl-label {
+        background-color: #101828;
+        border: 2px solid rgb(91, 91, 240);
+        display: flex;
+        align-items: center;
+        border-radius: 50px;
+        width: 142px;
+        height: 40px;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        padding: 4px;
+        position: relative;
+        margin: 0;
+        user-select: none;
+    }
+    .dm-uiverse-dl-label::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: #fff;
+        width: 7px;
+        height: 7px;
+        transition: all 0.4s ease;
+        border-radius: 100%;
+        margin: auto;
+        opacity: 0;
+        visibility: hidden;
+    }
+    .dm-uiverse-dl-label .dm-uiverse-input {
+        display: none;
+    }
+    .dm-uiverse-dl-label .dm-uiverse-title {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #fff;
+        transition: all 0.4s ease;
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        margin: 0;
+        text-align: center;
+    }
+    .dm-uiverse-dl-label .dm-uiverse-title:last-child {
+        opacity: 0;
+        visibility: hidden;
+    }
+    .dm-uiverse-dl-label .dm-uiverse-circle {
+        height: 30px;
+        width: 30px;
+        border-radius: 50%;
+        background-color: rgb(91, 91, 240);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.4s ease;
+        position: relative;
+        box-shadow: 0 0 0 0 rgb(255, 255, 255);
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+    .dm-uiverse-dl-label .dm-uiverse-circle .dm-uiverse-icon {
+        color: #fff;
+        width: 18px;
+        height: 18px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        transition: all 0.4s ease;
+    }
+    .dm-uiverse-dl-label .dm-uiverse-circle .dm-uiverse-square {
+        aspect-ratio: 1;
+        width: 10px;
+        border-radius: 2px;
+        background-color: #fff;
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        transition: all 0.4s ease;
+    }
+    .dm-uiverse-dl-label .dm-uiverse-circle::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        background-color: #3333a8;
+        width: 100%;
+        height: 0;
+        transition: all 0.4s ease;
+    }
+    .dm-uiverse-dl-label:has(.dm-uiverse-input:checked) {
+        width: 42px;
+        animation: dmUiverseInstalled 0.4s ease 3.5s forwards;
+    }
+    .dm-uiverse-dl-label:has(.dm-uiverse-input:checked)::before {
+        animation: dmUiverseRotate 3s ease-in-out 0.4s forwards;
+    }
+    .dm-uiverse-dl-label .dm-uiverse-input:checked + .dm-uiverse-circle {
+        animation:
+            dmUiversePulse 1s forwards,
+            dmUiverseCircleDelete 0.2s ease 3.5s forwards;
+        rotate: 180deg;
+    }
+    .dm-uiverse-dl-label .dm-uiverse-input:checked + .dm-uiverse-circle::before {
+        animation: dmUiverseInstalling 3s ease-in-out forwards;
+    }
+    .dm-uiverse-dl-label .dm-uiverse-input:checked + .dm-uiverse-circle .dm-uiverse-icon {
+        opacity: 0;
+        visibility: hidden;
+    }
+    .dm-uiverse-dl-label .dm-uiverse-input:checked ~ .dm-uiverse-circle .dm-uiverse-square {
+        opacity: 1;
+        visibility: visible;
+    }
+    .dm-uiverse-dl-label .dm-uiverse-input:checked ~ .dm-uiverse-title {
+        opacity: 0;
+        visibility: hidden;
+    }
+    .dm-uiverse-dl-label .dm-uiverse-input:checked ~ .dm-uiverse-title:last-child {
+        animation: dmUiverseShowOpen 0.4s ease 3.5s forwards;
+    }
+    @keyframes dmUiversePulse {
+        0% { scale: 0.95; box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+        70% { scale: 1; box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
+        100% { scale: 0.95; box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+    }
+    @keyframes dmUiverseInstalling {
+        from { height: 0; }
+        to { height: 100%; }
+    }
+    @keyframes dmUiverseRotate {
+        0% { transform: rotate(-90deg) translate(20px) rotate(0); opacity: 1; visibility: visible; }
+        99% { transform: rotate(270deg) translate(20px) rotate(270deg); opacity: 1; visibility: visible; }
+        100% { opacity: 0; visibility: hidden; }
+    }
+    @keyframes dmUiverseInstalled {
+        100% { width: 120px; border-color: rgb(35, 174, 35); }
+    }
+    @keyframes dmUiverseCircleDelete {
+        100% { opacity: 0; visibility: hidden; }
+    }
+    @keyframes dmUiverseShowOpen {
+        100% { opacity: 1; visibility: visible; right: 42px; color: rgb(35, 174, 35); }
+    }

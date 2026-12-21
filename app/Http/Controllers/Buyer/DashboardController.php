@@ -40,9 +40,29 @@ class DashboardController extends Controller
         $unreadNotificationsCount = $buyer->unreadNotifications()->count();
         $recentNotifications = $buyer->notifications()->latest()->take(5)->get();
 
-        // Orders, Purchased Projects, and Wishlist systems are not yet implemented in DB
-        $hasOrdersSystem = false;
-        $hasWishlistSystem = false;
+        // Real Purchased Projects & Orders statistics
+        $purchasedProjectsCount = \App\Models\OrderItem::whereHas('order', function ($q) use ($buyer) {
+            $q->where('buyer_id', $buyer->id)->where('status', \App\Models\Order::STATUS_PAID);
+        })->distinct('project_id')->count('project_id');
+
+        $activeOrdersCount = \App\Models\Order::where('buyer_id', $buyer->id)
+            ->whereIn('status', [\App\Models\Order::STATUS_PENDING, \App\Models\Order::STATUS_PAID])
+            ->count();
+
+        $purchasedItems = \App\Models\OrderItem::whereHas('order', function ($q) use ($buyer) {
+            $q->where('buyer_id', $buyer->id)->where('status', \App\Models\Order::STATUS_PAID);
+        })
+            ->with([
+                'order',
+                'project.category',
+                'project.technologies',
+                'project.images',
+                'project.documentation',
+                'project.documentationFiles',
+                'developer',
+            ])
+            ->latest()
+            ->paginate(6);
 
         return view('buyer.dashboard', compact(
             'buyer',
@@ -51,8 +71,9 @@ class DashboardController extends Controller
             'unreadMessagesCount',
             'unreadNotificationsCount',
             'recentNotifications',
-            'hasOrdersSystem',
-            'hasWishlistSystem'
+            'purchasedProjectsCount',
+            'activeOrdersCount',
+            'purchasedItems'
         ));
     }
 }

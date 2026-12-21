@@ -319,13 +319,14 @@
                 countBadge.classList.toggle('full', selectedFiles.length >= 5);
             }
 
-            // Disable further selection when reaching max capacity (5 images)
+            // Prevent further selection when reaching max capacity (5 images) without disabling the input,
+            // because disabled inputs are excluded from multipart form submissions!
             if (selectedFiles.length >= 5) {
                 dropzone.classList.add('dm-dropzone-disabled');
-                fileInput.disabled = true;
+                fileInput.style.pointerEvents = 'none';
             } else {
                 dropzone.classList.remove('dm-dropzone-disabled');
-                fileInput.disabled = false;
+                fileInput.style.pointerEvents = '';
             }
 
             if (window.updateChecklistState) {

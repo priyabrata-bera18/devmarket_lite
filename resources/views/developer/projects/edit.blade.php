@@ -645,8 +645,22 @@ $selectedCurrency = old('currency', $project->currency ?? 'INR');
                         <div class="dm-project-form-group">
                             <div class="dm-project-form-label-wrap">
                                 <label for="projectDemoUrlInput" class="dm-project-form-label">
-                                    Live Demo URL <span class="dm-optional">(Optional)</span>
+                                    Project Demo / Preview URL <span class="dm-optional">(Optional)</span>
                                 </label>
+                            </div>
+                            <div class="mb-2">
+                                <select name="preview_type" id="projectPreviewTypeSelect" class="dm-project-form-control @error('preview_type') is-invalid @enderror">
+                                    <option value="">Select Preview Type (Optional)</option>
+                                    @foreach(\App\Models\Project::PREVIEW_TYPES as $key => $label)
+                                        <option value="{{ $key }}" @selected(old('preview_type', $project->preview_type) === $key)>{{ $label }}</option>
+                                    @endforeach
+                                </select>
+                                @error('preview_type')
+                                <div class="dm-project-form-error">
+                                    <i class="bi bi-exclamation-circle-fill"></i>
+                                    <span>{{ $message }}</span>
+                                </div>
+                                @enderror
                             </div>
                             <div class="dm-project-form-input-group">
                                 <span class="dm-input-group-addon"><i class="bi bi-link-45deg"></i></span>
@@ -655,16 +669,44 @@ $selectedCurrency = old('currency', $project->currency ?? 'INR');
                                     name="demo_url"
                                     id="projectDemoUrlInput"
                                     class="dm-project-form-control @error('demo_url') is-invalid @enderror"
-                                    placeholder="https://demo.yourdomain.com"
+                                    placeholder="https://demo.example.com"
                                     value="{{ old('demo_url', $project->demo_url) }}">
                             </div>
-                            <span class="dm-field-hint">A live preview URL allows potential buyers to test and verify functionality before purchase.</span>
+                            <span class="dm-field-hint" id="projectDemoUrlHint">Provide an optional demo, store listing, documentation, or gameplay preview URL (HTTP/HTTPS).</span>
                             @error('demo_url')
                             <div class="dm-project-form-error">
                                 <i class="bi bi-exclamation-circle-fill"></i>
                                 <span>{{ $message }}</span>
                             </div>
                             @enderror
+                            <script>
+                                (function () {
+                                    const select = document.getElementById('projectPreviewTypeSelect');
+                                    const input = document.getElementById('projectDemoUrlInput');
+                                    const hint = document.getElementById('projectDemoUrlHint');
+                                    if (!select || !input || !hint) return;
+                                    const meta = {
+                                        web_demo: ['https://demo.example.com', 'Live website or web application sandbox URL.'],
+                                        android_demo: ['https://play.google.com/store/apps/details?id=...', 'Play Store, APK demo page, or app demonstration URL.'],
+                                        ios_demo: ['https://testflight.apple.com/join/...', 'App Store or TestFlight URL.'],
+                                        desktop_demo: ['https://example.com/desktop-demo', 'Online demonstration or video URL for your desktop app.'],
+                                        game_demo: ['https://example.com/gameplay-demo', 'Gameplay video or playable demo URL.'],
+                                        api_docs: ['https://api.example.com/docs', 'Swagger, OpenAPI, or API documentation URL.'],
+                                        wp_theme: ['https://theme-demo.example.com', 'Live preview website for your WordPress theme.'],
+                                        wp_plugin: ['https://plugin-demo.example.com', 'Live preview website for your WordPress plugin.'],
+                                        library_docs: ['https://docs.example.com', 'Documentation or example project URL.'],
+                                        video_demo: ['https://www.youtube.com/watch?v=...', 'Video walkthrough or demonstration URL.'],
+                                        other_preview: ['https://example.com/preview', 'Any valid HTTP/HTTPS preview URL.'],
+                                    };
+                                    function updateHint() {
+                                        const cfg = meta[select.value];
+                                        input.placeholder = cfg ? cfg[0] : 'https://demo.example.com';
+                                        hint.textContent = cfg ? cfg[1] : 'Provide an optional demo, store listing, documentation, or gameplay preview URL (HTTP/HTTPS).';
+                                    }
+                                    select.addEventListener('change', updateHint);
+                                    updateHint();
+                                })();
+                            </script>
                         </div>
 
                         {{-- Technology Stack Selection & Synchronization --}}
@@ -727,6 +769,8 @@ $selectedCurrency = old('currency', $project->currency ?? 'INR');
                                 </p>
                             </div>
                         </div>
+
+                        @include('developer.projects.partials.documentation-fields', ['project' => $project])
 
                         {{-- Form Action Buttons --}}
                         <div class="dm-project-form-actions">
@@ -987,6 +1031,7 @@ $selectedCurrency = old('currency', $project->currency ?? 'INR');
         if (dropzone) dropzone.style.display = 'flex';
     }
 </script>
+<script src="{{ asset('assets/js/project-create.js') }}"></script>
 <script src="{{ asset('assets/js/b2-multipart-uploader.js') }}"></script>
 <script>
     let b2UploaderInstance = null;

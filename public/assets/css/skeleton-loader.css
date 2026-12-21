@@ -1,0 +1,121 @@
+/* DevMarket Lite — Global Skeleton Loading & Shimmer Animation System */
+.dm-skeleton,
+.dm-skeleton-text,
+.dm-skeleton-title,
+.dm-skeleton-image,
+.dm-skeleton-avatar,
+.dm-skeleton-card,
+.dm-skeleton-button,
+.dm-skeleton-stat,
+.dm-skeleton-table-row,
+.dm-skeleton-circle,
+.dm-skeleton-block {
+    position: relative;
+    overflow: hidden;
+    background-color: #e2e8f0;
+    background-image: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: dmSkeletonShimmer 1.5s ease-in-out infinite;
+    border-radius: 8px;
+}
+
+.dm-skeleton-text {
+    height: 12px;
+    width: 100%;
+    border-radius: 6px;
+}
+
+.dm-skeleton-title {
+    height: 20px;
+    width: 68%;
+    border-radius: 6px;
+}
+
+.dm-skeleton-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+}
+
+.dm-skeleton-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.dm-skeleton-circle {
+    border-radius: 999px;
+}
+
+.dm-skeleton-button {
+    height: 38px;
+    width: 120px;
+    border-radius: 999px;
+}
+
+.dm-skeleton-card {
+    background-color: #f1f5f9;
+    border-radius: 16px;
+    min-height: 280px;
+}
+
+.dm-skeleton-stat {
+    height: 86px;
+    width: 100%;
+    border-radius: 14px;
+}
+
+.dm-skeleton-table-row {
+    height: 44px;
+    width: 100%;
+    border-radius: 8px;
+}
+
+.dm-skeleton-block {
+    width: 100%;
+    min-height: 120px;
+    border-radius: 12px;
+}
+
+/* Progressive image loading state (applied only while !img.complete) */
+img.dm-img-loading {
+    background-color: #e2e8f0;
+    background-image: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: dmSkeletonShimmer 1.5s ease-in-out infinite;
+    color: transparent;
+}
+
+@keyframes dmSkeletonShimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dm-skeleton,
+    .dm-skeleton-text,
+    .dm-skeleton-title,
+    .dm-skeleton-image,
+    .dm-skeleton-avatar,
+    .dm-skeleton-card,
+    .dm-skeleton-button,
+    .dm-skeleton-stat,
+    .dm-skeleton-table-row,
+    .dm-skeleton-circle,
+    .dm-skeleton-block,
+    img.dm-img-loading {
+        animation: none !important;
+    }
+}

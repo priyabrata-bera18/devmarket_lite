@@ -142,7 +142,7 @@ class ProjectController extends Controller
             abort(403, 'Access denied. Developer account required.');
         }
 
-        $validated = $request->validate([
+        $validated = $request->validate(array_merge([
             'title' => 'required|string|max:150',
             'main_category_id' => [
                 'nullable',
@@ -166,13 +166,14 @@ class ProjectController extends Controller
             'primary_image_index' => 'nullable|integer|min:0|max:4',
             'source_zip' => 'nullable|file|mimes:zip|max:51200', // 50MB max ZIP (legacy fallback)
             'b2_upload_session_id' => 'nullable|integer|exists:b2_multipart_uploads,id',
-            'demo_url' => 'nullable|url|max:255',
+            'demo_url' => ['nullable', 'url:http,https', 'max:255'],
+            'preview_type' => ['nullable', 'string', Rule::in(array_keys(Project::PREVIEW_TYPES))],
             'technologies' => 'nullable|array',
             'technologies.*' => [
                 'integer',
                 Rule::exists('technologies', 'id')->where(fn ($q) => $q->where('status', 'active')),
             ],
-        ], [
+        ], \App\Services\ProjectDocumentationService::validationRules()), [
             'title.required' => 'The project title is required.',
             'title.max' => 'The project title may not be greater than 150 characters.',
             'category_id.required' => 'Please select a category for your project.',
@@ -299,6 +300,7 @@ class ProjectController extends Controller
                     'source_zip' => $sourceZipPath,
                     'source_zip_disk' => $sourceZipDisk,
                     'demo_url' => $request->demo_url,
+                    'preview_type' => $request->input('preview_type') ?: null,
                     'status' => 'pending',
                 ]);
 
@@ -332,6 +334,10 @@ class ProjectController extends Controller
                     $techIds = array_filter(array_map('intval', (array) $request->input('technologies', [])));
                     $project->technologies()->sync($techIds);
                 }
+
+                // Synchronize project documentation & files
+                $docFilesToDelete = [];
+                app(\App\Services\ProjectDocumentationService::class)->sync($request, $project, $docFilesToDelete);
             });
         } catch (\Throwable $e) {
             // Clean up newly uploaded image files if database insertion failed
@@ -355,78 +361,68 @@ class ProjectController extends Controller
             DetectProjectTechnologiesJob::dispatch($project->id);
         }
 
+        // Notify all admins of new project submission
+        if ($project) {
+            foreach (\App\Models\Admin::all() as $admin) {
+                $admin->notify(new \App\Notifications\AdminNotification([
+                    'type' => 'project_submitted',
+                    'title' => $project->title,
+                    'message' => ($developer->name ?? 'A developer') . ' submitted a new project for review.',
+                    'url' => route('admin.projects.show', $project->id),
+                    'related_id' => $project->id,
+                ]));
+            }
+        }
+
         return redirect()->route('developer.projects.index')->with('success', 'Project submitted successfully and is waiting for admin approval.');
     }
 
     /**
-     * Display the specified resource (Public Project Details with Developer & Related Projects).
+     * Display the specified resource.
      */
     public function show(string $slug)
     {
         $project = Project::where('slug', $slug)
             ->where('status', 'approved')
-            ->with([
-                'category.parent',
-                'analysis',
-                'images',
-                'technologies',
-                'developer' => fn ($q) => $q->withCount('approvedProjects'),
-            ])
+            ->with(['developer', 'category', 'analysis', 'images', 'technologies'])
             ->firstOrFail();
 
-        // 3 Related approved projects in the same category or related category
         $relatedProjects = Project::where('status', 'approved')
             ->where('id', '!=', $project->id)
-            ->where(function ($q) use ($project) {
-                if ($project->category_id) {
-                    $q->where('category_id', $project->category_id);
-                }
-            })
-            ->with(['category.parent', 'technologies', 'images', 'developer'])
+            ->when($project->category_id, fn ($q) => $q->where('category_id', $project->category_id))
+            ->with(['developer', 'category', 'images', 'technologies'])
             ->latest()
-            ->take(3)
+            ->limit(4)
             ->get();
 
-        // If less than 3, fill with other approved projects
-        if ($relatedProjects->count() < 3) {
-            $existingIds = $relatedProjects->pluck('id')->push($project->id)->all();
-            $additional = Project::where('status', 'approved')
-                ->whereNotIn('id', $existingIds)
-                ->with(['category.parent', 'technologies', 'images', 'developer'])
-                ->latest()
-                ->take(3 - $relatedProjects->count())
-                ->get();
-            $relatedProjects = $relatedProjects->concat($additional);
-        }
-
         $reviews = \App\Models\ProjectReview::where('project_id', $project->id)
-            ->visible()
-            ->with('buyer')
+            ->where('is_hidden', false)
+            ->with('buyer:id,name')
             ->latest()
             ->get();
 
         $totalReviews = $reviews->count();
-        $averageRating = $totalReviews > 0 ? round((float) $reviews->avg('rating'), 1) : 0.0;
+        $averageRating = $totalReviews > 0 ? round($reviews->avg('rating'), 1) : 0.0;
         $ratingDistribution = [];
         for ($star = 5; $star >= 1; $star--) {
             $count = $reviews->where('rating', $star)->count();
             $ratingDistribution[$star] = [
                 'count' => $count,
-                'percent' => $totalReviews > 0 ? (int) round(($count / $totalReviews) * 100) : 0,
+                'percent' => $totalReviews > 0 ? round(($count / $totalReviews) * 100) : 0,
             ];
         }
 
         $buyerReview = null;
         $canReview = false;
-        if (\Illuminate\Support\Facades\Auth::guard('test')->check()) {
-            $buyerId = (int) \Illuminate\Support\Facades\Auth::guard('test')->id();
+        $buyer = Auth::guard('test')->user();
+        if ($buyer && $buyer->role === 'buyer' && (int) $project->developer_id !== (int) $buyer->id) {
             $buyerReview = \App\Models\ProjectReview::where('project_id', $project->id)
-                ->where('buyer_id', $buyerId)
+                ->where('buyer_id', $buyer->id)
                 ->first();
 
-            if (!$buyerReview && (int) $project->developer_id !== $buyerId) {
-                $canReview = \App\Models\Order::where('buyer_id', $buyerId)
-                    ->where('status', \App\Models\Order::STATUS_PAID)
+            if (!$buyerReview) {
+                $canReview = \App\Models\Order::where('buyer_id', $buyer->id)
+                    ->where('status', 'paid')
                     ->whereHas('items', fn ($q) => $q->where('project_id', $project->id))
                     ->exists();
             }
@@ -439,9 +435,25 @@ class ProjectController extends Controller
             'totalReviews',
             'averageRating',
             'ratingDistribution',
-            'buyerReview',
-            'canReview'
+            'canReview',
+            'buyerReview'
         ));
+    }
+
+    public function downloadDocumentationFile(string $id, int $fileId)
+    {
+        $project = $this->findDeveloperProject($id);
+        $file = $project->documentationFiles()->findOrFail($fileId);
+        $disk = $file->storage_disk ?? 'local';
+
+        if (!Storage::disk($disk)->exists($file->file_path)) {
+            abort(404, 'Documentation file not found.');
+        }
+
+        return Storage::disk($disk)->download(
+            $file->file_path,
+            $file->original_name ?? basename($file->file_path)
+        );
     }
 
     /**
@@ -479,7 +491,7 @@ class ProjectController extends Controller
     {
         $project = $this->findDeveloperProject($id);
 
-        $validated = $request->validate([
+        $validated = $request->validate(array_merge([
             'title' => 'required|string|max:150',
             'main_category_id' => [
                 'nullable',
@@ -507,13 +519,14 @@ class ProjectController extends Controller
             'image_order.*' => 'integer',
             'source_zip' => 'nullable|file|mimes:zip|max:51200',
             'b2_upload_session_id' => 'nullable|integer|exists:b2_multipart_uploads,id',
-            'demo_url' => 'nullable|url|max:255',
+            'demo_url' => ['nullable', 'url:http,https', 'max:255'],
+            'preview_type' => ['nullable', 'string', Rule::in(array_keys(Project::PREVIEW_TYPES))],
             'technologies' => 'nullable|array',
             'technologies.*' => [
                 'integer',
                 Rule::exists('technologies', 'id')->where(fn ($q) => $q->where('status', 'active')),
             ],
-        ], [
+        ], \App\Services\ProjectDocumentationService::validationRules()), [
             'title.required' => 'The project title is required.',
             'title.max' => 'The project title may not be greater than 150 characters.',
             'category_id.required' => 'Please select a category for your project.',
@@ -744,6 +757,13 @@ class ProjectController extends Controller
                         ['status' => 'pending', 'detected_technologies' => null, 'error_message' => null]
                     );
                 }
+
+                // Synchronize project documentation & files
+                $docFilesToDeleteAfterCommit = [];
+                app(\App\Services\ProjectDocumentationService::class)->sync($request, $project, $docFilesToDeleteAfterCommit);
+                if (!empty($docFilesToDeleteAfterCommit)) {
+                    app(\App\Services\ProjectDocumentationService::class)->deleteStoredFiles($docFilesToDeleteAfterCommit);
+                }
             });
         } catch (\Throwable $e) {
             // Clean up newly uploaded replacement files if database update fails
@@ -784,6 +804,17 @@ class ProjectController extends Controller
         // Dispatch analysis if new ZIP was uploaded
         if ($uploadedNewZip) {
             DetectProjectTechnologiesJob::dispatch($project->id);
+        }
+
+        // Notify all admins of project update for review
+        foreach (\App\Models\Admin::all() as $admin) {
+            $admin->notify(new \App\Notifications\AdminNotification([
+                'type' => 'project_updated',
+                'title' => $project->title,
+                'message' => 'A developer updated this project and submitted it for review.',
+                'url' => route('admin.projects.show', $project->id),
+                'related_id' => $project->id,
+            ]));
         }
 
         return redirect()
@@ -865,7 +896,7 @@ class ProjectController extends Controller
             $query->where('status', $request->status);
         }
 
-        $projects = (clone $query)->latest()->paginate(10)->withQueryString();
+        $projects = (clone $query)->latest()->paginate(6)->withQueryString();
 
         $totalProjects = Project::where('developer_id', $developer->id)->count();
 

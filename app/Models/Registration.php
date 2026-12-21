@@ -51,6 +51,16 @@ class Registration extends Authenticatable
         return $this->hasMany(Project::class, 'developer_id')->where('status', 'approved');
     }
 
+    public function wishlists()
+    {
+        return $this->hasMany(Wishlist::class, 'buyer_id');
+    }
+
+    public function wishlistedProjects()
+    {
+        return $this->belongsToMany(Project::class, 'wishlists', 'buyer_id', 'project_id')->withTimestamps();
+    }
+
     /**
      * Orders placed by this user as a buyer.
      */

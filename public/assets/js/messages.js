@@ -593,4 +593,65 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
+
+    // -------------------------------------------------------------------------
+    // Real-Time Read Receipts & Message Sync Polling (No Refresh Needed)
+    // -------------------------------------------------------------------------
+    if (typeof conversationId !== 'undefined' && conversationId && messagesBody) {
+        let syncInFlight = false;
+
+        async function syncConversationState() {
+            if (syncInFlight || document.visibilityState !== 'visible') return;
+            syncInFlight = true;
+
+            try {
+                const msgNodes = messagesBody.querySelectorAll('.dm-msg-row[data-message-id]');
+                let afterId = 0;
+                msgNodes.forEach((node) => {
+                    const id = parseInt(node.getAttribute('data-message-id') || '0', 10);
+                    if (!Number.isNaN(id) && id > afterId) afterId = id;
+                });
+
+                const res = await fetch(`/messages/${conversationId}/sync?after_id=${afterId}`, {
+                    headers: { 'Accept': 'application/json' },
+                    credentials: 'same-origin'
+                });
+                if (!res.ok) return;
+
+                const data = await res.json();
+                if (!data || !data.success) return;
+
+                // Update read receipts on outgoing messages
+                if (Array.isArray(data.read_ids)) {
+                    data.read_ids.forEach((id) => {
+                        const row = messagesBody.querySelector(`.dm-msg-row[data-message-id="${id}"]`);
+                        if (!row) return;
+                        const check = row.querySelector('.dm-msg-read-check');
+                        if (check && !check.classList.contains('read')) {
+                            check.classList.add('read');
+                            check.setAttribute('title', 'Read');
+                        }
+                    });
+                }
+
+                // Append any new messages if not already rendered
+                if (Array.isArray(data.new_messages) && data.new_messages.length > 0) {
+                    data.new_messages.forEach((msg) => {
+                        if (messagesBody.querySelector(`.dm-msg-row[data-message-id="${msg.id}"]`)) {
+                            return;
+                        }
+                        if (typeof appendIncomingMessage === 'function' && Number(msg.sender_id) !== Number(currentUserId)) {
+                            appendIncomingMessage(msg);
+                        }
+                    });
+                }
+            } catch (e) {
+                // Ignore transient network errors during background sync
+            } finally {
+                syncInFlight = false;
+            }
+        }
+
+        setInterval(syncConversationState, 3000);
+    }
 });

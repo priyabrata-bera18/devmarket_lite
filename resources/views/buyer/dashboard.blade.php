@@ -12,6 +12,9 @@
 <script src="{{ asset('assets/js/developer-dashboard.js') }}"></script>
 @endpush
 
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/css/buyer/dashboard.css') }}">
+@endpush
 @section('content')
 <div class="dm-developer-dashboard-page">
 
@@ -96,11 +99,11 @@
                     </div>
 
                     <div class="dm-dev-hero-actions">
-                        <a href="{{ route('projects.index') }}" class="dm-dev-btn-primary">
+                        <a href="{{ route('projects.index') }}" class="dm-btn-primary">
                             <i class="bi bi-grid-fill"></i>
                             <span>Browse Projects</span>
                         </a>
-                        <a href="{{ route('messages.index') }}" class="dm-dev-btn-secondary">
+                        <a href="{{ route('messages.index') }}" class="dm-btn-secondary">
                             <i class="bi bi-chat-dots-fill"></i>
                             <span>Messages</span>
                         </a>
@@ -199,27 +202,29 @@
                         <a href="{{ route('messages.index') }}" class="btn btn-sm btn-outline-primary">View All</a>
                     </div>
 
-                    @if($recentConversations->count() > 0)
-                        <div class="list-group list-group-flush">
-                            @foreach($recentConversations as $conv)
-                                <a href="{{ route('messages.show', $conv->id) }}" class="list-group-item list-group-item-action px-0 py-3 d-flex align-items-center justify-content-between">
-                                    <div>
-                                        <div class="fw-semibold text-dark">{{ $conv->developer->name ?? 'Developer' }}</div>
-                                        <div class="small text-muted">
-                                            {{ \Illuminate\Support\Str::limit($conv->latestMessage->body ?? $conv->latestMessage->message ?? 'No messages yet', 70) }}
+                    <div style="padding: 1.4rem 1.6rem;">
+                        @if($recentConversations->count() > 0)
+                            <div class="list-group list-group-flush">
+                                @foreach($recentConversations as $conv)
+                                    <a href="{{ route('messages.show', $conv->id) }}" class="list-group-item list-group-item-action px-0 py-3 d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <div class="fw-semibold text-dark">{{ $conv->developer->name ?? 'Developer' }}</div>
+                                            <div class="small text-muted">
+                                                {{ \Illuminate\Support\Str::limit($conv->latestMessage->body ?? $conv->latestMessage->message ?? 'No messages yet', 70) }}
+                                            </div>
                                         </div>
-                                    </div>
-                                    <span class="small text-muted">{{ $conv->updated_at ? $conv->updated_at->diffForHumans() : '' }}</span>
-                                </a>
-                            @endforeach
-                        </div>
-                    @else
-                        <div class="text-center py-4 bg-light rounded-3 border">
-                            <i class="bi bi-chat-square-text text-muted fs-2 d-block mb-2"></i>
-                            <p class="text-muted small mb-2">You have not started any conversations with developers yet.</p>
-                            <a href="{{ route('projects.index') }}" class="btn btn-sm btn-primary">Explore Projects</a>
-                        </div>
-                    @endif
+                                        <span class="small text-muted">{{ $conv->updated_at ? $conv->updated_at->diffForHumans() : '' }}</span>
+                                    </a>
+                                @endforeach
+                            </div>
+                        @else
+                            <div class="text-center py-4 bg-light rounded-3 border">
+                                <i class="bi bi-chat-square-text text-muted fs-2 d-block mb-2"></i>
+                                <p class="text-muted small mb-2">You have not started any conversations with developers yet.</p>
+                                <a href="{{ route('projects.index') }}" class="btn btn-sm btn-primary">Explore Projects</a>
+                            </div>
+                        @endif
+                    </div>
                 </div>
 
                 {{-- Recent Notifications --}}
@@ -235,46 +240,116 @@
                         <a href="{{ route('buyer.notifications.index') }}" class="btn btn-sm btn-outline-primary">View All</a>
                     </div>
 
-                    @if($recentNotifications->count() > 0)
-                        <div class="list-group list-group-flush">
-                            @foreach($recentNotifications as $notif)
-                                <a href="{{ route('buyer.notifications.click', $notif->id) }}" class="list-group-item list-group-item-action px-0 py-3 d-flex align-items-center justify-content-between">
-                                    <div>
-                                        <div class="fw-semibold text-dark">
-                                            {{ $notif->data['title'] ?? 'Notification' }}
-                                            @if(is_null($notif->read_at))
-                                                <span class="badge bg-primary ms-1">New</span>
-                                            @endif
+                    <div style="padding: 1.4rem 1.6rem;">
+                        @if($recentNotifications->count() > 0)
+                            <div class="list-group list-group-flush">
+                                @foreach($recentNotifications as $notif)
+                                    <a href="{{ route('buyer.notifications.click', $notif->id) }}" class="list-group-item list-group-item-action px-0 py-3 d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <div class="fw-semibold text-dark">
+                                                {{ $notif->data['title'] ?? 'Notification' }}
+                                                @if(is_null($notif->read_at))
+                                                    <span class="badge bg-primary ms-1">New</span>
+                                                @endif
+                                            </div>
+                                            <div class="small text-muted">{{ $notif->data['message'] ?? '' }}</div>
                                         </div>
-                                        <div class="small text-muted">{{ $notif->data['message'] ?? '' }}</div>
-                                    </div>
-                                    <span class="small text-muted">{{ $notif->created_at ? $notif->created_at->diffForHumans() : '' }}</span>
-                                </a>
-                            @endforeach
-                        </div>
-                    @else
-                        <div class="text-center py-4 bg-light rounded-3 border">
-                            <i class="bi bi-bell-slash text-muted fs-2 d-block mb-2"></i>
-                            <p class="text-muted small mb-0">You have no notifications right now.</p>
-                        </div>
-                    @endif
+                                        <span class="small text-muted">{{ $notif->created_at ? $notif->created_at->diffForHumans() : '' }}</span>
+                                    </a>
+                                @endforeach
+                            </div>
+                        @else
+                            <div class="text-center py-4 bg-light rounded-3 border">
+                                <i class="bi bi-bell-slash text-muted fs-2 d-block mb-2"></i>
+                                <p class="text-muted small mb-0">You have no notifications right now.</p>
+                            </div>
+                        @endif
+                    </div>
                 </div>
 
-                {{-- Orders & Purchased Projects (Transparent Pending Module State) --}}
+                {{-- Orders & Purchased Projects --}}
                 <div class="dm-dev-card">
                     <div class="dm-dev-card-header">
                         <div class="dm-dev-card-title-wrap">
                             <h2 class="dm-dev-card-title">
                                 <i class="bi bi-bag-check-fill"></i>
-                                <span>Orders &amp; Purchased Projects</span>
+                                <span>Purchased Projects &amp; Documentation</span>
                             </h2>
-                            <p class="dm-dev-card-subtitle">Your software purchases and authorized source downloads</p>
+                            <p class="dm-dev-card-subtitle">
+                                {{ $purchasedProjectsCount ?? 0 }} purchased {{ \Illuminate\Support\Str::plural('project', $purchasedProjectsCount ?? 0) }} &middot; {{ $activeOrdersCount ?? 0 }} active {{ \Illuminate\Support\Str::plural('order', $activeOrdersCount ?? 0) }}
+                            </p>
                         </div>
+                        <a href="{{ route('orders.index') }}" class="dm-dev-card-action">All Orders</a>
                     </div>
-                    <div class="text-center py-4 bg-light rounded-3 border">
-                        <i class="bi bi-cart-x text-muted fs-2 d-block mb-2"></i>
-                        <h6 class="fw-semibold mb-1">No Orders Yet</h6>
-                        <p class="text-muted small mb-0">Checkout and order history are not enabled yet in this environment. Browse the marketplace to explore available software projects.</p>
+                    <div style="padding: 1.4rem 1.6rem;">
+                        @if(isset($purchasedItems) && $purchasedItems->count() > 0)
+                            <div class="d-flex flex-column gap-3">
+                                @foreach($purchasedItems as $item)
+                                    @php
+                                        $proj = $item->project;
+                                        $ord = $item->order;
+                                        $hasDocs = $proj && ($proj->documentation || ($proj->documentationFiles && $proj->documentationFiles->count() > 0));
+                                        $hasZip = $proj && !empty($proj->source_zip);
+                                    @endphp
+                                    @if($proj && $ord)
+                                        <div class="p-3 border rounded-4 bg-light d-flex align-items-center justify-content-between flex-wrap gap-3">
+                                            <div class="d-flex align-items-center gap-3 min-w-0">
+                                                <div style="width: 72px; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; background: #0f172a; flex-shrink: 0;">
+                                                    @if($proj->thumbnail_url)
+                                                        <img src="{{ $proj->thumbnail_url }}" alt="{{ $proj->title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                                                    @endif
+                                                </div>
+                                                <div class="min-w-0">
+                                                    <h6 class="fw-bold text-dark mb-1 text-truncate">{{ $proj->title }}</h6>
+                                                    <div class="small text-secondary mb-1">
+                                                        Order <strong>{{ $ord->order_number }}</strong> &middot; {{ $ord->paid_at?->format('M d, Y') ?? $ord->created_at?->format('M d, Y') }}
+                                                    </div>
+                                                    <div class="d-flex flex-wrap gap-1">
+                                                        <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle">Paid</span>
+                                                        @if($hasDocs)
+                                                            <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle">Docs Available</span>
+                                                        @endif
+                                                        @if($hasZip)
+                                                            <span class="badge bg-dark-subtle text-dark-emphasis border">ZIP Ready</span>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                <a href="{{ route('buyer.purchased-projects.show', $proj->id) }}" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold">
+                                                    Documentation Center
+                                                </a>
+                                                @if($hasZip)
+                                                    <div class="dm-uiverse-dl-wrap">
+                                                        <label class="dm-uiverse-dl-label" aria-label="Download project source ZIP">
+                                                            <input type="checkbox" class="dm-uiverse-input" onchange="if(this.checked){ window.location.href='{{ route('orders.download', [$ord->order_number, $proj->id]) }}'; }">
+                                                            <span class="dm-uiverse-circle">
+                                                                <svg class="dm-uiverse-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 19V5m0 14-4-4m4 4 4-4"></path>
+                                                                </svg>
+                                                                <div class="dm-uiverse-square"></div>
+                                                            </span>
+                                                            <p class="dm-uiverse-title">Download</p>
+                                                            <p class="dm-uiverse-title">Open</p>
+                                                        </label>
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    @endif
+                                @endforeach
+                            </div>
+                            @if($purchasedItems->hasPages())
+                                <div class="mt-3">{{ $purchasedItems->links() }}</div>
+                            @endif
+                        @else
+                            <div class="text-center py-4 bg-light rounded-3 border">
+                                <i class="bi bi-cart-x text-muted fs-2 d-block mb-2"></i>
+                                <h6 class="fw-semibold mb-1">You haven't purchased any projects yet.</h6>
+                                <p class="text-muted small mb-3">Explore the marketplace to find verified software projects and source code.</p>
+                                <a href="{{ route('projects.index') }}" class="btn btn-dark btn-sm rounded-pill px-4 fw-semibold">Browse Projects</a>
+                            </div>
+                        @endif
                     </div>
                 </div>
 
@@ -288,29 +363,88 @@
                     <div class="dm-dev-card-header">
                         <div class="dm-dev-card-title-wrap">
                             <h2 class="dm-dev-card-title">
-                                <i class="bi bi-lightning-charge-fill"></i>
+                                <i class="bi bi-lightning-charge-fill text-warning"></i>
                                 <span>Quick Actions</span>
                             </h2>
+                            <p class="dm-dev-card-subtitle">Fast links to marketplace &amp; account tools</p>
                         </div>
                     </div>
-                    <div class="d-grid gap-2">
-                        <a href="{{ route('projects.index') }}" class="btn btn-outline-primary text-start d-flex align-items-center gap-2">
-                            <i class="bi bi-grid"></i> <span>Browse Projects</span>
+                    <div class="dm-quick-actions-list">
+                        <a href="{{ route('projects.index') }}" class="dm-action-item">
+                            <div class="dm-action-icon act-indigo">
+                                <i class="bi bi-grid-fill"></i>
+                            </div>
+                            <div class="dm-action-text">
+                                <span class="dm-action-title">Browse Projects</span>
+                                <span class="dm-action-desc">Explore verified software listings</span>
+                            </div>
+                            <i class="bi bi-arrow-right dm-action-arrow"></i>
                         </a>
-                        <a href="{{ route('messages.index') }}" class="btn btn-outline-secondary text-start d-flex align-items-center gap-2">
-                            <i class="bi bi-chat-dots"></i> <span>Messages</span>
+
+                        <a href="{{ route('buyer.wishlist.index') }}" class="dm-action-item">
+                            <div class="dm-action-icon" style="background: #fff1f2; color: #e11d48;">
+                                <i class="bi bi-heart-fill"></i>
+                            </div>
+                            <div class="dm-action-text">
+                                <span class="dm-action-title">My Wishlist</span>
+                                <span class="dm-action-desc">View saved projects</span>
+                            </div>
+                            <i class="bi bi-arrow-right dm-action-arrow"></i>
                         </a>
-                        <a href="{{ route('buyer.notifications.index') }}" class="btn btn-outline-secondary text-start d-flex align-items-center gap-2">
-                            <i class="bi bi-bell"></i> <span>Notifications</span>
+
+                        <a href="{{ route('messages.index') }}" class="dm-action-item">
+                            <div class="dm-action-icon act-purple">
+                                <i class="bi bi-chat-dots-fill"></i>
+                            </div>
+                            <div class="dm-action-text">
+                                <span class="dm-action-title">Messages</span>
+                                <span class="dm-action-desc">{{ $unreadMessagesCount }} unread message{{ $unreadMessagesCount === 1 ? '' : 's' }}</span>
+                            </div>
+                            <i class="bi bi-arrow-right dm-action-arrow"></i>
                         </a>
-                        <a href="{{ route('profile') }}" class="btn btn-outline-secondary text-start d-flex align-items-center gap-2">
-                            <i class="bi bi-person-gear"></i> <span>Edit Profile</span>
+
+                        <a href="{{ route('buyer.notifications.index') }}" class="dm-action-item">
+                            <div class="dm-action-icon act-amber">
+                                <i class="bi bi-bell-fill"></i>
+                            </div>
+                            <div class="dm-action-text">
+                                <span class="dm-action-title">Notifications</span>
+                                <span class="dm-action-desc">{{ $unreadNotificationsCount }} unread alert{{ $unreadNotificationsCount === 1 ? '' : 's' }}</span>
+                            </div>
+                            <i class="bi bi-arrow-right dm-action-arrow"></i>
                         </a>
-                        <a href="{{ route('home.index') }}" class="btn btn-outline-secondary text-start d-flex align-items-center gap-2">
-                            <i class="bi bi-house"></i> <span>Back to Marketplace</span>
+
+                        <a href="{{ route('profile') }}" class="dm-action-item">
+                            <div class="dm-action-icon act-cyan">
+                                <i class="bi bi-person-gear"></i>
+                            </div>
+                            <div class="dm-action-text">
+                                <span class="dm-action-title">Edit Profile</span>
+                                <span class="dm-action-desc">Avatar, currency &amp; contact info</span>
+                            </div>
+                            <i class="bi bi-arrow-right dm-action-arrow"></i>
                         </a>
-                        <a href="{{ route('logout') }}" class="btn btn-outline-danger text-start d-flex align-items-center gap-2">
-                            <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+
+                        <a href="{{ route('home.index') }}" class="dm-action-item">
+                            <div class="dm-action-icon act-indigo">
+                                <i class="bi bi-house-door-fill"></i>
+                            </div>
+                            <div class="dm-action-text">
+                                <span class="dm-action-title">Back to Marketplace</span>
+                                <span class="dm-action-desc">Return to public storefront</span>
+                            </div>
+                            <i class="bi bi-arrow-right dm-action-arrow"></i>
+                        </a>
+
+                        <a href="{{ route('logout') }}" class="dm-action-item">
+                            <div class="dm-action-icon" style="background: #fef2f2; color: #ef4444;">
+                                <i class="bi bi-box-arrow-right"></i>
+                            </div>
+                            <div class="dm-action-text">
+                                <span class="dm-action-title text-danger">Logout</span>
+                                <span class="dm-action-desc">Sign out of your session</span>
+                            </div>
+                            <i class="bi bi-arrow-right dm-action-arrow text-danger"></i>
                         </a>
                     </div>
                 </div>
@@ -325,7 +459,7 @@
                             </h2>
                         </div>
                     </div>
-                    <ul class="list-unstyled mb-0 small">
+                    <ul class="list-unstyled mb-0 small" style="padding: 1.4rem 1.6rem;">
                         <li class="py-2 border-bottom d-flex justify-content-between">
                             <span class="text-muted">Name</span>
                             <span class="fw-semibold text-dark">{{ $buyer->name }}</span>

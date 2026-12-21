@@ -1,0 +1,133 @@
+/* Extracted from resources\views\layouts\auth-recovery.blade.php - zero visual regression */
+        body.dm-auth-recovery-body {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background:
+                radial-gradient(ellipse 65% 55% at 12% 10%, rgba(99, 102, 241, 0.14), transparent 60%),
+                radial-gradient(ellipse 55% 50% at 88% 88%, rgba(139, 92, 246, 0.14), transparent 60%),
+                #f6f7fb;
+            color: #0f172a;
+            position: relative;
+        }
+        body.dm-auth-recovery-body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .dm-auth-recovery-header,
+        .dm-auth-recovery-main,
+        .dm-auth-recovery-footer {
+            position: relative;
+            z-index: 1;
+        }
+        .dm-auth-recovery-header {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+            padding: 13px 0;
+        }
+        .dm-auth-recovery-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 1.08rem;
+            letter-spacing: -0.02em;
+            transition: opacity 0.2s ease;
+        }
+        .dm-auth-recovery-brand:hover {
+            opacity: 0.88;
+        }
+        .dm-auth-recovery-brand img.dm-logo-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            object-fit: contain;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.16);
+        }
+        .dm-auth-recovery-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #4f46e5;
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 6px 13px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .dm-auth-recovery-main {
+            flex: 1 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 12px;
+        }
+        .dm-auth-recovery-main .card {
+            border-radius: 22px !important;
+            border: 1px solid rgba(226, 232, 240, 0.9) !important;
+            box-shadow:
+                0 22px 50px -14px rgba(15, 23, 42, 0.14),
+                0 4px 14px -4px rgba(99, 102, 241, 0.1) !important;
+        }
+        .dm-auth-recovery-main .form-control {
+            border-color: #dbe2ea;
+            font-size: 0.95rem;
+            padding: 0.68rem 0.9rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .dm-auth-recovery-main .form-control:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3.5px rgba(99, 102, 241, 0.16);
+        }
+        .dm-auth-recovery-main .btn[type="submit"] {
+            padding: 0.72rem 1.25rem;
+            font-size: 0.98rem;
+            border: none;
+            box-shadow: 0 10px 24px -6px rgba(99, 102, 241, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .dm-auth-recovery-main .btn[type="submit"]:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px -6px rgba(99, 102, 241, 0.55);
+        }
+        .dm-auth-recovery-footer {
+            padding: 16px 0;
+            text-align: center;
+            font-size: 0.82rem;
+            color: #64748b;
+            border-top: 1px solid rgba(226, 232, 240, 0.7);
+            background: rgba(255, 255, 255, 0.65);
+        }
+        @media (max-width: 575.98px) {
+            .dm-auth-recovery-header {
+                padding: 11px 0;
+            }
+            .dm-auth-recovery-brand {
+                font-size: 0.98rem;
+                gap: 8px;
+            }
+            .dm-auth-recovery-brand img.dm-logo-icon {
+                width: 30px;
+                height: 30px;
+            }
+            .dm-auth-recovery-badge {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+            .dm-auth-recovery-main {
+                padding: 18px 8px;
+            }
+        }
+    

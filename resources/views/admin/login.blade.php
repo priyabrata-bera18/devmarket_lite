@@ -156,7 +156,7 @@
             <input type="checkbox" name="remember" id="remember" class="admin-checkbox-input">
             <span class="admin-checkbox-label">Keep me authenticated</span>
           </label>
-          <a href="#" class="admin-forgot-link" title="Contact root administrator for access recovery">
+          <a href="{{ route('password.request', ['type' => 'admin']) }}" class="admin-forgot-link">
             Forgot Password?
           </a>
         </div>

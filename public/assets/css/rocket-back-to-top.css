@@ -1,0 +1,111 @@
+/* DevMarket Lite — Minimalist Outlined Rocket Back-to-Top Button */
+.dm-floating-back-to-top.dm-rocket-btn {
+    background: transparent !important;
+    background-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    bottom: 8px !important;
+    width: 52px;
+    height: 76px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.dm-floating-back-to-top.dm-rocket-btn::before,
+.dm-floating-back-to-top.dm-rocket-btn::after {
+    display: none !important;
+    content: none !important;
+}
+
+.dm-rocket-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 72px;
+    will-change: transform, opacity;
+}
+
+.dm-rocket-svg {
+    width: 44px;
+    height: 66px;
+    display: block;
+    overflow: visible;
+    transition: transform 0.2s ease;
+}
+
+.dm-rocket-boost-flame {
+    opacity: 0;
+    transform-origin: 32px 56px;
+    transition: opacity 0.15s ease;
+}
+
+.dm-rocket-idle-flame {
+    transform-origin: 32px 52px;
+    transition: opacity 0.15s ease;
+}
+
+/* Hover shows the orange/yellow flame softly */
+.dm-rocket-btn:hover:not(.is-launching) .dm-rocket-boost-flame {
+    opacity: 1;
+    animation: dmRocketFlameFlicker 160ms ease-in-out infinite alternate;
+}
+
+.dm-rocket-btn:hover:not(.is-launching) .dm-rocket-svg {
+    transform: translateY(-3px);
+}
+
+/* Launch state */
+.dm-rocket-btn.is-launching .dm-rocket-boost-flame {
+    opacity: 1;
+    animation: dmRocketFlameLaunch 100ms ease-in-out infinite alternate;
+}
+
+.dm-rocket-btn.is-launching .dm-rocket-wrap {
+    animation: dmRocketBlastOff 900ms cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+@keyframes dmRocketFlameFlicker {
+    from { transform: scaleY(0.88) scaleX(0.95); }
+    to   { transform: scaleY(1.08) scaleX(1.03); }
+}
+
+@keyframes dmRocketFlameLaunch {
+    from { transform: scaleY(1.0) scaleX(0.96); }
+    to   { transform: scaleY(1.22) scaleX(1.06); }
+}
+
+@keyframes dmRocketBlastOff {
+    0%   { transform: translateY(0) scale(1); opacity: 1; }
+    16%  { transform: translateY(5px) scale(1.05, 0.96); opacity: 1; }
+    100% { transform: translateY(-95vh) scale(0.95, 1.08); opacity: 0; }
+}
+
+@media (max-width: 767.98px) {
+    .dm-floating-back-to-top.dm-rocket-btn {
+        width: 44px;
+        height: 64px;
+        right: calc(14px + env(safe-area-inset-right, 0px));
+        bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .dm-rocket-svg {
+        width: 38px;
+        height: 58px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dm-rocket-btn.is-launching .dm-rocket-wrap,
+    .dm-rocket-btn.is-launching .dm-rocket-boost-flame,
+    .dm-rocket-btn:hover .dm-rocket-boost-flame {
+        animation: none !important;
+    }
+}

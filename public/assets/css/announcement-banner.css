@@ -1,0 +1,105 @@
+/* DevMarket Lite — Attractive Non-Overlapping Global Announcement Banner */
+#dmAnnouncementBanner {
+    position: relative;
+    z-index: 900;
+    width: 100%;
+    padding: 88px 16px 0;
+    pointer-events: none;
+}
+
+.dm-ann-bar {
+    pointer-events: auto;
+    position: relative;
+    max-width: 920px;
+    margin: 0 auto 10px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.87rem;
+    line-height: 1.45;
+    color: #ffffff;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #ec4899 100%);
+    box-shadow: 0 10px 28px -8px rgba(99, 102, 241, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+    animation: dmAnnSlideDown 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dm-ann-bar.type-maintenance_notice {
+    background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+    box-shadow: 0 10px 28px -8px rgba(234, 88, 12, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+}
+
+.dm-ann-bar.type-security_notice {
+    background: linear-gradient(135deg, #dc2626 0%, #be123c 100%);
+    box-shadow: 0 10px 28px -8px rgba(220, 38, 38, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+}
+
+.dm-ann-bar.type-marketplace_announcement {
+    background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+    box-shadow: 0 10px 28px -8px rgba(2, 132, 199, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+}
+
+.dm-ann-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.dm-ann-link {
+    color: #ffffff;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 3px 12px;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    transition: background 0.2s ease;
+}
+
+.dm-ann-link:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.dm-ann-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #ffffff;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.dm-ann-btn:hover {
+    background: rgba(255, 255, 255, 0.34);
+    transform: scale(1.06);
+}
+
+@keyframes dmAnnSlideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 767.98px) {
+    #dmAnnouncementBanner {
+        padding: 78px 10px 0;
+    }
+    .dm-ann-bar {
+        border-radius: 16px;
+        padding: 10px 12px;
+        font-size: 0.82rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dm-ann-bar { animation: none; }
+}
