@@ -1,0 +1,11 @@
+Devarket Lite
+
+Buyer emai: testbuyer@gmail.com
+pass: testbuyer
+
+Developer email: testdev@gmail.com
+pass: testdev
+
+Admin Panel login
+email: admin@gmail.com
+pass: testadmin

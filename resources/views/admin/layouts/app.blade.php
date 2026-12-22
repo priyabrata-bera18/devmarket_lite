@@ -20,8 +20,9 @@
 
   {{-- Favicon --}}
   <link rel="icon"
-    type="image/x-icon"
-    href="{{ asset('assets/images/favicon.ico') }}">
+    type="image/png"
+    href="{{ asset('assets/images/favicon.png') }}?v=1">
+  <link rel="apple-touch-icon" href="{{ asset('assets/images/favicon.png') }}?v=1">
 
 
   {{-- Google Font --}}

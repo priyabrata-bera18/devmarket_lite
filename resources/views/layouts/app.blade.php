@@ -32,6 +32,8 @@
     <!-- Scripts via Vite (Laravel Echo, Pusher) -->
     @vite(['resources/js/app.js'])
 
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}?v=1">
+    <link rel="apple-touch-icon" href="{{ asset('assets/images/favicon.png') }}?v=1">
     <link rel="stylesheet" href="{{ asset('assets/css/click-ripple.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('assets/css/skeleton-loader.css') }}?v=1">
 </head>

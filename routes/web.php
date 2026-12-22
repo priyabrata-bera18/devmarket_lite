@@ -228,7 +228,7 @@ Route::prefix('ai-assistant')->name('ai.')->group(function () {
 
 
 // Admin Login
-Route::get('/admin/login', [AdminController::class, 'login'])->name('admin.login');
+Route::get('/admin', [AdminController::class, 'login'])->name('admin.login');
 Route::post('/admin/login', [AdminController::class, 'adminlogin'])->name('admin.login.action');
 
 // Admin Protected Routes (DevMarket Lite Control Center)
